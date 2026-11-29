@@ -14,7 +14,7 @@ import {
   type ToolDefinition,
   ToolError,
 } from "../helpers.js";
-import { ACTIVE_LEDGER_ROW_SQL } from "../invariants.js";
+import { ACTIVE_LEDGER_ROW_SQL, UNREAD_ON_MAPPED_SQL } from "../invariants.js";
 import { indexOrUnavailable, lineRangeOf } from "./code-index.js";
 import { type Definitions, readDefinitions } from "./evidence.js";
 
@@ -182,12 +182,52 @@ export interface StaleRow {
   access_count: number;
 }
 
-/** Stale ledger rows, each with the refresh hint of the evidence citing its file at `target`. */
-export function withAnchorHints(
+/**
+ * The backlog: every row that owes a re-reading, hottest subsystem first. A stale
+ * row owes one because the repository changed under it. An unread ('candidate')
+ * row on a mapped subsystem owes one because the pass that mapped it finished
+ * and the file came in after, or was missed: status is history ("mapped at a
+ * revision"), and currency is this separate axis. Neither demotes the subsystem
+ * or refuses a write; both are work a refresh picks up. An unread row on a
+ * subsystem still being surveyed is that survey's progress, not drift, and is
+ * not listed. A row both stale and unread is listed once, owing both.
+ */
+export function backlogRows(ctx: ServerContext, limit: number | null): BacklogRow[] {
+  const rows = ctx.db
+    .prepare(
+      `SELECT fl.subsystem_id            AS subsystem_id,
+              fl.file_path               AS source_path,
+              fl.ref_sha                 AS ref_sha,
+              fl.classification          AS classification,
+              fl.stale_since             AS stale_since,
+              fl.stale_reason            AS stale_reason,
+              COALESCE(h.heat, 0)        AS heat,
+              COALESCE(h.access_count,0) AS access_count,
+              fl.stale = 1               AS is_stale,
+              ${UNREAD_ON_MAPPED_SQL}    AS is_unread
+         FROM file_ledger fl
+         JOIN subsystems s ON s.id = fl.subsystem_id
+         LEFT JOIN hot_subsystems h ON h.entry_id = fl.subsystem_id
+        WHERE (fl.stale = 1 OR ${UNREAD_ON_MAPPED_SQL})
+          AND ${OBLIGATION_BEARING_SQL} AND ${ACTIVE_LEDGER_ROW_SQL}
+        ORDER BY heat DESC, fl.subsystem_id, fl.file_path
+        LIMIT ?`,
+    )
+    .all(limit ?? -1) as Array<StaleRow & { is_stale: number; is_unread: number }>;
+  return rows.map(({ is_stale, is_unread, ...row }) => ({
+    ...row,
+    owed: [...(is_stale ? (["stale"] as const) : []), ...(is_unread ? (["unread"] as const) : [])],
+  }));
+}
+
+export type BacklogRow = StaleRow & { owed: Array<"stale" | "unread"> };
+
+/** Ledger rows, each with the refresh hint of the evidence citing its file at `target`. */
+export function withAnchorHints<R extends StaleRow>(
   ctx: ServerContext,
-  rows: StaleRow[],
+  rows: R[],
   target: string | null,
-): Array<StaleRow & { anchors_at: string | null; evidence: AnchorHint[] }> {
+): Array<R & { anchors_at: string | null; evidence: AnchorHint[] }> {
   const byPath = new Map<string, AnchorHint[]>();
   return rows.map((row) => {
     let evidence = byPath.get(row.source_path);
@@ -203,7 +243,7 @@ export const staleTools: ToolDefinition[] = [
   {
     name: "get_stale_backlog",
     description:
-      "Return stale scoped files prioritized by their subsystem's access heat (hottest first). limit defaults to 10. Each row names the subsystem, the file, the commit it was examined at, and why it is stale ('git-drift' or 'absent'). Each row's evidence lists every evidence row citing the file with its anchor_state at anchors_at, the workspace HEAD: same-text, moved, changed (documentation edits included), gone (the file parsed and no definition has the symbol_id; renames are not followed), ambiguous (several definitions have it), unavailable (absence cannot be shown; reason says why) or unanchored (no anchor), with target_lines, the definition's lines there. It says what happened to the cited text, nothing more: same-text can still behave differently because something it calls or reads changed, so it is a place to look at the diff around, not a verdict. Nothing is cleared; clear_staleness clears a whole file.",
+      "Return the scoped files that owe a re-reading, prioritized by their subsystem's access heat (hottest first). limit defaults to 10 and counts both kinds. owed says why: 'stale', the repository changed the file since the commit it was examined at (stale_reason 'git-drift' or 'absent'); 'unread', a 'candidate' row on a mapped subsystem, a file added after the pass that mapped it or missed by it. A mapped subsystem keeps its status either way: the status says a pass finished, and this backlog says what has drifted since. Read an unread file and classify it with update_file_classification, or defer it with its reason. Each row names the subsystem, the file and its ref_sha. Each row's evidence lists every evidence row citing the file with its anchor_state at anchors_at, the workspace HEAD: same-text, moved, changed (documentation edits included), gone (the file parsed and no definition has the symbol_id; renames are not followed), ambiguous (several definitions have it), unavailable (absence cannot be shown; reason says why) or unanchored (no anchor), with target_lines, the definition's lines there. It says what happened to the cited text, nothing more: same-text can still behave differently because something it calls or reads changed, so it is a place to look at the diff around, not a verdict. Nothing is cleared; clear_staleness clears a whole file.",
     inputSchema: {
       type: "object",
       properties: { limit: { type: "integer" } },
@@ -214,7 +254,7 @@ export const staleTools: ToolDefinition[] = [
       // Reads the file ledger rather than `entries`: the ledger is populated by
       // every survey that reaches the structural phase, so an empty backlog here
       // means "nothing drifted", not "nothing was ever recorded" (finding B03-2).
-      const rows = staleLedgerRows(ctx, limit);
+      const rows = backlogRows(ctx, limit);
       if (rows.length === 0) return rows;
       return withAnchorHints(ctx, rows, workspaceHead(ctx));
     },

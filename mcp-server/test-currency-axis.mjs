@@ -244,7 +244,6 @@ t("C2: an unread file that is also stale is listed once, owing both", () => {
     );
     const dash = call("get_dashboard", {}, ctx);
     assert(dash.unread_on_mapped === 1, `dashboard counts ${dash.unread_on_mapped} unread on mapped`);
-    void db;
   } finally {
     cleanup();
   }

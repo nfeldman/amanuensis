@@ -1,5 +1,5 @@
 import { OBLIGATION_BEARING_SQL, optInt, type ToolDefinition } from "../helpers.js";
-import { ACTIVE_LEDGER_ROW_SQL } from "../invariants.js";
+import { ACTIVE_LEDGER_ROW_SQL, UNREAD_ON_MAPPED_SQL } from "../invariants.js";
 import { outsideSurveySeams, outsideSurveySubsystems, scopeCounts } from "../standing.js";
 // One predicate for one question. The open count was derived here from
 // `findings.status`, and from `finding_state_current` in every lens, so a
@@ -27,7 +27,7 @@ export const dashboardTools: ToolDefinition[] = [
   {
     name: "get_dashboard",
     description:
-      "Return a high-level project overview: project key, canonical branch, SHAs, subsystem counts, open bugs, stale entries, scoped files with how many were examined and how many are still unread candidates, open field notes, unresolved contradictions. The ledger counts are over the survey set: a ledger row on a path the survey leaves out is inactive, counted only as inactive_ledger_rows. excluded_paths counts, by source (gitignore, user, meta), the paths the last reconciliation recorded as excluded: the tree's paths it left out, and any ledgered or evidence-cited path the tree no longer carries that its rules still exclude, whose rows stay inactive (detect_changes's scope.excluded counts the tree's alone) and unsorted_paths the survey paths no sorting row covers; unclassified_paths counts unledgered paths over the survey set. outside_survey names the subsystems whose ledger rows are all on excluded paths, and the seams with an endpoint among them; none of them owes survey work.",
+      "Return a high-level project overview: project key, canonical branch, SHAs, subsystem counts, open bugs, stale entries, scoped files with how many were examined and how many are still unread candidates, unread_on_mapped (the unread candidates on mapped subsystems: files added after the pass that mapped them, or missed by it; drift that get_stale_backlog lists as owed, never a reason to demote the subsystem), open field notes, unresolved contradictions. The ledger counts are over the survey set: a ledger row on a path the survey leaves out is inactive, counted only as inactive_ledger_rows. excluded_paths counts, by source (gitignore, user, meta), the paths the last reconciliation recorded as excluded: the tree's paths it left out, and any ledgered or evidence-cited path the tree no longer carries that its rules still exclude, whose rows stay inactive (detect_changes's scope.excluded counts the tree's alone) and unsorted_paths the survey paths no sorting row covers; unclassified_paths counts unledgered paths over the survey set. outside_survey names the subsystems whose ledger rows are all on excluded paths, and the seams with an endpoint among them; none of them owes survey work.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     handler: (_args, ctx) => {
       // One round-trip: SQLite assembles the per-table counts as
@@ -48,6 +48,7 @@ export const dashboardTools: ToolDefinition[] = [
                   (SELECT COUNT(*)                                       FROM file_ledger) AS scoped_files,
                   (SELECT COUNT(*) FILTER (WHERE classification='examined') FROM file_ledger)  AS examined_files,
                   (SELECT COUNT(*) FILTER (WHERE COALESCE(classification, 'candidate')='candidate' AND ${OBLIGATION_BEARING_SQL}) FROM file_ledger) AS unexamined_files,
+                  (SELECT COUNT(*) FILTER (WHERE ${UNREAD_ON_MAPPED_SQL} AND ${OBLIGATION_BEARING_SQL}) FROM file_ledger) AS unread_on_mapped,
                   (SELECT COUNT(*) FILTER (WHERE kind='unledgered')      FROM scope_gaps)      AS unclassified_paths,
                   (SELECT COUNT(*) FILTER (WHERE kind='absent')          FROM scope_gaps)      AS absent_files,
                   (SELECT COUNT(*) FILTER (WHERE follow_up='open')       FROM field_notes)     AS open_field_notes,
@@ -69,6 +70,7 @@ export const dashboardTools: ToolDefinition[] = [
         scoped_files: number;
         examined_files: number;
         unexamined_files: number;
+        unread_on_mapped: number;
         unclassified_paths: number;
         absent_files: number;
         open_field_notes: number;
@@ -91,7 +93,8 @@ export const dashboardTools: ToolDefinition[] = [
                   COUNT(*) FILTER (WHERE stale=1 AND ${OBLIGATION_BEARING_SQL}) AS stale_entries,
                   COUNT(*) FILTER (WHERE stale=1 AND NOT (${OBLIGATION_BEARING_SQL})) AS stale_exempt,
                   COUNT(*) FILTER (WHERE classification='examined') AS examined_files,
-                  COUNT(*) FILTER (WHERE COALESCE(classification, 'candidate')='candidate' AND ${OBLIGATION_BEARING_SQL}) AS unexamined_files
+                  COUNT(*) FILTER (WHERE COALESCE(classification, 'candidate')='candidate' AND ${OBLIGATION_BEARING_SQL}) AS unexamined_files,
+                  COUNT(*) FILTER (WHERE ${UNREAD_ON_MAPPED_SQL} AND ${OBLIGATION_BEARING_SQL}) AS unread_on_mapped
              FROM file_ledger WHERE NOT (${ACTIVE_LEDGER_ROW_SQL})`,
         )
         .get() as {
@@ -100,12 +103,14 @@ export const dashboardTools: ToolDefinition[] = [
         stale_exempt: number;
         examined_files: number;
         unexamined_files: number;
+        unread_on_mapped: number;
       };
       row.scoped_files -= inactive.rows;
       row.stale_entries -= inactive.stale_entries;
       row.stale_exempt -= inactive.stale_exempt;
       row.examined_files -= inactive.examined_files;
       row.unexamined_files -= inactive.unexamined_files;
+      row.unread_on_mapped -= inactive.unread_on_mapped;
       const scope = scopeCounts(ctx.db);
       const outsideSubsystems = outsideSurveySubsystems(ctx.db);
       return {

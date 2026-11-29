@@ -381,6 +381,9 @@ jobs:
       - name: Derived staleness — ledger drift and scope reconciliation
         working-directory: mcp-server
         run: node test-derived-staleness.mjs
+      - name: Currency axis — unread files on mapped subsystems are owed, re-adds keep their reading
+        working-directory: mcp-server
+        run: node test-currency-axis.mjs
       # A git that never returns must not hang a tool call: every tool-time
       # subprocess runs through src/subprocess.ts with a time limit.
       - name: Subprocess timeouts — a stalled git does not hang a tool call

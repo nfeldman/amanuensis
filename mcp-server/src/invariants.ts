@@ -1273,6 +1273,18 @@ export const ACTIVE_LEDGER_ROW_SQL = `file_path NOT IN (
    WHERE reconciliation_id = ${SCOPE_RECONCILIATION_ID_SQL})`;
 
 /**
+ * An unread ledger row on a mapped subsystem: drift on the currency axis, not a
+ * fault in the status. `requireExaminedScope` refuses the advance to mapped while
+ * such a row exists; one that arrives afterwards (a file added, or one the pass
+ * missed and a later scoping ledgered) is reported and owed by get_stale_backlog
+ * and get_dashboard, and the subsystem keeps its status. Unqualified, so it reads
+ * over `file_ledger` under any alias; callers add the obligation and active-row
+ * predicates themselves.
+ */
+export const UNREAD_ON_MAPPED_SQL = `(COALESCE(classification, 'candidate') = 'candidate'
+  AND subsystem_id IN (SELECT id FROM subsystems WHERE status = 'mapped'))`;
+
+/**
  * A path set, as one hash. Sorted so the digest is a statement about the set
  * and not about the order git or SQLite happened to return it in, and joined on
  * NUL because that is the one byte a repository path cannot contain.
