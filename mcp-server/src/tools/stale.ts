@@ -206,7 +206,6 @@ export function backlogRows(ctx: ServerContext, limit: number | null): BacklogRo
               fl.stale = 1               AS is_stale,
               ${UNREAD_ON_MAPPED_SQL}    AS is_unread
          FROM file_ledger fl
-         JOIN subsystems s ON s.id = fl.subsystem_id
          LEFT JOIN hot_subsystems h ON h.entry_id = fl.subsystem_id
         WHERE (fl.stale = 1 OR ${UNREAD_ON_MAPPED_SQL})
           AND ${OBLIGATION_BEARING_SQL} AND ${ACTIVE_LEDGER_ROW_SQL}

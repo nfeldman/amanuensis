@@ -264,6 +264,33 @@ t("C2: the dashboard counts unread files on mapped subsystems, not elsewhere", (
   }
 });
 
+t("C2: a stale row whose subsystem id has no subsystems row is still owed", () => {
+  const { ws, ctx, cleanup } = freshCtx();
+  try {
+    const base = writeAndCommit(ws, { "src/a.ts": "a\n" }, "base");
+    call("set_git_state", { canonical_branch: "main", onboarding_sha: base }, ctx);
+    // add_files_to_scope accepts an id no upsert_subsystem registered.
+    call(
+      "add_files_to_scope",
+      {
+        subsystem_id: "Z-09",
+        ref_sha: base,
+        files: [{ file_path: "src/a.ts", classification: "examined" }],
+      },
+      ctx,
+    );
+    const head = writeAndCommit(ws, { "src/a.ts": "a2\n" }, "drift");
+    call("detect_changes", { current_sha: head }, ctx);
+    const backlog = call("get_stale_backlog", {}, ctx);
+    assert(
+      backlog.some((r) => r.subsystem_id === "Z-09" && r.owed.join() === "stale"),
+      `the stale row is missing: ${JSON.stringify(backlog)}`,
+    );
+  } finally {
+    cleanup();
+  }
+});
+
 t("C2: the limit still applies across both kinds of owed work", () => {
   const { ctx, cleanup } = mappedWithDrift();
   try {
