@@ -786,6 +786,53 @@ def hot_spot_measures(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     return measures
 
 
+def mapped_revisions(conn: sqlite3.Connection) -> dict[str, str]:
+    """Each subsystem's revision at its latest transition to `mapped`.
+
+    A status is history: `mapped` says a complete pass finished, and this is the
+    revision it finished at. A subsystem mapped before `subsystem_status_transitions`
+    existed has no row, and one whose row recorded no revision has none to print;
+    both are left out rather than given a revision nobody recorded.
+    """
+
+    if not table_exists(conn, "subsystem_status_transitions"):
+        return {}
+    return {
+        str(r["subsystem_id"]): str(r["ref_sha"])
+        for r in rows(
+            conn,
+            "SELECT t.subsystem_id, t.ref_sha FROM subsystem_status_transitions t"
+            " WHERE t.id = (SELECT MAX(u.id) FROM subsystem_status_transitions u"
+            "                WHERE u.subsystem_id = t.subsystem_id AND u.to_status = 'mapped')"
+            "   AND COALESCE(t.ref_sha, '') <> ''",
+        )
+    }
+
+
+def ledger_currency(conn: sqlite3.Connection, subsystem_id: str) -> dict[str, int]:
+    """One subsystem's unread, stale and obligation-bearing ledger rows.
+
+    Counted as `hot_spot_measures` counts them, over rows that carry the survey
+    obligation and that the survey set keeps, so the subsystem page and its Hot
+    spots row cannot disagree. On a mapped subsystem these are its currency: the
+    drift since the pass that mapped it, which is reported and owed, never a
+    reason to demote it.
+    """
+
+    ledger = rows(
+        conn,
+        "SELECT COALESCE(classification,'candidate') AS classification,"
+        " COALESCE(stale,0) AS stale FROM file_ledger"
+        f" WHERE subsystem_id = ? AND {_OBLIGATION_BEARING} AND {survey_filter(conn)}",
+        (subsystem_id,),
+    )
+    return {
+        "unread": sum(1 for r in ledger if r["classification"] == "candidate"),
+        "stale": sum(1 for r in ledger if int(r["stale"] or 0)),
+        "obligation": len(ledger),
+    }
+
+
 #: A4's measures, in the order a subsystem's badges print: the badge key, the Hot spots
 #: measure it is read from, the short mark on the boundary diagram, and its words.
 BADGE_MEASURES = (

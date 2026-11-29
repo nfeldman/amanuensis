@@ -566,7 +566,7 @@ FIGURE_BLOCK = re.compile(
 # SO24 adds sentences and figures to the Boundaries page; taking them out can leave the
 # wrapper that held a run of paragraphs empty (PLAN §3.2's update rule).
 EMPTY_FLOW = re.compile(r'<div class="prose-flow">\s*</div>\n?')
-CORPUS_VERSIONS = ("SO20", "SO22", "SO23", "SO24", "SO25")
+CORPUS_VERSIONS = ("SO20", "SO22", "SO23", "SO24", "SO25", *lineage_style.LATER_CORPUS_WRITERS)
 
 
 def _carry_excluded_meaning(corpus: Path) -> Path:

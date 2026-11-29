@@ -97,7 +97,7 @@ _FIGURES = (
 _EMPTY_FLOW = re.compile(r'<div class="prose-flow">\s*</div>\n?')
 LATER_WRITERS = {
     "SO20": re.compile(_RECORD_MARKS),
-    **{packet: re.compile(f"{_FIGURES}|{_RECORD_MARKS}", re.S) for packet in ("SO22", "SO23", "SO24", "SO25")},
+    **{packet: re.compile(f"{_FIGURES}|{_RECORD_MARKS}", re.S) for packet in ("SO22", "SO23", "SO24", "SO25", *lineage_style.LATER_CORPUS_WRITERS)},
 }
 # The commit this packet started from; its golden corpus is the one SO11 wrote.
 START_SHA = "67db121aea4482be8fbfaa3990d47f67c3557fa9"

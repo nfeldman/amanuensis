@@ -30,6 +30,13 @@ naming a page, the overview's first paragraph, and the index's middle column.
 SO13 still print the old names, and the orientation gates (O2, O4, O7, O9 and
 the guide's) hold the current pages to the new ones.
 
+The currency axis (CA1, 2026-11-29) printed a subsystem's status as history:
+the Hot spots table gained a Status column ("Mapped at a01d566" where the
+mapping recorded its revision) and a note saying what it means, and a mapped
+subsystem's standing line gained its revision and its drift ("Mapped at
+a01d566 · 16 of 34 files unread, 3 stale"). `_without_currency` takes those
+off the current side; no start tree printed them.
+
 So the lineage gates compare article bodies, with those changes carried to the
 start side and the marks taken off the current side. Everything outside the
 article (the shell, the stylesheet and the script) is held byte for byte by the
@@ -97,6 +104,33 @@ _CONDITION_CELL = re.compile(r'<td data-label="Condition">(.*?)</td>', re.S)
 _CONCERN_HEADING = re.compile(r'(<h3 class="record-primary"[^>]*>(?:<span[^>]*></span>)?<strong>(?:<a [^>]*>)?)concern (?=<abbr)')
 _SHOWS_HEADER = re.compile(r'<th scope="col">What it shows</th>')
 _SHOWS_CELL = re.compile(r'<td data-label="What it shows">.*?</td>', re.S)
+
+
+# CA1's additions: the Hot spots Status column and its note, and the revision and drift
+# beside a mapped subsystem's status on its page.
+_HOT_SPOTS_TABLE = re.compile(r"<table><caption>Hot spots</caption>.*?</table>", re.S)
+_STATUS_HEADER = '<th scope="col">Status</th>'
+_STATUS_CELL = re.compile(r'<td data-label="Status">.*?</td>', re.S)
+_STATUS_NOTE = re.compile(r"<p><strong>Status</strong> is history: .*?</p>", re.S)
+_MAPPED_AT = re.compile(r"<strong>Mapped at <code>[0-9a-f]{7}</code></strong>")
+_DRIFT = re.compile(
+    r"(<strong>Mapped</strong>) · (?:\d+ of \d+ files? unread, \d+ stale"
+    r"|no ledgered file carries the survey obligation)(?= — )"
+)
+#: Packets outside the store-only plan that reprinted the golden corpus on purpose. The
+#: corpus gates accept each as a later writer; `current` takes its additions off.
+LATER_CORPUS_WRITERS = ("CA1",)
+
+
+def _without_currency(body: str) -> str:
+    """A current page as it read before CA1 printed status as history."""
+
+    body = _HOT_SPOTS_TABLE.sub(
+        lambda m: _STATUS_CELL.sub("", m.group(0).replace(_STATUS_HEADER, "", 1)), body
+    )
+    body = _STATUS_NOTE.sub("", body)
+    body = _MAPPED_AT.sub("<strong>Mapped</strong>", body)
+    return _DRIFT.sub(r"\1", body)
 
 
 # The provenance line's earlier, italic and longer forms (owner, 2026-11-26).
@@ -191,7 +225,7 @@ def current(text: str) -> str:
 
     if not text.lstrip().startswith("<!doctype html>"):
         return text
-    return _both(_retitle(_SOURCE_MARK.sub(lambda m: m.group(2), _article(text))))
+    return _both(_retitle(_without_currency(_SOURCE_MARK.sub(lambda m: m.group(2), _article(text)))))
 
 
 def start(text: str) -> str:

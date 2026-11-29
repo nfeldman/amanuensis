@@ -163,7 +163,7 @@ HISTORY_PAGES: tuple[str, ...] = (
     CONTRADICTIONS,
 )
 
-# §7.6's columns, in order, without the conditional tenth.
+# §7.6's columns and the status beside the drift counts, in order, without the conditional access column.
 HOT_SPOT_COLUMNS: tuple[str, ...] = (
     "Subsystem",
     "Open critical + high",
@@ -171,6 +171,7 @@ HOT_SPOT_COLUMNS: tuple[str, ...] = (
     "Awaiting verification",
     "Undiscriminated",
     "Weakest evidence quality",
+    "Status",
     "Unread files",
     "Stale files",
     "Unassessed seam sides",
@@ -374,16 +375,17 @@ ACCESS_ENTRY = "E-1"
 # §7.6's expected table, in the order the sort produces. B-01 and B-02 tie on
 # open critical+high; B-03, C-01 and F-01 tie on open medium+low; C-01 and F-01
 # tie on the unread fraction as well and separate only on subsystem id.
-# (id, crit+high, med+low, awaiting, undiscriminated, weakest quality, unread,
-#  stale, seam sides)
-EXPECTED_HOT_SPOTS: tuple[tuple[str, str, str, str, str, str, str, str, str], ...] = (
-    ("F-01", "3", "0", "0", "1", "—", "1/4", "0", "2/2"),
-    ("B-02", "2", "2", "0", "1", "pattern-matched", "0/2", "0", "3/4"),
-    ("B-01", "2", "1", "1", "2", "name-inferred", "1/4", "1", "1/2"),
-    ("C-01", "0", "2", "0", "1", "—", "3/4", "0", "2/2"),
-    ("B-03", "0", "2", "0", "1", "—", "1/4", "0", "2/2"),
-    ("D-01", "0", "0", "0", "0", "—", "0/0", "0", "0/0"),
-    ("E-01", "0", "0", "0", "0", "—", "0/0", "0", "0/0"),
+# (id, crit+high, med+low, awaiting, undiscriminated, weakest quality, status,
+#  unread, stale, seam sides). The store records no status transitions, so a
+#  mapped subsystem prints no revision.
+EXPECTED_HOT_SPOTS: tuple[tuple[str, ...], ...] = (
+    ("F-01", "3", "0", "0", "1", "—", "Mapped", "1/4", "0", "2/2"),
+    ("B-02", "2", "2", "0", "1", "pattern-matched", "Mapped", "0/2", "0", "3/4"),
+    ("B-01", "2", "1", "1", "2", "name-inferred", "Mapped", "1/4", "1", "1/2"),
+    ("C-01", "0", "2", "0", "1", "—", "Mapped", "3/4", "0", "2/2"),
+    ("B-03", "0", "2", "0", "1", "—", "Reviewing concerns", "1/4", "0", "2/2"),
+    ("D-01", "0", "0", "0", "0", "—", "Scoped", "0/0", "0", "0/0"),
+    ("E-01", "0", "0", "0", "0", "—", "Scoped", "0/0", "0", "0/0"),
 )
 ACCESS_HEAT_SUBSYSTEM = "B-01"
 

@@ -743,6 +743,11 @@ jobs:
       - name: Store-only contract enums — narrative sections, claim mark kinds, territory dispositions
         working-directory: materializer
         run: python3 test-store-only-contract.py
+      # GATE CA1. A mapped subsystem prints the revision of its latest transition to
+      # mapped, and its unread and stale counts beside it, on its page and on Hot spots.
+      - name: Mapped at a revision, with currency beside it
+        working-directory: materializer
+        run: python3 test-mapped-currency.py
 
   # PLAN §4.8: the installed tarball, not the source tree, parses every language. The check packs
   # the package (prepack vendors the grammars), installs it into an empty directory, starts the

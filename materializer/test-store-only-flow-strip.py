@@ -514,7 +514,7 @@ _SO20_MARKS = re.compile(r' data-(?:record|state|node|edge)="[^"]*"')
 
 def golden_additions_only(previous: Path | None) -> str | None:
     version = GOLDEN / "VERSION"
-    if not version.is_file() or version.read_text().strip() != PACKET:
+    if not version.is_file() or version.read_text().strip() not in (PACKET, *lineage_style.LATER_CORPUS_WRITERS):
         return f"the golden corpus's VERSION is {version.read_text().strip() if version.is_file() else 'absent'!r}, not {PACKET}"
     if previous is None:
         return f"the golden corpus cannot be read from git at {START_SHA[:12]}"

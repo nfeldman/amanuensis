@@ -293,10 +293,14 @@ def main() -> int:
 
     # ------------------------------------------------------------- the corpus
     def corpus_present() -> str | None:
+        import lineage_style  # the packets outside this plan that reprinted the corpus
+
         version = GOLDEN / "VERSION"
         if not version.is_file():
             return "fixtures/store-only-golden/VERSION is absent"
-        if not re.fullmatch(r"SO\d+", version.read_text().strip()):
+        if not re.fullmatch(r"SO\d+", version.read_text().strip()) and (
+            version.read_text().strip() not in lineage_style.LATER_CORPUS_WRITERS
+        ):
             return f"VERSION names no packet: {version.read_text().strip()!r}"
         missing = [name for name in FIXTURES if not (GOLDEN / name / "inputs.json").is_file()]
         if missing:

@@ -44,6 +44,8 @@ from .diagrams import (
     flow_strip_blocks,
     hot_spot_access,
     hot_spot_measures,
+    ledger_currency,
+    mapped_revisions,
     runtime_boundary_blocks,
     runtime_boundary_rows,
     runtime_boundary_state,
@@ -280,6 +282,30 @@ def _status_cell(status: str) -> Inlines:
     if badge.startswith("·"):
         return inlines(badge)
     return Inlines((Chip("status", status),), badge)
+
+
+def _status_at(status: str, revision: str | None) -> str:
+    """A status as history: `Mapped at a01d566` when the mapping recorded its revision.
+
+    Only `mapped` carries a revision, the one its latest transition recorded; a
+    mapping with none recorded prints the bare label rather than an invented one.
+    """
+
+    label = SUBSYSTEM_STATUS_LABELS.get(status, status)
+    if status == "mapped" and revision:
+        return f"{label} at `{revision[:7]}`"
+    return label
+
+
+def _currency_words(currency: Mapping[str, int]) -> str:
+    """`16 of 34 files unread, 3 stale`: the drift beside a mapped status."""
+
+    if not currency["obligation"]:
+        return "no ledgered file carries the survey obligation"
+    return (
+        f"{currency['unread']} of {_count(currency['obligation'], 'file')} unread,"
+        f" {currency['stale']} stale"
+    )
 
 
 def _words(text: Inlines) -> str:
@@ -2779,6 +2805,10 @@ def render_subsystem(
     }
     assessable_seams = sum(1 for sm in seams if int(sm["assessable"] or 0))
     status = str(s["status"] or "unmapped")
+    # Status is history and currency a separate axis: the revision the subsystem
+    # was mapped at, and beside it what has drifted since (unread and stale rows).
+    mapped_at = mapped_revisions(conn).get(str(sid))
+    currency = ledger_currency(conn, str(sid))
     ladder = status_ladder_model(conn, str(sid), guide_href="../how-to-read.html")
     # What the ladder status authorizes and what it cannot justify, from the one
     # enum source (§10). A count without that sentence beside it reads as
@@ -2799,7 +2829,9 @@ def render_subsystem(
         _section(
             "Standing",
             _paragraph(
-                f"**{SUBSYSTEM_STATUS_LABELS.get(status, status)}** —"
+                f"**{_status_at(status, mapped_at)}**"
+                + (f" · {_currency_words(currency)}" if status == "mapped" else "")
+                + " —"
                 f" {SUBSYSTEM_STATUS_MEANINGS.get(status, 'no meaning is recorded for this status.')}"
                 f" It cannot justify {SUBSYSTEM_STATUS_LIMITS.get(status, 'more than it records')}."
             ),
@@ -2898,6 +2930,7 @@ def render_subsystem(
         | _db_source(f"subsystem:{sid}:concerns", active_concerns)
         | _db_source(f"subsystem:{sid}:standing", standing)
         | _db_source(f"subsystem:{sid}:ladder", ladder)
+        | _db_source(f"subsystem:{sid}:currency", {"mapped_at": mapped_at, **currency})
         | _db_source(f"subsystem:{sid}:claims", claims)
         | imports_source(f"subsystem:{sid}:imports", surveys)
         | _db_source(f"subsystem:{sid}:explanations", {"head": checked_head, "rows": explanations})
@@ -5670,6 +5703,7 @@ HOT_SPOT_COLUMNS: tuple[str, ...] = (
     "Awaiting verification",
     "Undiscriminated",
     "Weakest evidence quality",
+    "Status",
     "Unread files",
     "Stale files",
     "Unassessed seam sides",
@@ -5690,6 +5724,12 @@ HOT_SPOT_COLUMN_NOTES: tuple[str, ...] = (
     "**Weakest evidence quality** is the weakest rung any `confirmed-bug`"
     " review here rests on, not an average: the weakest link is what a reader"
     " should re-verify first.",
+    "**Status** is history: *Mapped at* names the revision of the subsystem's"
+    " latest transition to mapped, where a complete pass finished. **Unread files**"
+    " and **Stale files** beside it are its currency: files that arrived, were"
+    " missed, or changed since. They are owed in the stale backlog and never"
+    " demote the subsystem. A mapping recorded before transitions were kept prints"
+    " no revision.",
     "**Unread files** and **Stale files** are counted over ledger rows that"
     " carry a survey obligation; generated, vendored, and irrelevant paths are"
     " outside the denominator.",
@@ -5723,6 +5763,8 @@ def render_hot_spots(conn: sqlite3.Connection, storage: Path) -> RenderResult:
         return Page("Hot spots", "hot-spots.html", tuple(blocks)), _db_source("hotspots:subsystems", subs)
 
     measures = hot_spot_measures(conn)
+    statuses = {str(s["id"]): str(s["status"] or "unmapped") for s in rows(conn, "SELECT id, status FROM subsystems")}
+    revisions = mapped_revisions(conn)
 
     measures.sort(
         key=lambda m: (-m["crit_high"], -m["med_low"], -m["unread_fraction"], m["id"])
@@ -5751,6 +5793,7 @@ def render_hot_spots(conn: sqlite3.Connection, storage: Path) -> RenderResult:
             str(m["awaiting"]),
             str(m["undiscriminated"]),
             f"`{m['quality']}`" if m["quality"] not in ("—", "not recorded") else m["quality"],
+            _status_at(statuses.get(m["id"], "unmapped"), revisions.get(m["id"])),
             f"{m['unread']}/{m['obligation']}",
             str(m["stale"]),
             f"{m['unassessed_sides']}/{m['seam_sides']}",
@@ -5794,6 +5837,7 @@ def render_hot_spots(conn: sqlite3.Connection, storage: Path) -> RenderResult:
     )
     return Page("Hot spots", "hot-spots.html", tuple(blocks), facets), {
         **_db_source("hotspots:measures", measures),
+        **_db_source("hotspots:mapped-at", revisions),
         **_db_source("hotspots:access", access),
     }
 
