@@ -239,6 +239,9 @@ Files actually read in this phase move from `candidate` to
 `candidate` when the subsystem advances to `mapped` is refused there by
 name (*"still 'candidate', never examined"*): read it, or classify it
 `deferred-with-reason` and say why it was left unread.
+Once the subsystem is mapped, a file that joins its ledger later is not
+refused: it is drift, owed as `unread` in the stale backlog until a
+refresh reads it.
 
 ### 9. Vocabulary
 

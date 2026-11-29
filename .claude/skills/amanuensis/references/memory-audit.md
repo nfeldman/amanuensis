@@ -96,6 +96,12 @@ subsystem. The clear is recorded in `staleness_clears` with its basis; with
 neither an evidence row citing the file nor a one-line reason, the server
 answers `clear_staleness refuses: a clear records its basis`.
 
+The backlog also lists unread files on mapped subsystems, rows whose
+`owed` includes `unread`: files added after the pass that mapped the
+subsystem, or missed by it. Report their count with
+`get_dashboard().unread_on_mapped`. They are drift to read in a refresh,
+not a fault in the subsystem's status.
+
 This is the reconciliation the rest of the system reads. A subsystem
 cannot reach `mapped`, and the projection cannot be published, while
 *"the store has not been reconciled against the repository at"* the

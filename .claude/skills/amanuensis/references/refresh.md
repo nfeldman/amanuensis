@@ -10,6 +10,26 @@ the reader still cannot rely on what it says about unreviewed files.
 
 You read source code here. That is the whole point.
 
+## Status is history; currency is owed
+
+A subsystem's status says what pass finished, and at which revision.
+`mapped` means a complete pass finished at the revision of its latest
+transition to `mapped`, and the pages print it that way: *Mapped at
+a01d566 · 16 of 34 files unread, 3 stale*. It does not say the reading
+is current. Currency is a separate axis, and it drifts in two ways:
+
+- **stale**: a file the pass read has changed since.
+- **unread**: a `candidate` row on a mapped subsystem. The file was added
+  after the pass, or the pass missed it and a later scoping ledgered it.
+  The advance to `mapped` refuses such a row (*"still 'candidate', never
+  examined"*); once the subsystem is mapped, the server reports it instead.
+
+New and missed files are a fact of life. The server refuses nothing for
+either kind of drift and never demotes a subsystem for it; it reports
+both, in `get_stale_backlog` and in `get_dashboard().unread_on_mapped`.
+They are this route's work. Do not move a mapped subsystem back down the
+ladder, or re-run its phases, because a file arrived.
+
 ## The cardinal rule
 
 `clear_staleness` asserts **"I re-examined this file at this commit."**
@@ -37,6 +57,11 @@ Read every part of the result, not just `stale_count`:
 - `unledgered_paths` — tracked files no subsystem has classified. Assign
   them with `add_files_to_scope` before anything else; coverage claims
   made over an incomplete ledger are worthless.
+  A path assigned to a mapped subsystem lands `candidate`, and the
+  backlog then owes it as `unread`. To restate rows already in the
+  ledger, leave `classification` out: the row keeps its classification
+  and its `ref_sha`. A classification you pass is recorded as a reading
+  at `ref_sha`.
 - `absent_ledger_paths` — rows whose file the repository no longer
   tracks. Retire each with `retire_ledger_file`. This does not touch the
   subsystem's dispositions, findings, artifacts, or cross-references.
@@ -77,6 +102,10 @@ Rows exempt from obligation — `generated-ignore`, `vendor-ignore`,
 `irrelevant` — never appear here and are not work. Their drift is
 reported separately as `stale_exempt` and should be left alone.
 
+Each row's `owed` says why it is here: `stale`, `unread`, or both. The
+limit counts both kinds, so raise it until the backlog is empty or the
+batch is as large as you will read.
+
 ### 3. Re-examine each file, then decide
 
 <!-- code-index:begin -->
@@ -114,6 +143,14 @@ refactored away, a seam contract moved. Do **not** simply clear. Attach
 fresh evidence at HEAD and re-run the concern for that subsystem, or
 record an open question naming what needs re-deciding. Then clear.
 
+**An unread row** has no earlier reading to compare against. Read the
+file at HEAD as Phase 2 would, then record it:
+`update_file_classification(subsystem_id, file_path, classification="examined", ref_sha=<HEAD>)`,
+or classify it `deferred-with-reason` and say why it was left unread.
+If the file changes what the subsystem's records say, treat it as a
+change that touches recorded claims, above. A row that owes both is read
+once: clear its staleness with what you found, then classify it.
+
 A file that invalidates a claim is the reason this loop exists. Treating
 it as a flag to lower is how a conspectus rots while reporting itself
 healthy.
@@ -134,6 +171,8 @@ The backlog can be large. Work it in heat order, and
 Partial progress that is committed and honest beats a long run that
 loses its work. Report how many rows were cleared, how many were
 escalated to a concern re-pass, and how many remain.
+Count unread rows the same way: how many were read, how many were
+deferred, and how many remain.
 
 ### 5. Close
 
@@ -170,3 +209,7 @@ The route is finished when every obligation-bearing row has either been
 cleared against a real re-examination or escalated into recorded work —
 not when the count reaches zero. A remaining count with named reasons is
 a healthy result. A zero you cannot account for is not.
+
+An unread row on a mapped subsystem is finished when it is read and
+classified, or deferred with its reason. The subsystem stays mapped
+throughout.

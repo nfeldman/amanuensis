@@ -52,7 +52,8 @@
       "references": [
         { "file": "../.claude/skills/amanuensis/references/onboarding.md" },
         { "file": "../.claude/skills/amanuensis/references/phase-2-structural.md" },
-        { "file": "../.claude/skills/amanuensis/references/phase-4-adversarial.md" }
+        { "file": "../.claude/skills/amanuensis/references/phase-4-adversarial.md" },
+        { "file": "../.claude/skills/amanuensis/references/refresh.md" }
       ]
     },
     {

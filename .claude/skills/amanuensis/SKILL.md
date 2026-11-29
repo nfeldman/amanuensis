@@ -78,6 +78,9 @@ ceremony before useful work begins.
    already `mapped` but the ledger carries stale rows, the remaining work is the
    stale backlog — run `references/refresh.md` rather than concluding the scope
    is empty. Emit the estimate as a status update and begin.
+   The backlog also owes unread files on mapped subsystems (`owed`
+   `unread`): files added after the pass or missed by it. They are
+   refresh work too, not a reason to reopen the subsystem.
 5. **If `last_checked_sha != HEAD`** on the canonical branch, fold
    `detect_changes` into the selected scope.
 
@@ -155,6 +158,13 @@ Authorized claims still scale with status — this is **not** relaxed:
 | `concerns` | Concern review decisions with evidence. |
 | `adversarial` | Adversarial work is authorized and in progress. Treat a finding as survived only when its recorded adversarial evidence or terminal review aggregation says so. |
 | `mapped` | Workflow-marked complete with seam contracts filled in. Status alone is not proof that every finding survived challenge; the underlying records govern. |
+
+A status is history. `mapped` names a pass that finished at a revision,
+and the pages print it as *Mapped at <revision>* with the subsystem's
+unread and stale file counts beside it. A file that changes, or arrives
+unread, after that pass is drift on a separate axis: `get_stale_backlog`
+owes it, `references/refresh.md` discharges it, and it never demotes the
+subsystem.
 
 ### What the server refuses
 

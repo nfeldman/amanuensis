@@ -256,6 +256,10 @@ outcome"*.
 the survey left at `candidate` is *"still 'candidate', never examined"*;
 classify it with `update_file_classification` as `examined` once read, or
 as `deferred-with-reason` with the reason.
+The check is made at the advance and not after it. A file added or
+ledgered later lands `candidate` on a subsystem that stays mapped; the
+stale backlog owes it as `unread`, and a refresh reads it
+(`references/refresh.md`).
 
 `mapped` additionally refuses an unreconciled store. *"the store has not
 been reconciled against the repository at"* the revision being claimed is
