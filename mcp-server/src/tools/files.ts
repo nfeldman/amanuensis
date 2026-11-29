@@ -69,7 +69,7 @@ export const fileTools: ToolDefinition[] = [
   {
     name: "add_files_to_scope",
     description:
-      "Append or update file ledger rows for a subsystem. Each file gets a why_in_scope rationale and an optional classification (default 'candidate'). ref_sha anchors the observation to a specific commit; a name such as HEAD is resolved to its commit. A row already marked stale keeps its ref_sha, because only clear_staleness records the re-examination that discharges staleness; its other fields are updated, and the response lists it under held_stale.",
+      "Append or update file ledger rows for a subsystem. Each file gets a why_in_scope rationale and an optional classification. A new row without one is 'candidate'; an existing row without one keeps its classification and its ref_sha, so re-adding an examined file neither makes it unread nor vouches for it at a newer commit. ref_sha anchors the observation to a specific commit; a name such as HEAD is resolved to its commit. A row already marked stale keeps its ref_sha, because only clear_staleness records the re-examination that discharges staleness; its other fields are updated, and the response lists it under held_stale.",
     inputSchema: {
       type: "object",
       properties: {
@@ -109,8 +109,11 @@ export const fileTools: ToolDefinition[] = [
       // raised inside the transaction propagate as themselves rather
       // than being swallowed and relabelled as validation failures.
       const normalized = files.map((f) => {
-        const classification = f.classification ?? "candidate";
-        if (!isClassification(classification)) {
+        // The default is for new rows only: the upsert keeps an existing row's
+        // classification when none is given, so re-scoping does not reset an
+        // examined file to unread.
+        const classification = f.classification ?? null;
+        if (classification !== null && !isClassification(classification)) {
           throw new ToolError(`invalid classification: ${classification}`);
         }
         return {
@@ -132,14 +135,19 @@ export const fileTools: ToolDefinition[] = [
           refSha,
         );
       });
+      // An omitted classification asserts nothing about the file, so an existing
+      // row keeps both its classification and the revision that classification
+      // was made at: moving an examined row's ref_sha without a reading would
+      // vouch for a file nobody re-read.
       const stmt = ctx.db.prepare(
         `INSERT INTO file_ledger (subsystem_id, file_path, why_in_scope, classification, ref_sha, examined_at)
-         VALUES (?, ?, ?, ?, ?, CASE WHEN ?='examined' THEN datetime('now') ELSE NULL END)
+         VALUES (@subsystem_id, @file_path, @why_in_scope, COALESCE(@classification, 'candidate'), @ref_sha,
+                 CASE WHEN @classification='examined' THEN datetime('now') ELSE NULL END)
          ON CONFLICT(subsystem_id, file_path) DO UPDATE SET
            why_in_scope = COALESCE(excluded.why_in_scope, file_ledger.why_in_scope),
-           classification = COALESCE(excluded.classification, file_ledger.classification),
-           ref_sha = excluded.ref_sha,
-           examined_at = CASE WHEN excluded.classification='examined' THEN datetime('now') ELSE file_ledger.examined_at END`,
+           classification = COALESCE(@classification, file_ledger.classification),
+           ref_sha = CASE WHEN @classification IS NULL THEN file_ledger.ref_sha ELSE excluded.ref_sha END,
+           examined_at = CASE WHEN @classification='examined' THEN datetime('now') ELSE file_ledger.examined_at END`,
       );
       // Re-scoping is routine (Phase 1 re-adds rows from an earlier session at
       // the survey's commit), so a stale row in the batch is held rather than
@@ -152,14 +160,13 @@ export const fileTools: ToolDefinition[] = [
           refSha,
         );
         for (const f of normalized) {
-          stmt.run(
-            subsystemId,
-            f.file_path,
-            f.why_in_scope,
-            f.classification,
-            stale.has(f.file_path) ? stale.get(f.file_path)?.ref_sha : refSha,
-            f.classification,
-          );
+          stmt.run({
+            subsystem_id: subsystemId,
+            file_path: f.file_path,
+            why_in_scope: f.why_in_scope,
+            classification: f.classification,
+            ref_sha: stale.has(f.file_path) ? (stale.get(f.file_path)?.ref_sha ?? null) : refSha,
+          });
         }
         return stale;
       })();
