@@ -190,7 +190,7 @@ WHEN = "2026-11-12 09:30:00"
 
 IMPORTED_BODY = """# Survey of {sid}
 
-It reads `{sid}` end to end, with a [page link](../architecture.md#seam-topology) and a mention of B-02.
+It reads `{sid}` end to end, with a [page link](../architecture.md#how-the-parts-fit-together) and a mention of B-02.
 
 ## Key types
 

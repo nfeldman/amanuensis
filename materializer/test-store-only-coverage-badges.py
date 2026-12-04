@@ -13,8 +13,9 @@ Turns red when:
     below-threshold input (no reconciliation, a subsystem with no ledger row, a subsystem at
     a depth that authorizes no coverage) draws a bar instead of a sentence;
   - a badge's count differs from the same subsystem's cell on `hot-spots.html` (open critical +
-    high, open medium + low, awaiting verification, undiscriminated), on the atlas or on the
-    boundary diagram; a measure is merged into another; a zero count draws a badge; a subsystem
+    high, open medium + low, awaiting verification, undiscriminated), on the atlas (the boundary
+    diagram that also carried them left the architecture page for the layer map, owner
+    2026-12-03); a measure is merged into another; a zero count draws a badge; a subsystem
     below `concerns` (here `scoping`) draws one; a "clean" badge is drawn anywhere; a badge on
     a subsystem at `concerns` or `adversarial` is not marked "under review", or one at `mapped` is;
   - a coverage bar's segments differ from `file_standing`'s counts for its subsystem, a bar is
@@ -40,8 +41,7 @@ Turns red when:
     ("Concerns" for "Reviewing concerns", "Scoping" for "Scoped");
   - two publications of one store print different figures or badges;
   - a sabotage that edits one page and reseals `.projection-contract.json` is not reported with
-    the right axis and object type: a badge count changed, a badge removed from the boundary
-    diagram or the atlas, a badge added where the store holds none, a segment removed or
+    the right axis and object type: a badge count changed, a badge removed from the atlas, a badge added where the store holds none, a segment removed or
     re-pointed, a coverage figure removed, the repository bar's segment removed;
   - the read-back of either publication is not green on every axis;
   - the golden corpus's `VERSION` is not SO23, or a golden page differs from the corpus this
@@ -544,18 +544,13 @@ def main() -> int:
 
         check("the badge model equals Hot spots' counts at concerns or above", model_badges)
 
-        def boundary_badges() -> str | None:
-            found = [b for b in badges_on((out_a / ARCHITECTURE).read_text()) if b["surface"] == "boundary"]
-            seen = {(b["subsystem"], b["measure"]): int(b["count"] or -1) for b in found}
-            want = wanted_badges(store_a, hot_a)
-            if seen != want or len(found) != len(want):
-                return f"the boundary diagram's badges are {sorted(seen.items())}; hot-spots.html's counts are {sorted(want.items())}"
-            for b in found:
+        def badge_words() -> str | None:
+            for b in badges_on((out_a / MASTER_PLAN).read_text()):
                 if str(b["count"]) not in re.findall(r"\d+", b["words"]):
                     return f"a {b['measure']} badge on {b['subsystem']} says {b['words']!r}, not its count {b['count']}"
             return None
 
-        check("the boundary diagram's badges equal Hot spots' counts", boundary_badges)
+        check("each badge says its own count", badge_words)
 
         def atlas_badges() -> str | None:
             # The subsystem atlas (O7) on the master plan, always drawn; the architecture page's atlas
@@ -576,9 +571,6 @@ def main() -> int:
                         held = {measure for (sid, measure) in want if sid == m.group(1)}
                         if inside != held:
                             return f"store {label}: {rel}'s atlas item for {m.group(1)} carries badges {sorted(inside)}; it should carry {sorted(held)}"
-                boundary = [b for b in badges_on((output / ARCHITECTURE).read_text()) if b["surface"] == "boundary"]
-                if {(b["subsystem"], b["measure"]) for b in boundary} != set(want):
-                    return f"store {label}: the boundary diagram carries different badges from the atlas"
             return None
 
         check("the atlas's badges equal Hot spots' counts, one item each", atlas_badges)
@@ -603,7 +595,7 @@ def main() -> int:
                 if re.search(r"\bclean\b|no open findings|all clear", " ".join(b["words"] for b in badges_on(text)), re.I):
                     return f"store {label}: a badge reads as clean"
             # Separate badges per measure: B-01 holds two measures, so it carries two badges.
-            a = badges_on((out_a / ARCHITECTURE).read_text())
+            a = badges_on((out_a / MASTER_PLAN).read_text())
             if len({b["measure"] for b in a if b["subsystem"] == "B-01"}) < 2:
                 return "B-01 holds more than one measure and does not carry a badge for each"
             if any(b["subsystem"] == "F-01" for b in a):
@@ -664,18 +656,18 @@ def main() -> int:
                 "crit-high": sum(1 for sid, sev in open_rows if sid == "B-01" and sev in ("CRITICAL", "HIGH")),
                 "med-low": sum(1 for sid, sev in open_rows if sid == "B-01" and sev in ("MEDIUM", "LOW")),
             }
-            boundary = {b["measure"]: b["count"] for b in badges_on((out_a / ARCHITECTURE).read_text())
-                        if b["surface"] == "boundary" and b["subsystem"] == "B-01"}
+            atlas = {b["measure"]: b["count"] for b in badges_on((out_a / MASTER_PLAN).read_text())
+                     if b["surface"] == "atlas" and b["subsystem"] == "B-01"}
             for measure, n in seeded.items():
-                if str(boundary.get(measure, "0") or "0") != str(n):
-                    return f"B-01's {measure} badge says {boundary.get(measure)!r}; the store holds {n} such open findings"
+                if str(atlas.get(measure, "0") or "0") != str(n):
+                    return f"B-01's {measure} badge says {atlas.get(measure)!r}; the store holds {n} such open findings"
             if seeded["med-low"] < 2:
                 return "the fixture holds fewer than two open medium or low findings on B-01"
             status = statuses(store_a)
             eligible = sorted(sid for sid, st in status.items() if st in BADGED)
             shown = {sid for (sid, _measure) in wanted_badges(store_a, hot_a)}
             bare = len([sid for sid in eligible if sid not in shown])
-            note = re.search(r'<p class="finding-badge-note"[^>]*>(.*?)</p>', (out_a / ARCHITECTURE).read_text(), re.S)
+            note = re.search(r'<p class="finding-badge-note"[^>]*>(.*?)</p>', (out_a / MASTER_PLAN).read_text(), re.S)
             said = re.search(r"(\d+) of (\d+) subsystems", plain(note.group(1)) if note else "")
             if said is None or (int(said.group(1)), int(said.group(2))) != (bare, len(eligible)):
                 return f"the badge note says {said.group(0) if said else None!r}; {bare} of {len(eligible)} eligible subsystems show no badge"
@@ -979,14 +971,14 @@ def main() -> int:
         def first(pattern: str, replace: Callable[[re.Match[str]], str]) -> Callable[[str], str]:
             return lambda text: re.sub(pattern, replace, text, count=1, flags=re.S)
 
-        badge_g = r'<g\b[^>]*data-finding-badge="crit-high"[^>]*data-subsystem="B-02"[^>]*>.*?</g>|<g\b[^>]*data-subsystem="B-02"[^>]*data-finding-badge="crit-high"[^>]*>.*?</g>'
-        sabotage("a badge's count changed on the boundary diagram", store_a, out_a, ARCHITECTURE,
-                 first(r'(<g\b[^>]*data-finding-badge="crit-high"[^>]*?)data-count="(\d+)"', lambda m: f'{m.group(1)}data-count="{int(m.group(2)) + 5}"'),
+        badge_span = r'<span\b[^>]*data-finding-badge="crit-high"[^>]*data-subsystem="B-02"[^>]*>.*?</span>|<span\b[^>]*data-subsystem="B-02"[^>]*data-finding-badge="crit-high"[^>]*>.*?</span>'
+        sabotage("a badge's count changed on the atlas", store_a, out_a, MASTER_PLAN,
+                 first(r'(<span\b[^>]*data-finding-badge="crit-high"[^>]*?)data-count="(\d+)"', lambda m: f'{m.group(1)}data-count="{int(m.group(2)) + 5}"'),
                  "content", "finding-badge", "")
-        sabotage("a badge removed from the boundary diagram", store_a, out_a, ARCHITECTURE,
-                 first(badge_g, lambda m: ""), "content", "finding-badge", "B-02")
-        sabotage("a badge added where the store holds none", store_a, out_a, ARCHITECTURE,
-                 lambda t: t.replace("</svg>", '<g class="boundary-svg-badge" data-finding-badge="crit-high" data-subsystem="F-01" data-count="1"><text>C+H 1</text></g></svg>', 1),
+        sabotage("B-02's badge removed from the atlas", store_a, out_a, MASTER_PLAN,
+                 first(badge_span, lambda m: ""), "content", "finding-badge", "B-02")
+        sabotage("a badge added where the store holds none", store_a, out_a, MASTER_PLAN,
+                 lambda t: t.replace('<li class="atlas-item"', '<span class="finding-badge" data-finding-badge="crit-high" data-subsystem="F-01" data-count="1">C+H 1</span><li class="atlas-item"', 1),
                  "content", "finding-badge", "F-01")
         sabotage("a badge removed from the atlas", store_b, out_b, MASTER_PLAN,
                  first(r'<span\b[^>]*data-finding-badge="[^"]*"[^>]*>.*?</span>', lambda m: ""), "content", "finding-badge", "")

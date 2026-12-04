@@ -787,8 +787,11 @@ def main() -> int:
                  "content", f"{KIND}-diagram-edge", "seam-field:SM-02:a_writes")
         sabotage("an arrow re-pointed to the wrong field", lambda t: t.replace('"seam-field:SM-02:b_reads"', '"seam-field:SM-02:a_reads"', 1),
                  "content", f"{KIND}-diagram-edge", "seam-field:SM-02")
-        sabotage("an arrow added that no field joins", lambda t: t.replace(
-            "</svg>", '<path data-edge="seam-field:SM-03:a_writes" d="M 10 10 L 90 10" fill="none" stroke="var(--accent)"/></svg>', 1),
+        # Into the first seam's own figure: the boundary matrix above them draws an SVG too.
+        sabotage("an arrow added that no field joins", lambda t: re.sub(
+            rf'(<figure\b[^>]*data-diagram="{KIND}".*?)</svg>',
+            lambda m: m.group(1) + '<path data-edge="seam-field:SM-03:a_writes" d="M 10 10 L 90 10" fill="none" stroke="var(--accent)"/></svg>',
+            t, count=1, flags=re.S),
                  "content", f"{KIND}-diagram-edge", "seam-field:SM-03:a_writes")
         sabotage("the shared object's box removed", first(r'<g\b[^>]*data-node="seam:SM-04"[^>]*>.*?</g>', lambda m: ""),
                  "content", f"{KIND}-diagram-node", "seam:SM-04")

@@ -917,6 +917,32 @@ CREATE TRIGGER IF NOT EXISTS territory_disposition_cannot_be_deleted
 BEFORE DELETE ON territory_dispositions FOR EACH ROW
 BEGIN SELECT RAISE(ABORT, 'territory disposition cannot be deleted'); END;
 
+-- LAYER_ORDERS: how the pages lay the codebase out, as the survey judged it.
+-- `principle` is the ordering the survey chose and `reason` why it suits this
+-- codebase; `considered` holds the orderings it weighed and set aside, as a
+-- JSON array of {principle, verdict}. `layers` is a JSON array of
+-- {layer, name}, top first, naming every `subsystems.layer` value once with a
+-- short display name; `labels` is a JSON array of {subsystem_id, label}, the
+-- short name a subsystem's tile prints. The newest row is effective.
+CREATE TABLE IF NOT EXISTS layer_orders (
+    id            INTEGER PRIMARY KEY,
+    principle     TEXT    NOT NULL CHECK (length(principle) > 0),
+    reason        TEXT    NOT NULL CHECK (length(reason) > 0),
+    considered    TEXT    NOT NULL CHECK (json_valid(considered)),
+    layers        TEXT    NOT NULL CHECK (json_valid(layers)),
+    labels        TEXT    NOT NULL CHECK (json_valid(labels)),
+    ref_sha       TEXT    NOT NULL,
+    session_id    TEXT    NOT NULL REFERENCES sessions(session_id),
+    recorded_at   TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TRIGGER IF NOT EXISTS layer_order_is_immutable
+BEFORE UPDATE ON layer_orders FOR EACH ROW
+BEGIN SELECT RAISE(ABORT, 'layer order is immutable'); END;
+CREATE TRIGGER IF NOT EXISTS layer_order_cannot_be_deleted
+BEFORE DELETE ON layer_orders FOR EACH ROW
+BEGIN SELECT RAISE(ABORT, 'layer order cannot be deleted'); END;
+
 -- IMPORTED_ARTIFACTS: every hand-written file an earlier version registered,
 -- as written (§2.4, §5.2). One row per path; `body` is the file's bytes as
 -- UTF-8 text and `hash_matches` says whether they still equal the hash

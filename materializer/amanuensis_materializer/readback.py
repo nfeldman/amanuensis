@@ -1477,7 +1477,7 @@ class _MarkInventory(HTMLParser):
                 # A coverage bar's segment prints its count only when it is wide
                 # enough, and the legend names it, so a segment owes only its shape.
                 _depth, within, index, shaped, words = self.nodes_open.pop()
-                worded = within.startswith("figure:coverage-bars:") or "".join(words).strip()
+                worded = within.startswith(_UNWORDED_FIGURES) or "".join(words).strip()
                 if not shaped[0] or not worded:
                     element, node_tag, record = self.drawn[within][index]
                     self.drawn[within][index] = (element, f"hollow {node_tag}", record)
@@ -1503,6 +1503,12 @@ class _MarkInventory(HTMLParser):
         if self.chip is not None:
             self.chip[1].append(data)
 
+
+#: Figures whose marks print no words: a coverage bar's segment, a matrix cell, a
+#: file's square and a finding's dot are named by their links, titles and legends.
+_UNWORDED_FIGURES = tuple(
+    f"figure:{kind}:" for kind in ("coverage-bars", "boundary-matrix", "file-squares", "finding-dots", "hubs-and-bundles")
+)
 
 #: What a node's box is drawn with; a `<path>` or `<line>` inside a figure is an arrow.
 _NODE_SHAPES = frozenset({"rect", "circle", "ellipse", "polygon"})
@@ -2790,8 +2796,6 @@ class ProjectionVerifier:
         """
 
         from .diagrams import (  # noqa: PLC0415 — it imports this module
-            boundary_edge_record,
-            boundary_relations,
             runtime_boundary_rows,
             runtime_edge_record,
             runtime_node,
@@ -2812,18 +2816,9 @@ class ProjectionVerifier:
                     ("node", "rect", f"runtime:{runtime_node(edge['to_runtime'])}"),
                 ]
             )
-        graph = boundary_relations(conn)
-        if graph["edges"]:
-            expected["boundary"].update(("node", "g", f"subsystem:{node['id']}") for node in graph["nodes"])
-            seams: set[str] = set()
-            for edge in graph["edges"]:
-                record = boundary_edge_record(edge)
-                if edge["kind"] == "seam":
-                    if edge["label"] not in seams:
-                        seams.add(edge["label"])
-                        expected["boundary"].update([("edge", "line", record)])
-                else:
-                    expected["boundary"].update([("edge", "line", record), ("edge", "path", record)])
+        # The recorded-boundary drawing left the page for the layer map, which the
+        # figure census reads (owner, 2026-12-03); a boundary SVG drawn there now is
+        # one the store's rows no longer draw.
         mismatches: list[dict[str, str]] = []
         for diagram, wanted in expected.items():
             got = Counter(drawn.get(diagram, []))
@@ -2912,18 +2907,42 @@ class ProjectionVerifier:
             status_ladder_model,
             survey_workflow_model,
         )
+        from .survey_figures import (  # noqa: PLC0415 — it imports this module
+            boundary_matrix_model,
+            file_squares_model,
+            finding_dots_model,
+            hubs_model,
+            layer_map_model,
+        )
 
         models: dict[str, list[tuple[tuple[str, str], Any]]] = {}
         outside_seams = set(outside_survey_seams(conn))
         if "how-to-read.html" in projection:
             models["how-to-read.html"] = [(("survey-workflow", ""), survey_workflow_model()), (("status-ladder", ""), status_ladder_model())]
         if "files.html" in projection:
-            models["files.html"] = [(("coverage-bars", ""), coverage_bars_model(conn))]
+            models["files.html"] = [
+                (("file-squares", ""), file_squares_model(conn)),
+                (("coverage-bars", ""), coverage_bars_model(conn)),
+            ]
+        if "index.html" in projection:
+            models["index.html"] = [(("hubs-and-bundles", ""), hubs_model(conn))]
+        if "architecture.html" in projection:
+            models["architecture.html"] = [(("layer-map", ""), layer_map_model(conn))]
+        # The dots head the Unresolved lens only when it holds a record; an empty
+        # lens says so in words instead.
+        if "findings.html" in projection and table_exists(conn, "finding_state_current") and row(
+            conn,
+            "SELECT 1 FROM finding_state_current WHERE resolution_state IN ('open','fixed-pending-verification') LIMIT 1",
+        ):
+            models["findings.html"] = [(("finding-dots", ""), finding_dots_model(conn))]
         if "seams.html" in projection:
             models["seams.html"] = [
-                (("seam-contract", str(seam["id"])), seam_contract_model(conn, str(seam["id"])))
-                for seam in rows(conn, "SELECT id FROM seams ORDER BY id")
-                if str(seam["id"]) not in outside_seams
+                (("boundary-matrix", ""), boundary_matrix_model(conn)),
+                *(
+                    (("seam-contract", str(seam["id"])), seam_contract_model(conn, str(seam["id"])))
+                    for seam in rows(conn, "SELECT id FROM seams ORDER BY id")
+                    if str(seam["id"]) not in outside_seams
+                ),
             ]
         for sub in rows(conn, "SELECT id, name FROM subsystems ORDER BY id"):
             page = subsystem_page(str(sub["id"]), str(sub["name"]))

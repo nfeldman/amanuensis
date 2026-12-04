@@ -331,6 +331,11 @@ jobs:
       - name: Project records — purpose before any subsystem, profile, runtime boundaries, territory dispositions, concern territory and probe
         working-directory: mcp-server
         run: node test-store-only-project-records.mjs
+      # GATE LO1. The layer order the survey records for the pages; temporary
+      # workspaces and stores the gate creates itself.
+      - name: Layer order — a recorded judgment, every layer once, append-only, refusals by name
+        working-directory: mcp-server
+        run: node test-layer-order.mjs
       # GATE SO5 (design/store-only/PLAN.md §8 SO5). The flow-mark tools over
       # temporary git workspaces and stores the gate creates itself; one arm
       # spawns the built server over stdio to read tools/list.
@@ -623,9 +628,6 @@ jobs:
       - name: Subsystem map — the atlas above the layer tables, and one page name
         working-directory: materializer
         run: python3 test-orientation-map.py
-      - name: Boundary diagram — recorded seams and xrefs only, a sentence when there are none
-        working-directory: materializer
-        run: python3 test-orientation-diagram.py
       - name: Prose retention — every model-authored field reaches a page
         working-directory: materializer
         run: python3 test-prose-retention.py
@@ -748,6 +750,11 @@ jobs:
       - name: Mapped at a revision, with currency beside it
         working-directory: materializer
         run: python3 test-mapped-currency.py
+      # GATE SF1. The survey figures: the boundary matrix, the file squares, the finding dots,
+      # the layer map and the overview's hubs-and-bundles map, drawn from the store alone.
+      - name: Survey figures — matrix, squares, dots, layer map, hubs and bundles
+        working-directory: materializer
+        run: python3 test-survey-figures.py
 
   # PLAN §4.8: the installed tarball, not the source tree, parses every language. The check packs
   # the package (prepack vendors the grammars), installs it into an empty directory, starts the

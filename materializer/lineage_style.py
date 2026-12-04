@@ -37,6 +37,13 @@ subsystem's standing line gained its revision and its drift ("Mapped at
 a01d566 · 16 of 34 files unread, 3 stale"). `_without_currency` takes those
 off the current side; no start tree printed them.
 
+The survey figures (owner, 2026-12-03, design/index-visualizations) put a matrix
+at the top of Boundaries, squares at the top of Files and dots at the top of Open
+findings, headed Boundaries' record list with the page's own word, and replaced
+Architecture's "Recorded boundaries" and "Seam topology" with a layer map.
+`_without_survey_figures` takes the figures and the map off the current side and
+the two retired sections off the start side; SF1 holds the figures.
+
 So the lineage gates compare article bodies, with those changes carried to the
 start side and the marks taken off the current side. Everything outside the
 article (the shell, the stylesheet and the script) is held byte for byte by the
@@ -119,7 +126,42 @@ _DRIFT = re.compile(
 )
 #: Packets outside the store-only plan that reprinted the golden corpus on purpose. The
 #: corpus gates accept each as a later writer; `current` takes its additions off.
-LATER_CORPUS_WRITERS = ("CA1",)
+LATER_CORPUS_WRITERS = ("CA1", "SF1")
+
+
+_SURVEY_FIGURE = re.compile(
+    r'<figure class="diagram" data-diagram="(?:boundary-matrix|file-squares|finding-dots)".*?</figure>\n?'
+    r'|<p class="diagram-below" data-diagram="(?:boundary-matrix|file-squares|finding-dots)"[^>]*>.*?</p>\n?',
+    re.S,
+)
+_SECTION_TAG = re.compile(r"<section\b[^>]*>|</section>")
+
+
+def _drop_sections(body: str, names: tuple[str, ...]) -> str:
+    """The page without each `section-<name>` section, nested sections and all."""
+
+    for name in names:
+        opening = f'<section class="section-{name}">'
+        while (at := body.find(opening)) >= 0:
+            depth, end = 0, len(body)
+            for tag in _SECTION_TAG.finditer(body, at):
+                depth += -1 if tag.group(0) == "</section>" else 1
+                if depth == 0:
+                    end = tag.end()
+                    break
+            body = body[:at] + body[end:].removeprefix("\n")
+    return body
+
+
+def _without_survey_figures(body: str) -> str:
+    """A current page as it read before the survey figures."""
+
+    body = _drop_sections(_SURVEY_FIGURE.sub("", body), ("layer-map",))
+    if 'class="content content-seams"' in body:
+        # The seams page's list took its page title, Boundaries, as its label.
+        for role in ("group", "list"):
+            body = body.replace(f'role="{role}" aria-label="Boundaries"', f'role="{role}" aria-label="Seams"')
+    return body
 
 
 def _without_currency(body: str) -> str:
@@ -225,7 +267,7 @@ def current(text: str) -> str:
 
     if not text.lstrip().startswith("<!doctype html>"):
         return text
-    return _both(_retitle(_without_currency(_SOURCE_MARK.sub(lambda m: m.group(2), _article(text)))))
+    return _both(_retitle(_without_survey_figures(_without_currency(_SOURCE_MARK.sub(lambda m: m.group(2), _article(text))))))
 
 
 def start(text: str) -> str:
@@ -239,7 +281,7 @@ def start(text: str) -> str:
     body = _START_HERE.sub(
         lambda m: f'<p class="start-here"><strong>Start here</strong> {m.group(2)}</p>\n{m.group(1) or ""}</section>', body
     )
-    return _both(_retitle(body))
+    return _both(_retitle(_drop_sections(body, ("recorded-boundaries", "seam-topology"))))
 
 
 def pair(now: str, then: str) -> tuple[str, str]:

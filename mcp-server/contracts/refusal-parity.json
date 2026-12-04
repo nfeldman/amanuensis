@@ -666,6 +666,87 @@
       ]
     },
     {
+      "id": "layer-order-principle",
+      "note": "New, survey visualizations (layer order is a recorded judgment).",
+      "refuses": ["record_layer_order"],
+      "instructs": [],
+      "server": { "file": "src/tools/project-records.ts", "phrase": "record_layer_order refuses: principle is one line of at most" },
+      "references": [
+        { "file": "../.claude/skills/amanuensis/references/explanations.md" }
+      ]
+    },
+    {
+      "id": "layer-order-reason",
+      "note": "New, survey visualizations (layer order is a recorded judgment).",
+      "refuses": ["record_layer_order"],
+      "instructs": [],
+      "server": { "file": "src/tools/project-records.ts", "phrase": "record_layer_order refuses: reason is one paragraph of at most" },
+      "references": [
+        { "file": "../.claude/skills/amanuensis/references/explanations.md" }
+      ]
+    },
+    {
+      "id": "layer-order-considered",
+      "note": "New, survey visualizations (layer order is a recorded judgment).",
+      "refuses": ["record_layer_order"],
+      "instructs": [],
+      "server": { "file": "src/tools/project-records.ts", "phrase": "record_layer_order refuses: considered lists" },
+      "references": [
+        { "file": "../.claude/skills/amanuensis/references/explanations.md" }
+      ]
+    },
+    {
+      "id": "layer-order-layers",
+      "note": "New, survey visualizations (layer order is a recorded judgment).",
+      "refuses": ["record_layer_order"],
+      "instructs": [],
+      "server": { "file": "src/tools/project-records.ts", "phrase": "record_layer_order refuses: layers names every layer the subsystems record, once each, top first" },
+      "references": [
+        { "file": "../.claude/skills/amanuensis/references/explanations.md" },
+        { "file": "../.claude/skills/amanuensis/references/onboarding.md", "phrase": "layers names every layer the subsystems record, once each, top first" }
+      ]
+    },
+    {
+      "id": "layer-order-layer-name",
+      "note": "New, survey visualizations (layer order is a recorded judgment).",
+      "refuses": ["record_layer_order"],
+      "instructs": [],
+      "server": { "file": "src/tools/project-records.ts", "phrase": "record_layer_order refuses: the name for layer" },
+      "references": [
+        { "file": "../.claude/skills/amanuensis/references/explanations.md" }
+      ]
+    },
+    {
+      "id": "layer-order-label",
+      "note": "New, survey visualizations (layer order is a recorded judgment).",
+      "refuses": ["record_layer_order"],
+      "instructs": [],
+      "server": { "file": "src/tools/project-records.ts", "phrase": "record_layer_order refuses: the label for" },
+      "references": [
+        { "file": "../.claude/skills/amanuensis/references/explanations.md" }
+      ]
+    },
+    {
+      "id": "layer-order-unknown-subsystem",
+      "note": "New, survey visualizations (layer order is a recorded judgment).",
+      "refuses": ["record_layer_order"],
+      "instructs": [],
+      "server": { "file": "src/tools/project-records.ts", "phrase": "record_layer_order refuses: no subsystem" },
+      "references": [
+        { "file": "../.claude/skills/amanuensis/references/explanations.md" }
+      ]
+    },
+    {
+      "id": "layer-order-revision",
+      "note": "New, survey visualizations (layer order is a recorded judgment).",
+      "refuses": ["record_layer_order"],
+      "instructs": [],
+      "server": { "file": "src/tools/project-records.ts", "phrase": "record_layer_order refuses: ref_sha" },
+      "references": [
+        { "file": "../.claude/skills/amanuensis/references/explanations.md" }
+      ]
+    },
+    {
       "id": "runtime-boundary-field",
       "note": "New, store-only PLAN §2.2 (SO4).",
       "refuses": ["record_runtime_boundary"],

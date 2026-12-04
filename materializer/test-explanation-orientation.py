@@ -833,7 +833,11 @@ def main() -> int:
             line = next((raw for raw in listed if plain(raw).startswith("B-03")), "")
             if f"{TWO_LINES[0]} {TWO_LINES[1]}" not in " ".join(html.unescape(line).split()):
                 return f"the two-line purpose is not one list item: {plain(line)!r}"
-            holding = [i for i in re.findall(r"(?is)<li\b.*?</li>", page) if TWO_LINES[0] in i]
+            # An identifier's hover definition repeats its purpose inside title and aria-label
+            # attributes wherever another list item names it (the layer map's list names each
+            # subsystem's partners); only printed text can split the purpose.
+            printed = re.sub(r'\s(?:title|aria-label)="[^"]*"', "", page)
+            holding = [i for i in re.findall(r"(?is)<li\b.*?</li>", printed) if TWO_LINES[0] in i]
             if len(holding) != 1 or TWO_LINES[1] not in holding[0]:
                 return f"the HTML has {len(holding)} list item(s) with the purpose's first line, not one holding both"
             return None

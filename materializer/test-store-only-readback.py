@@ -19,7 +19,7 @@ Turns red when:
     not carry its `data-record` mark, or its `data-state` is not the store's value
     (an import-only page's body, a subsystem page's own status line and the
     overview's purpose included);
-  - a drawn edge of the runtime SVG, or a node or edge of the boundary SVG, does
+  - a drawn edge of the runtime SVG, or a tile or line of the layer map, does
     not carry `data-edge` / `data-node` naming its record;
   - any sabotage is not reported on its axis with its `object_type` and id, or is
     reported only as a hash drift:
@@ -32,7 +32,7 @@ Turns red when:
         coverage axis, `seam` / `finding`;
       * an edge added to the runtime SVG (one naming a real boundary, one naming
         none): content axis, `runtime-diagram-edge`;
-      * a node removed from the boundary SVG: content axis, `boundary-diagram-node`;
+      * a tile removed from the layer map: content axis, `layer-map-diagram-node`;
       * a node removed from, and a node drawn twice in, the runtime SVG: content
         axis, `runtime-diagram-node`;
       * beyond the plan's table, one per record type it adds: a disposition's
@@ -381,8 +381,10 @@ def _runtime_edge_added(record: str | None) -> Callable[[str], str]:
 
 
 def _boundary_node_removed(sid: str) -> Callable[[str], str]:
+    """A tile taken off the layer map, which replaced the boundary SVG (owner, 2026-12-03)."""
+
     def edit(text: str) -> str:
-        found = re.search(rf'<g class="boundary-svg-node"[^>]*data-node="subsystem:{re.escape(sid)}"[^>]*>.*?</g>', text, re.S)
+        found = re.search(rf'<g class="map-tile" data-node="tile:{re.escape(sid)}"[^>]*>.*?</g>', text, re.S)
         return text if found is None else text.replace(found.group(0), "")
 
     return edit
@@ -510,8 +512,8 @@ def sabotages(facts: dict[str, Any]) -> list[tuple[str, str, Callable[[str], str
          f"runtime-boundary:{first_runtime}"),
         ("an edge no record joins added to the runtime SVG", "architecture.html",
          _runtime_edge_added(None), "content", "runtime-diagram-edge", ""),
-        ("a node removed from the boundary SVG", "architecture.html", _boundary_node_removed("F-01"),
-         "content", "boundary-diagram-node", "subsystem:F-01"),
+        ("a tile removed from the layer map", "architecture.html", _boundary_node_removed("F-01"),
+         "content", "layer-map-diagram-node", "tile:F-01"),
         # A census that skipped the runtime SVG's boxes would pass both edge rows above.
         ("a node removed from the runtime SVG", "architecture.html", _runtime_node(twice=False),
          "content", "runtime-diagram-node", f"runtime:{facts['runtime'][0][1]}"),
@@ -721,9 +723,9 @@ def main() -> int:
         def diagram_marks() -> str | None:
             text = (output / "architecture.html").read_text()
             runtime = re.search(r'<svg class="runtime-boundary-svg".*?</svg>', text, re.S)
-            boundary = re.search(r'<svg class="boundary-svg".*?</svg>', text, re.S)
+            boundary = re.search(r'<figure class="diagram" data-diagram="layer-map".*?</svg>', text, re.S)
             if runtime is None or boundary is None:
-                return "architecture.html lacks the runtime or the boundary SVG"
+                return "architecture.html lacks the runtime SVG or the layer map"
             for row_id, from_runtime, to_runtime in facts["runtime"]:
                 if len(re.findall(rf'<line[^>]*data-edge="runtime-boundary:{row_id}"', runtime.group(0))) != 1:
                     return f"the runtime SVG does not draw boundary {row_id} as one marked edge"
@@ -733,11 +735,11 @@ def main() -> int:
             if re.search(r"<line(?![^>]*data-edge=)[^>]*>", runtime.group(0) + boundary.group(0)):
                 return "an SVG draws a line with no data-edge"
             for sid in facts["subsystems"]:
-                if len(re.findall(rf'<g class="boundary-svg-node"[^>]*data-node="subsystem:{sid}"', boundary.group(0))) != 1:
-                    return f"the boundary SVG does not draw {sid} as one marked node"
+                if len(re.findall(rf'<g class="map-tile" data-node="tile:{sid}"', boundary.group(0))) != 1:
+                    return f"the layer map does not draw {sid} as one marked tile"
             for seam in facts["seams"]:
                 if f'data-edge="seam:{seam}"' not in boundary.group(0):
-                    return f"the boundary SVG draws seam {seam} with no mark"
+                    return f"the layer map draws seam {seam} with no mark"
             return None
 
         check("every drawn node and edge carries its record", diagram_marks)

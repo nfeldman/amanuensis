@@ -84,6 +84,8 @@ const ADDITIVE_TOOLS = new Set([
   // `territory_dispositions` are append-only in the same way (PLAN §2.2); a
   // withdrawal is a row too.
   "record_project_profile",
+  // `layer_orders` is append-only in the same way: the newest row is effective.
+  "record_layer_order",
   "record_runtime_boundary",
   "withdraw_runtime_boundary",
   "record_territory_disposition",

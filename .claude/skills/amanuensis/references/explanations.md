@@ -276,7 +276,7 @@ narrative.
 
 ## Project records
 
-Four more records describe the project as a whole, each kept in the store and
+Five more records describe the project as a whole, each kept in the store and
 each over a revision. The project's purpose is the explanation above; the others
 are these.
 
@@ -288,6 +288,45 @@ session, and returns `{id, name, ref_sha}`. It refuses:
 
 - `record_project_profile refuses: a name is one line of at most 120 characters` — the name is blank, has a line break or is longer.
 - `record_project_profile refuses: ref_sha <ref> does not resolve` — record the revision the name was read at.
+
+### `record_layer_order` and `get_layer_order`
+
+The pages draw the codebase as rows of layers, and the order of those rows is a
+judgment about this codebase, not a rule. Before recording one, write down the
+orderings it could take and weigh each against what you have read:
+
+- **Request flow**: what a caller touches first at the top, down to storage.
+- **Ownership**: the layers that own what subsystems share at the bottom, the
+  layers that use it above them. The seams' `schema_owner` is the evidence.
+- **Build or dependency order**: what everything else imports at the bottom.
+- **Lifecycle**: setup, then the running system, then what it publishes.
+- **One the code suggests**: a pipeline's stages, a compiler's passes, a
+  protocol's layers.
+
+Pick the one a newcomer would find natural for this codebase, and say why.
+
+`record_layer_order(principle, reason, considered, layers, labels?, ref_sha)`
+records it. `principle` names the chosen ordering in one line; the pages print it
+beside the map. `reason` is one paragraph saying why it suits this codebase.
+`considered` lists the orderings set aside, each `{principle, verdict}`, the
+verdict one line saying why not. `layers` names every layer the subsystems record,
+once each, top first, as `{layer, name}`: `layer` spelled as the subsystems
+record it, `name` a display name for the row. `labels` gives subsystems a short
+tile label, `{subsystem_id, label}`; a subsystem with none prints its full name,
+so label the ones whose names will not fit. The newest row is effective, so a
+correction is a new row: record again when a later pass shows another order fits
+better, or when a subsystem takes up a new layer. `get_layer_order()` returns the
+effective order and what it no longer covers. The writer needs an active session.
+It refuses:
+
+- `record_layer_order refuses: principle is one line of at most 120 characters` — name the ordering, not the argument for it.
+- `record_layer_order refuses: reason is one paragraph of at most 400 bytes` — say why it suits this codebase, briefly.
+- `record_layer_order refuses: considered lists 1 to 8 other orderings` — at least one ordering set aside, each with a one-line verdict.
+- `record_layer_order refuses: layers names every layer the subsystems record, once each, top first` — the refusal lists what is missing, unknown or repeated; `list_subsystems` shows each subsystem's layer.
+- `record_layer_order refuses: the name for layer <layer> is one line of at most 40 characters` — it heads a row of the map.
+- `record_layer_order refuses: the label for <id> is one line of at most 24 characters and names a subsystem once` — it is printed on a tile.
+- `record_layer_order refuses: no subsystem <id>` — label the subsystems `list_subsystems` shows.
+- `record_layer_order refuses: ref_sha <ref> does not resolve` — record the revision the order was judged at.
 
 ### `record_runtime_boundary`, `withdraw_runtime_boundary` and `get_runtime_boundaries`
 

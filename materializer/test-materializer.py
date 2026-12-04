@@ -495,8 +495,13 @@ def main() -> None:
         assert "mermaid.initialize" not in html_architecture
         assert "mermaid.min.js" not in html_architecture and "@mermaid-js" not in html_architecture
         assert '<div class="topology topology-dependency"' in html_architecture
-        assert '<div class="topology topology-seam"' in html_architecture
-        assert "jobs_queue" in html_architecture and "Connected area" in html_architecture
+        # The layer map replaced the seam topology (owner, 2026-12-03): each seam is a
+        # hidden line on it and a line of its account.
+        assert '<figure class="diagram" data-diagram="layer-map"' in html_architecture
+        assert 'data-edge="seam:SM-01"' in html_architecture
+        layer_item = re.search(r'<li id="layer-map-b-01">(.*?)</li>', html_architecture, re.S)
+        assert layer_item and "SM-01 with B-02" in re.sub(r"<[^>]+>", "", layer_item.group(1))
+        assert '<div class="topology topology-seam"' not in html_architecture
 
         # A nodes-only dependency source must fail closed into a linked layer
         # atlas rather than exposing raw Mermaid or implying edges.

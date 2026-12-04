@@ -217,7 +217,17 @@ Order the subsystems by layer, then by priority within each layer; the
 `survey-plan` narrative in Phase 7 records that order. If two subsystems are genuinely tied and the
 tiebreaker matters,
 `record_open_question(category="priority-ranking")` and proceed with
-the tiebreaker you picked. Continue to Phase 6.
+the tiebreaker you picked.
+
+**Order the layers for the pages.** The published map draws one row per
+layer, and the order of the rows is yours to judge. Weigh the orderings this
+codebase could take, pick one, and record it with `record_layer_order`,
+with a short tile label for each subsystem whose name is long. An order
+that leaves a layer out is refused:
+*"layers names every layer the subsystems record, once each, top first"*.
+`references/explanations.md`
+§ `record_layer_order` lists the orderings to weigh and every refusal. Without one the pages fall back to an order computed
+from the seams and say so. Continue to Phase 6.
 
 ## Phase 6 · Questions for the human (logged, not blocking)
 

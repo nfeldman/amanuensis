@@ -31,11 +31,9 @@ from .db import (
     table_exists,
 )
 from .diagrams import (
-    BOUNDARY_HEADING,
     RUNTIME_BOUNDARY_ABSENT,
     RUNTIME_BOUNDARY_COLUMNS,
     badge_note,
-    boundary_blocks,
     coverage_bars_model,
     coverage_blocks,
     dependency_section,
@@ -90,6 +88,7 @@ from .page import (
     Heading,
     Inline,
     Inlines,
+    Ledger,
     Link,
     List,
     ListItem,
@@ -109,6 +108,7 @@ from .page import (
     Table,
     Text,
     Topology,
+    Wholes,
 )
 from .prose import _plain, inlines, render_prose
 from .readback import (
@@ -155,6 +155,17 @@ from .readback import (
     workspace_is_bound,
 )
 from .slugs import matrix_page, matrix_slug, slugify, subsystem_page
+from .survey_figures import (
+    boundary_matrix_model,
+    file_squares_model,
+    finding_dots_model,
+    hubs_model,
+    layer_map_model,
+    ledger_rows,
+    open_findings,
+    overview_wholes,
+    survey_sources,
+)
 from .vocabulary import (
     ID_KINDS,
     OBLIGATION_BEARING_SQL,
@@ -380,6 +391,12 @@ def page_text(page: Page) -> str:
                         ["From", "Relationship", "To", "Strength", "Context"],
                         [(e.left, e.key, e.right, e.qualifier, e.detail) for e in block.edges],
                     )
+            elif isinstance(block, Wholes):
+                lines.extend([f"{w.label}: {w.figure} {w.words}" for w in block.wholes] + [""])
+            elif isinstance(block, Ledger):
+                for r in block.rows:
+                    lines.append(f"- {r.sid} {r.name}" + (f": {_words(r.purpose)}" if r.purpose is not None else ""))
+                lines.append("")
             elif isinstance(block, RecordList):
                 for record in block.records:
                     lines.append(f"- {_words(record.key)}: " + "; ".join(
@@ -1714,10 +1731,41 @@ def _empty_lens_blocks(
 ABOUT_PAGE = "about.html"
 ABOUT_TITLE = "About this survey"
 OVERVIEW_PARTS_HEADING = "Its parts"
-OVERVIEW_CLOSING = (
-    "New to this site? Start with the [{guide}](how-to-read.html). How far the survey"
-    " got is in [{about}]({about_page})."
+_SEVERITY_WORDS = {"CRITICAL": "critical", "HIGH": "high", "MEDIUM": "medium", "LOW": "low"}
+
+#: The overview's list of pages: path, title, what it holds; the lens pages fold
+#: into one line when they hold nothing (owner, 2026-12-03).
+OVERVIEW_PAGES = (
+    ("architecture.html", "Architecture", "how the parts fit together, and the layer map."),
+    ("master-plan.html", "Subsystems", "each part, its files and what the survey found in it."),
+    ("files.html", "Files", "every file the survey means to read, and whether it has."),
+    ("seams.html", "Boundaries", "where two parts share something, and which owns it."),
+    ("findings.html", "Open findings", "defects the survey confirmed and has not seen fixed."),
+    ("open-questions.html", "Decisions needed", "questions only the owner can settle."),
+    ("hot-spots.html", "Hot spots", "the parts ranked by open findings."),
+    ("vocabulary.html", "Glossary", "the words these pages use."),
 )
+
+
+def overview_pages(conn: sqlite3.Connection) -> list[Block]:
+    """The site's pages, one line each, and the guide and the back page last."""
+
+    empty = set()
+    if not open_findings(conn):
+        empty.add("findings.html")
+    if table_exists(conn, "open_questions"):
+        open_q = row(conn, "SELECT COUNT(*) AS n FROM open_questions WHERE COALESCE(resolution,'open')='open'") or {"n": 0}
+        if not int(open_q["n"] or 0):
+            empty.add("open-questions.html")
+    else:
+        empty.add("open-questions.html")
+    lines = [f"[{title}]({path}): {what}" for path, title, what in OVERVIEW_PAGES if path not in empty]
+    folded = [f"[{title}]({path})" for path, title, _what in OVERVIEW_PAGES if path in empty]
+    if folded:
+        lines.append(" and ".join(folded) + (" hold" if len(folded) > 1 else " holds") + " nothing open.")
+    lines.append(f"[{GUIDE_TITLE}](how-to-read.html): how to read these pages, for a first visit.")
+    lines.append(f"[{ABOUT_TITLE}]({ABOUT_PAGE}): how far the survey got, and its own bookkeeping.")
+    return [_bullets(lines)]
 
 
 _ABBREVIATIONS = frozenset({"e.g", "i.e", "etc", "vs", "cf"})
@@ -1860,7 +1908,7 @@ def render_index(
         subs = rows(conn, "SELECT id, name, layer, status FROM subsystems ORDER BY layer, id")
     readings = effective_explanations(conn, storage)
 
-    layers: dict[str, list[ListItem]] = {}
+    part_items: dict[str, ListItem] = {}
     for s in subs:
         sid = str(s["id"])
         reading = _reading(readings, "subsystem", sid, "purpose")
@@ -1868,20 +1916,59 @@ def render_index(
         if reading.state == "recorded" and reading.row is not None:
             text, is_body = _published_explanation(sid, "purpose", str(reading.row["body"]), None)
             purpose = text if is_body else ""
-        layer = _plain(_table_cell(s["layer"] or "")) or "Other"
-        layers.setdefault(layer, []).append(_part_item(sid, str(s["name"]), purpose))
+        part_items[sid] = _part_item(sid, str(s["name"]), purpose)
 
-    parts: list[Block] = []
-    for layer, items in layers.items():
-        if len(layers) > 1:
-            parts.append(_heading(3, layer[:1].upper() + layer[1:]))
-        parts.append(List(False, tuple(items)))
-    blocks: list[Block] = [_section(f"What {name} is", *thesis_blocks(thesis))]
-    if parts:
-        blocks.append(_section(OVERVIEW_PARTS_HEADING, *parts))
+    # The overview as the owner settled it (2026-12-03, design/index-visualizations):
+    # the recorded purpose and the revision, four bars against their wholes, the
+    # open findings named, the map in a disclosure that remembers being closed,
+    # the ledger of parts, and the site's pages. About this survey keeps the fuller
+    # bookkeeping.
+    blocks: list[Block] = [*thesis_blocks(thesis)]
+    blocks.append(Paragraph(inlines(f"Read at {checked_revision(conn)}."), css_class="overview-revision"))
+    blocks.append(Wholes(overview_wholes(conn)))
+    found = open_findings(conn)
+    if found:
+        top = str(found[0]["severity"]).upper()
+        # Up to six are named, most severe first; the rest are counted by severity.
+        first, rest = found[:6], found[6:]
+        said = _SEVERITY_WORDS.get(top, top.lower())
+        body: list[Block] = [
+            List(
+                False,
+                tuple(
+                    ListItem(
+                        inlines(
+                            f"[{f['finding_id']}](findings.html#{str(f['finding_id']).lower()})"
+                            f" {_first_sentence(_one_line(f['symptom']))}"
+                            f" In {f['subsystem_id']} {_one_line(f['subsystem_name'])}."
+                        )
+                    )
+                    for f in first
+                ),
+            )
+        ]
+        if rest:
+            sevs = [s for s in ("CRITICAL", "HIGH", "MEDIUM", "LOW") if any(str(f["severity"]).upper() == s for f in rest)]
+            spread = len({str(f["subsystem_id"]) for f in rest})
+            counts = ", ".join(
+                f"{sum(1 for f in rest if str(f['severity']).upper() == s)} {_SEVERITY_WORDS.get(s, s.lower())}" for s in sevs
+            )
+            body.append(
+                _paragraph(
+                    f"{len(rest)} more {'is' if len(rest) == 1 else 'are'} open ({counts}), across"
+                    f" {_count(spread, 'subsystem')}. All are on [Open findings](findings.html)."
+                )
+            )
+        heading = "The one open finding" if len(found) == 1 else f"Open findings, {said} first"
+        blocks.append(_section(heading, *body))
     blocks.append(
-        _paragraph(OVERVIEW_CLOSING.format(guide=GUIDE_TITLE, about=ABOUT_TITLE, about_page=ABOUT_PAGE))
+        Details("Map of the parts", (hubs_model(conn),), css_class="map-disclosure", open=True, remember="overview-map")
     )
+    purposes = {
+        str(s["id"]): item.text for s in subs if (item := part_items.get(str(s["id"]))) is not None
+    }
+    blocks.append(_section(OVERVIEW_PARTS_HEADING, Ledger(ledger_rows(conn, purposes))))
+    blocks.append(_section("Pages", *overview_pages(conn)))
 
     page = Page(name, "index.html", tuple(blocks))
     # Over the page as published, not over the thesis alone. C32's rule is about
@@ -1897,6 +1984,10 @@ def render_index(
         **_db_source("index:explanations", explanation_rows(conn)),
         **_db_source("index:identity", {"project_name": name}),
         **_db_source("index:purpose", {"state": thesis.state, "text": thesis.text}),
+        **_db_source("index:survey", survey_sources(conn)),
+        **_db_source("index:revision", checked_revision(conn)),
+        **_db_source("index:wholes", [repr(w) for w in overview_wholes(conn)]),
+        **_db_source("index:open", open_findings(conn)),
     }
     return page, sources
 
@@ -2206,9 +2297,9 @@ def render_architecture(
             *runtime_boundary_blocks(conn, _caption("Runtime boundary map")),
         ),
         _section(dependency_heading, *dependency_body),
-        # §2.5 item 2: the HTML draws this section's table as the boundary SVG.
-        _section(BOUNDARY_HEADING, *boundary_blocks(conn, _caption(BOUNDARY_HEADING))),
-        _section("Seam topology", *seam_blocks(conn, _caption("Seam topology"))),
+        # The layer map replaces the recorded-boundary drawing and the seam
+        # topology list, which repeated the Boundaries page (owner, 2026-12-03).
+        _section("Layer map", layer_map_model(conn)),
         _section("Staleness map", *staleness_blocks(conn)),
     )
     sources = {
@@ -2217,6 +2308,7 @@ def render_architecture(
         **_db_source("arch:seams", seams),
         **_db_source("arch:explanations", {"head": head, "rows": explanations}),
         **_db_source("arch:runtime", runtime_boundary_rows(conn)),
+        **_db_source("arch:survey", survey_sources(conn)),
     }
     return Page("Architecture", "architecture.html", blocks), sources
 
@@ -3188,6 +3280,9 @@ def render_findings(conn: sqlite3.Connection, storage: Path) -> RenderResult:
             f" {_count(int(examined['n'] or 0), 'examined file')}.",
         )
     else:
+        # One dot per finding above the records: where they are, at true count
+        # (owner, 2026-12-03).
+        blocks.append(finding_dots_model(conn))
         # Resolution state is the primary grouping, and it is a heading rather
         # than a column so a reader can see which group a record is in without
         # reading the row. Severity sections nest inside it; the full subsystem
@@ -3242,6 +3337,7 @@ def render_findings(conn: sqlite3.Connection, storage: Path) -> RenderResult:
         **_db_source("findings:open", fs),
         **_db_source("findings:carried", carried),
         **_db_source("findings:evidence", sorted(finding_evidence.items())),
+        **_db_source("findings:survey", survey_sources(conn)),
     }
 
 
@@ -3604,7 +3700,8 @@ def render_seams(conn: sqlite3.Connection, storage: Path) -> RenderResult:
     seams = rows(conn, "SELECT * FROM seams ORDER BY id")
     assess = rows(conn, "SELECT * FROM seam_assessability")
     asmap = {a["seam_id"]: a for a in assess}
-    blocks: list[Block] = list(seam_blocks(conn, "Seams"))
+    # The matrix first: every boundary at once, by layer (owner, 2026-12-03).
+    blocks: list[Block] = [boundary_matrix_model(conn), *seam_blocks(conn, "Boundaries")]
     if not seams:
         blocks.append(_paragraph("_No seams recorded yet._"))
     else:
@@ -3628,8 +3725,8 @@ def render_seams(conn: sqlite3.Connection, storage: Path) -> RenderResult:
                 )
             )
             records[-1] = replace(records[-1], record=f"seam:{s['id']}")
-        blocks.append(RecordList("seam", "Seams", tuple(records)))
-    return Page("Seams", "seams.html", tuple(blocks)), _db_source("seams:all", seams) | _db_source("seams:assess", assess)
+        blocks.append(RecordList("seam", "Boundaries", tuple(records)))
+    return Page("Seams", "seams.html", tuple(blocks)), _db_source("seams:all", seams) | _db_source("seams:assess", assess) | _db_source("seams:survey", survey_sources(conn))
 
 
 def render_contradictions(conn: sqlite3.Connection, storage: Path) -> RenderResult:
@@ -5158,6 +5255,8 @@ def render_files(conn: sqlite3.Connection, storage: Path) -> RenderResult:
                     str(defects.get(file_path, 0)),
                 ]
             )
+        # One square per file above the ledger: coverage at true size (owner, 2026-12-03).
+        blocks.append(file_squares_model(conn))
         blocks.append(_table("Files", ("File", "Owners", "Standing", "Examined at", "Open defects"), body))
     blocks.append(coverage_bars_model(conn))
 
@@ -5165,6 +5264,7 @@ def render_files(conn: sqlite3.Connection, storage: Path) -> RenderResult:
         **_db_source("files:standing", standing),
         **_db_source("files:defects", defects),
         **_db_source("files:git", git),
+        **_db_source("files:survey", survey_sources(conn)),
     }
     return Page("Files", "files.html", tuple(blocks)), sources
 

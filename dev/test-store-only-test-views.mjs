@@ -73,7 +73,14 @@ const MJS_TESTS = [
   "test-invariants",
 ].map((name) => `mcp-server/${name}.mjs`);
 
-const TESTS = [...PY_TESTS, ...MJS_TESTS];
+// A test deleted after this packet because its subject left the pages: its figures stay in BASE
+// as the record of the start, and the gate no longer reads it.
+const RETIRED = {
+  "materializer/test-orientation-diagram.py":
+    "O8 retired 2026-12-04: the architecture page's boundary diagram gave way to the layer map, gated by SF1",
+};
+
+const TESTS = [...PY_TESTS, ...MJS_TESTS].filter((path) => !RETIRED[path]);
 
 // Per file at the packet's start (91f2688): assertion lines, literals naming an .html page.
 // Only files that named a generated .md page then are held to the second figure.

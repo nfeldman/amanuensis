@@ -57,6 +57,7 @@ from .page import (
     InlineAnchor,
     InlineMarker,
     Inlines,
+    Ledger,
     LifecycleTable,
     Link,
     List,
@@ -77,6 +78,7 @@ from .page import (
     Text,
     Topology,
     TraceNode,
+    Wholes,
 )
 from .prose import (
     DISPLAY_STATUS,
@@ -1059,6 +1061,93 @@ class _HtmlWriter:
         )
 
     @staticmethod
+    def _segments(segments: Sequence[tuple[str, int, str]], css: str = "segbar") -> str:
+        drawn = [(label, n, tone) for label, n, tone in segments if n > 0]
+        said = ", ".join(f"{n} {label.lower()}" for label, n, _tone in drawn) or "none"
+        spans = "".join(
+            f'<span class="seg seg-{html.escape(tone, quote=True)}" style="flex:{n} 1 0" title="{html.escape(f"{label}: {n}", quote=True)}"></span>'
+            for label, n, tone in drawn
+        )
+        return f'<span class="{css}" role="img" aria-label="{html.escape(said, quote=True)}">{spans}</span>'
+
+    @classmethod
+    def _wholes(cls, block: Wholes) -> str:
+        """The overview's bars, each a count against its whole, with the words that say it."""
+
+        out = []
+        for whole in block.wholes:
+            legend = "".join(
+                f'<span><i class="sw seg-{html.escape(tone, quote=True)}"></i>{html.escape(label)}</span>'
+                for label, n, tone in whole.segments
+                if n > 0
+            )
+            out.append(
+                '<div class="whole">'
+                f'<p class="whole-label"><a href="{html.escape(whole.href, quote=True)}">{html.escape(whole.label)}</a></p>'
+                f'<p class="whole-figure"><b>{html.escape(whole.figure)}</b> {html.escape(whole.words)}</p>'
+                + cls._segments(whole.segments)
+                + f'<p class="whole-legend">{legend}</p></div>'
+            )
+        return f'<div class="wholes">{"".join(out)}</div>'
+
+    @classmethod
+    def _ledger(cls, block: Ledger) -> str:
+        """One row per subsystem, in layer order; the detail opens under its row. `site.js` reorders it."""
+
+        severity = {"CRITICAL": "critical", "HIGH": "high", "MEDIUM": "medium", "LOW": "low"}
+        parts = [
+            # The sort control is built by `site.js`, so a page read without scripts
+            # carries no control that does nothing.
+            '<div class="ledger" data-ledger>',
+            '<p class="ledger-head" aria-hidden="true"><span>Subsystem</span><span>Files read</span>'
+            "<span>Findings</span><span>Boundaries</span></p>",
+        ]
+        layer = None
+        for row in block.rows:
+            if row.layer != layer:
+                layer = row.layer
+                parts.append(f'<p class="ledger-layer" data-layer="{html.escape(row.layer, quote=True)}">{html.escape(row.layer_name)}</p>')
+            to_read = row.read + row.changed + row.unread
+            opened = sum(n for _s, n in row.open_by_severity)
+            files = (
+                cls._segments((("Read", row.read, "read"), ("Changed since read", row.changed, "changed"), ("Not yet read", row.unread, "hollow")), "meter")
+                if to_read
+                else '<span class="meter"></span>'
+            )
+            files_words = f"{row.read + row.changed} of {to_read}" if to_read else "none to read"
+            found = cls._segments(
+                (*((f"Open, {severity[s]}", n, severity[s]) for s, n in row.open_by_severity), ("Repaired", row.repaired, "read")), "meter"
+            ) if opened or row.repaired else '<span class="meter"></span>'
+            found_words = (
+                f"{opened} open" + (f", {row.repaired} repaired" if row.repaired else "") if opened
+                else (f"{row.repaired} repaired" if row.repaired else "none")
+            )
+            bounds_words = f"{row.boundaries}" if row.boundaries else "none"
+            # The purpose line holds the linked name; without one the name links alone.
+            named = (
+                _inlines_html(row.purpose)
+                if row.purpose is not None
+                else f'<a href="{html.escape(row.href, quote=True)}">{html.escape(row.name)}</a>'
+            )
+            excluded = f"; {row.excluded} more excluded" if row.excluded else ""
+            detail = (
+                f"<p>Files: {row.read} read, {row.changed} changed since read, {row.unread} not yet read{excluded}."
+                f" Findings: {html.escape(found_words)}. Boundaries: {html.escape(row.partners)}.</p>"
+            )
+            parts.append(
+                f'<details class="ledger-row" data-sub="{html.escape(row.sid, quote=True)}" data-layer="{html.escape(row.layer, quote=True)}"'
+                f' data-position="{row.position}"'
+                f' data-open="{opened}" data-repaired="{row.repaired}" data-boundaries="{row.boundaries}">'
+                f'<summary><span class="ledger-sub"><b data-identifier-defined>{html.escape(row.sid)}</b> {named}</span>'
+                f'<span class="ledger-cell">{files}<span class="num">{html.escape(files_words)}</span></span>'
+                f'<span class="ledger-cell">{found}<span class="num">{html.escape(found_words)}</span></span>'
+                f'<span class="ledger-cell"><span class="num">{html.escape(bounds_words)}</span></span></summary>'
+                f'<div class="ledger-detail">{detail}</div></details>'
+            )
+        parts.append("</div>")
+        return "".join(parts)
+
+    @staticmethod
     def _diagram(block: Diagram) -> str:
         """A drawn figure with the account beside it, or the sentence that says why none is drawn (§7, Appendix B)."""
 
@@ -1607,7 +1696,12 @@ class _HtmlWriter:
                 self._elements(block.blocks, out)
                 out.append("</section>")
             elif isinstance(block, Details):
-                out.append(f'<details class="{html.escape(block.css_class, quote=True)}"><summary>{html.escape(block.summary)}</summary>')
+                opened = " open" if block.open else ""
+                remember = f' data-remember="{html.escape(block.remember, quote=True)}"' if block.remember else ""
+                out.append(
+                    f'<details class="{html.escape(block.css_class, quote=True)}"{opened}{remember}>'
+                    f"<summary>{html.escape(block.summary)}</summary>"
+                )
                 self._elements(block.blocks, out)
                 out.append("</details>")
             elif isinstance(block, Marked):
@@ -1663,6 +1757,10 @@ class _HtmlWriter:
             return f'<p class="finding-badge-note">{html.escape(block.text, quote=False)}</p>'
         if isinstance(block, Diagram):
             return self._diagram(block)
+        if isinstance(block, Wholes):
+            return self._wholes(block)
+        if isinstance(block, Ledger):
+            return self._ledger(block)
         if isinstance(block, DiagramSource):
             return f'<figure class="figure"><figcaption class="figure-label">Diagram source</figcaption><pre class="diagram-source">{html.escape(block.source)}</pre></figure>'
         raise TypeError(f"not a block kind: {type(block).__name__}")

@@ -1973,7 +1973,7 @@ def svg_ids(diagram: Diagram) -> tuple[str, str]:
     return f"{stem}-title", f"{stem}-desc"
 
 
-def svg_root(diagram: Diagram, height: float, description: str, body: Sequence[str]) -> str:
+def svg_root(diagram: Diagram, height: float, description: str, body: Sequence[str], width: float = VIEW_WIDTH) -> str:
     """The `<svg>` element around a diagram's drawn parts (Appendix B rule 8).
 
     A diagram with no link is one image: `role="img"`, named by its title and
@@ -1986,8 +1986,8 @@ def svg_root(diagram: Diagram, height: float, description: str, body: Sequence[s
 
     title_id, desc_id = svg_ids(diagram)
     head = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" class="diagram-svg" viewBox="0 0 {VIEW_WIDTH} {_n(height)}" '
-        f'width="{VIEW_WIDTH}"'
+        f'<svg xmlns="http://www.w3.org/2000/svg" class="diagram-svg" viewBox="0 0 {_n(width)} {_n(height)}" '
+        f'width="{_n(width)}"'
     )
     title = f'<title id="{title_id}">{escape(diagram.title, quote=False)}</title>'
     desc = f'<desc id="{desc_id}">{escape(description, quote=False)}</desc>'
@@ -2015,6 +2015,10 @@ def svg_root(diagram: Diagram, height: float, description: str, body: Sequence[s
 def draw_svg(diagram: Diagram) -> str:
     """A diagram as one inline SVG: a fixed 960-wide viewBox, tokens for colour, no script."""
 
+    from .survey_figures import DRAWERS  # noqa: PLC0415 — it imports this module
+
+    if diagram.kind in DRAWERS:
+        return DRAWERS[diagram.kind](diagram)
     if diagram.kind == "coverage-bars":
         return _draw_bars(diagram)
     if diagram.kind == KIND_SEAM:

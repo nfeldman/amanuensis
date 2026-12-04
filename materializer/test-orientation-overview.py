@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""Gate for the two-part overview (owner, 2026-11-26; first orientation packet O9).
+"""Gate for the overview (owner, 2026-11-26; first orientation packet O9),
+as the owner reshaped it on 2026-12-03 (design/index-visualizations).
 
-The overview says what the codebase is and what its parts are, and nothing
-else. The survey's own bookkeeping is on a back page, About this survey, and
-each page's provenance (branch, commit, freshness, how it was rendered) is in
-its footer.
+The overview opens with what the codebase is, then the survey's wholes and its
+parts: four bars, the open findings, a map, and a ledger with one row per
+subsystem. The survey's fuller bookkeeping stays on a back page, About this
+survey, and each page's provenance (branch, commit, freshness, how it was
+rendered) is in its footer.
 
 Turns red when:
 
-  - the overview's H2 sections are not exactly "What <codebase> is" and "Its
-    parts", or the first does not carry the recorded purpose;
-  - "Its parts" does not list every subsystem once, under its layer, linked to
+  - the overview does not open with the recorded purpose, ahead of any
+    section; or, with no finding open, its H2 sections are not exactly "Its
+    parts" and "Pages";
+  - "Its parts" does not hold every subsystem once, under its layer, linked to
     its page; or a part's line is not its name followed by the first sentence
     of its recorded purpose, cut at a colon, without repeating the name; or a
     part with no purpose recorded carries anything but its name;
-  - the overview carries any of the survey's bookkeeping (the old status
-    sections, the lens routes, the method's identity sentence) or a digit;
-  - its closing line does not link the Reader's guide and About this survey,
+  - the overview carries any of the survey's old bookkeeping (the old status
+    sections, the lens routes, the method's identity sentence);
+  - its list of pages does not link the Reader's guide and About this survey,
     or either page is not published;
   - About this survey is not the last page of the Method group, or lacks the
     bookkeeping sections the overview gave up;
@@ -110,7 +113,7 @@ B01_PURPOSE = (
     " and returns the row. It never writes."
 )
 B01_LINE = "Read path reads every record by key."
-EXPECTED_H2 = (f"What {PROJECT} is", "Its parts")
+EXPECTED_H2 = ("Its parts", "Pages")
 LAYER_HEADINGS = ("Backend", "Frontend")
 GUIDE_LINK = ("Reader's guide", "how-to-read.html")
 ABOUT_LINK = ("About this survey", "about.html")
@@ -257,7 +260,7 @@ def nav_group(text: str, group: str) -> list[str]:
 
 # ---------------------------------------------------------------------------
 def main() -> int:
-    emit("GATE O9 — the two-part overview")
+    emit("GATE O9 — the overview")
     emit("")
 
     with tempfile.TemporaryDirectory(prefix="o9-gate-") as tmpdir:
@@ -288,16 +291,19 @@ def main() -> int:
             got = tuple(html_h2_titles(page))
             return None if got == EXPECTED_H2 else f"the overview's H2 sections are {list(got)!r}, not {list(EXPECTED_H2)!r}"
 
-        check("the overview has two sections: what the codebase is, and its parts", two_sections)
+        check("with no finding open, the overview's sections are its parts and its pages", two_sections)
 
         def purpose_first() -> str | None:
-            body = html_text(html_section(page, EXPECTED_H2[0]))
-            return None if PURPOSE in body else f"the first section reads {body[:160]!r}, not the recorded purpose"
+            body = html_text(page.split("<h2", 1)[0].split("overview-revision", 1)[0])
+            return None if PURPOSE in body else f"the overview opens with {body[-160:]!r}, not the recorded purpose"
 
-        check("the first section is the recorded purpose", purpose_first)
+        check("the overview opens with the recorded purpose", purpose_first)
 
-        parts = html_section(page, EXPECTED_H2[1])
-        items = [html_text(li) for li in re.findall(r"<li\b[^>]*>(.*?)</li>", parts, re.S)]
+        parts = html_section(page, EXPECTED_H2[0])
+        items = [
+            html_text(row)
+            for row in re.findall(r'<span class="ledger-sub">(?:<b[^>]*>[^<]*</b>)?\s*(.*?)</span><span class="ledger-cell">', parts, re.S)
+        ]
 
         def every_part_once() -> str | None:
             links = anchors(parts)
@@ -308,7 +314,7 @@ def main() -> int:
                 hits = [href for text, href in links if text == name]
                 if hits != [target]:
                     return f"{name!r} is linked {hits!r}, not once to {target}"
-            heads = [html_text(h) for h in re.findall(r"<h3\b[^>]*>(.*?)</h3>", parts, re.S)]
+            heads = [html_text(h) for h in re.findall(r'<p class="ledger-layer"[^>]*>(.*?)</p>', parts, re.S)]
             if tuple(h.lstrip("§").strip() for h in heads) != LAYER_HEADINGS:
                 return f"the layer headings are {heads!r}, not {list(LAYER_HEADINGS)!r}"
             return None
@@ -329,12 +335,9 @@ def main() -> int:
             for words in BOOKKEEPING:
                 if words in text:
                     return f"the overview still carries {words!r}"
-            digits = re.findall(r"\d", text)
-            if digits:
-                return f"the overview prints a digit: {text[:200]!r}"
             return None
 
-        check("the overview carries no bookkeeping and no figure", no_bookkeeping)
+        check("the overview carries none of the old bookkeeping", no_bookkeeping)
 
         def closing_line() -> str | None:
             links = anchors(page)
@@ -345,7 +348,7 @@ def main() -> int:
                     return f"{target} is not published"
             return None
 
-        check("the closing line links the Reader's guide and About this survey", closing_line)
+        check("the list of pages links the Reader's guide and About this survey", closing_line)
 
         def about_page() -> str | None:
             if not about_html:

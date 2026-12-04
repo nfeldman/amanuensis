@@ -203,6 +203,9 @@ class Details:
     summary: str
     blocks: tuple[Block, ...]
     css_class: str = "vocabulary-disclosure"
+    # Drawn open; and, when `remember` names it, the page keeps the reader's choice.
+    open: bool = False
+    remember: str = ""
 
 
 @dataclass(frozen=True)
@@ -583,11 +586,57 @@ class Facets:
     values: tuple[tuple[str, tuple[str, ...]], ...] = ()
 
 
+@dataclass(frozen=True)
+class Whole:
+    """One bar on the overview: a count against the whole it is part of."""
+
+    label: str
+    # The figure, then the words after it: ("54", "of 780 read").
+    figure: str
+    words: str
+    href: str
+    # (what a segment counts, how many, its colour token), in drawing order.
+    segments: tuple[tuple[str, int, str], ...]
+
+
+@dataclass(frozen=True)
+class Wholes:
+    wholes: tuple[Whole, ...]
+
+
+@dataclass(frozen=True)
+class LedgerRow:
+    """One subsystem in the overview's ledger, with what each column counts."""
+
+    sid: str
+    name: str
+    href: str
+    layer: str
+    layer_name: str
+    # The order the rows are printed in: layer order.
+    position: int
+    purpose: Inlines | None
+    read: int
+    changed: int
+    unread: int
+    excluded: int
+    open_by_severity: tuple[tuple[str, int], ...]
+    repaired: int
+    boundaries: int
+    # Who it shares boundaries with, in words.
+    partners: str
+
+
+@dataclass(frozen=True)
+class Ledger:
+    rows: tuple[LedgerRow, ...]
+
+
 Block = (
     Heading | Paragraph | List | Code | Quote | Anchor | RecordMarker | Section | Marked | Details
     | Table | EnumTable | LifecycleTable | RecordList | SummaryList | Atlas | Topology
     | RuntimeDiagram | BoundaryDiagram | CoverageIndex | ConcernChecklist
-    | RelationshipTrace | StalenessBars | DiagramSource | Diagram | BadgeNote
+    | RelationshipTrace | StalenessBars | DiagramSource | Diagram | BadgeNote | Wholes | Ledger
 )
 
 

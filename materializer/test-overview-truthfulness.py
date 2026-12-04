@@ -15,9 +15,9 @@ Turns red when:
     the first paragraph instead of publishing the named instruction;
   - a thesis carrying status vocabulary reaches the published overview, or the
     publish stays green when it does;
-  - the overview is not the two parts the owner set (2026-11-26): the thesis
-    under "What <codebase> is", then "Its parts", and nothing that names the
-    method; or About this survey, where the bookkeeping moved, does not open
+  - the overview is not as the owner reshaped it (2026-12-03): the thesis
+    first, ahead of every section, then the open findings, "Its parts" and
+    "Pages", and nothing that names the method; or About this survey, where the bookkeeping moved, does not open
     with four separately named status dimensions and one linked count per
     `finding_resolution_state` value;
   - a status dimension reports a number the fixture's store contradicts, a
@@ -141,7 +141,8 @@ OFFENDING_THESIS = (
     "The conspectus is 34/34 mapped and every subsystem is fully surveyed."
 )
 
-OVERVIEW_SECTIONS = (THESIS_HEADING, "Its parts")
+# The fixture holds one open finding, a high one, so the overview names it.
+OVERVIEW_SECTIONS = ("Open findings, high first", "Its parts", "Pages")
 ABOUT_SECTIONS = ("Where the record stands", "Findings by resolution state")
 STATUS_DIMENSIONS = (
     "Source alignment",
@@ -984,12 +985,12 @@ def main() -> int:
         def thesis_slot_position() -> str | None:
             if not index:
                 return "the published overview index.html is not readable"
-            body = plain(section(index, THESIS_HEADING))
+            body = plain(article(index).split("<h2", 1)[0])
             if THESIS_SENTENCE not in body:
-                return f"the thesis does not render under the overview's '{THESIS_HEADING}' heading"
+                return "the thesis does not open the overview ahead of its sections"
             return None
 
-        check("the thesis renders in its own named section", thesis_slot_position)
+        check("the thesis opens the overview, ahead of its sections", thesis_slot_position)
 
         def identity_first() -> str | None:
             if not index:
@@ -1036,7 +1037,7 @@ def main() -> int:
                 )
             return None
 
-        check("the overview is two parts, and About this survey opens with the status", source_order)
+        check("the overview's sections are as settled, and About this survey opens with the status", source_order)
 
         def four_dimensions() -> str | None:
             if not about:

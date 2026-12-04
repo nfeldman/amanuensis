@@ -281,7 +281,7 @@ way: paths its ignore files match leave the survey set.
 
 <!-- TOOL-INVENTORY-START -->
 
-_233 tools across 50 groups. Generated from `tools/list` — do not hand-edit._
+_235 tools across 50 groups. Generated from `tools/list` — do not hand-edit._
 
 ### `artifacts` (3)
 
@@ -621,11 +621,13 @@ _233 tools across 50 groups. Generated from `tools/list` — do not hand-edit._
 | `end_session` | Mark a session ended with an outcome ('completed', 'deferred', 'superseded', etc.). Not required — sessions are still valid while open — but closing them makes the activity log legible. |
 | `list_sessions` | List sessions, newest first. Filter by state ('active' = not ended, 'ended' = ended, or omit for all). |
 
-### `project-records` (5)
+### `project-records` (7)
 
 | Tool | Description |
 |---|---|
 | `record_project_profile` | Record the project's name, bound to a revision: the replacement for the codebase line of the onboarding report. The name is one line of at most 120 characters. The record is append-only: the newest row is the effective name, and a correction is a new row. Returns a receipt. |
+| `record_layer_order` | Record how the published pages lay the codebase out: the order of its layers, top first, and the principle that order follows. Weigh the orderings this codebase could take (request flow, ownership of what subsystems share, build or dependency order, lifecycle, or one the code suggests) before choosing. principle is one line of at most 120 characters naming the chosen ordering; reason is one paragraph of at most 400 bytes saying why it suits this codebase; considered lists 1 to 8 orderings set aside, each {principle, verdict}. layers names every layer the subsystems record, once each, top first, as {layer, name}: layer is spelled as the subsystems record it and name is a display name of at most 40 characters. labels is optional: {subsystem_id, label}, a tile label of at most 24 characters per subsystem; a subsystem with none prints its full name. The record is append-only: the newest row is effective, so a correction is a new row. Returns a receipt. |
+| `get_layer_order` | Read the effective layer order: {recorded, id, principle, reason, considered, layers (top first, each {layer, name}), labels ({subsystem_id, label}), ref_sha, session_id, recorded_at}, and how it stands against the subsystems now: layers_not_ordered (layers a subsystem records that the order does not name), layers_no_longer_recorded, and subsystems_without_label. With none recorded, {recorded: false, layers_now}. Every field is authored by a model and is served whole; model_calls is 0. It needs no session and writes nothing. |
 | `record_runtime_boundary` | Record one crossing between runtimes on the runtime boundary map: from_runtime (with its from_language), to_runtime and the mechanism of the crossing, with notes and the evidence it was read from. Each of from_runtime, from_language, to_runtime and mechanism is one line of at most 120 characters with no '\|'; notes is one line of at most 400 UTF-8 bytes. At least one evidence row is required and at most 64 may be cited. The record is append-only: the newest row per (from_runtime, to_runtime, mechanism) is the effective one, so a correction is a new row, and withdraw_runtime_boundary removes an edge. Returns a receipt. |
 | `withdraw_runtime_boundary` | Withdraw a crossing from the runtime boundary map: the edge named by from_runtime, to_runtime and mechanism, which has to be on the map now, with an optional one-line reason of at most 400 UTF-8 bytes. The withdrawal is a new row and the earlier rows are kept; recording the edge again puts it back. Returns a receipt. |
 | `get_runtime_boundaries` | Read the runtime boundary map: the effective crossing for each (from_runtime, to_runtime, mechanism) as {id, from_runtime, from_language, to_runtime, mechanism, notes, origin (recorded or imported), ref_sha, session_id, recorded_at, evidence_ids}, ordered by edge, and how many edges were withdrawn. An imported crossing carries no evidence. Every row is authored by a model and is served whole; model_calls is 0. It needs no session and writes nothing. |
