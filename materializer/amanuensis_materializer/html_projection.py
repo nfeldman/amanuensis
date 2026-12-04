@@ -40,7 +40,6 @@ from .page import (
     Badge,
     BadgeNote,
     Block,
-    BoundaryDiagram,
     Break,
     Chip,
     Code,
@@ -590,28 +589,6 @@ def _atlas_badges(item: AtlasItem) -> str:
         '<div class="atlas-badges" role="group" aria-label="Open findings'
         f'{" (under review)" if review else ""}">{pills}{review}</div>'
     )
-
-
-def _boundary_badges(badges: tuple[Badge, ...], subsystem: str, x: float, y: float, box_w: float) -> str:
-    """A boundary box's badges, right-aligned along its top edge, each a rectangle and its short mark (A4)."""
-
-    widths = [10 + 6.6 * len(f"{b.short} {b.count}") for b in badges]
-    cursor = x + box_w - sum(widths) - 4 * (len(badges) - 1) - 2
-    out: list[str] = []
-    for badge, width in zip(badges, widths, strict=True):
-        words = badge.label + (" (under review)" if badge.review else "")
-        dash = ' stroke-dasharray="3 2"' if badge.review else ""
-        out.append(
-            f'<g class="boundary-svg-badge"{_badge_attrs(badge, subsystem)}>'
-            f"<title>{html.escape(words)}</title>"
-            f'<rect x="{round(cursor, 1):g}" y="{round(y - 9, 1):g}" width="{round(width, 1):g}" height="16" rx="2"'
-            f' fill="var(--surface)" stroke="var(--{_BADGE_TONE[badge.measure]})" stroke-width="2"{dash}/>'
-            f'<text x="{round(cursor + width / 2, 1):g}" y="{round(y + 3, 1):g}" text-anchor="middle" font-size="11"'
-            f' font-family="var(--mono)" fill="var(--text)">{html.escape(badge.short)} {badge.count}</text>'
-            "</g>"
-        )
-        cursor += width + 4
-    return "".join(out)
 
 
 _START_TAG = re.compile(r"^<([a-zA-Z][a-zA-Z0-9]*)")
@@ -1182,151 +1159,6 @@ class _HtmlWriter:
         )
 
     @staticmethod
-    def _boundary_diagram(block: BoundaryDiagram) -> str:
-        """Draw the recorded-boundary table as inline SVG (§2.5 item 2).
-
-        Columns are layers in table order, eight to a band; boxes are in table
-        order within a column. A line is drawn only for a row that names a seam
-        or an outgoing xref, so nothing the table does not record is drawn.
-        """
-        box_w, box_h, gap_x, gap_y, margin, per_band = 200, 44, 64, 16, 24, 8
-        layers: dict[str, list[str]] = {}
-        names: dict[str, str] = {}
-        touched: set[str] = set()
-        seams: dict[str, tuple[str, str, str]] = {}
-        xrefs: list[tuple[str, str, str, str]] = []
-        badges: dict[str, tuple[Badge, ...]] = {}
-        for row in block.rows:
-            sid = row.subsystem_id
-            if sid not in names:
-                names[sid] = row.name
-                badges[sid] = row.badges
-                layers.setdefault(row.layer, []).append(sid)
-            if not row.other_id:
-                continue
-            touched.add(sid)
-            if row.seam:
-                seams.setdefault(row.seam_id, (sid, row.other_id, row.record))
-            elif row.relation.endswith("→"):
-                xrefs.append((sid, row.other_id, row.relation.removesuffix("→").strip(), row.record))
-
-        columns = list(layers)
-        bands = [columns[i : i + per_band] for i in range(0, len(columns), per_band)]
-        boxes: dict[str, tuple[int, int]] = {}
-        parts_columns: list[str] = []
-        band_top = 0
-        for band in bands:
-            for position, layer in enumerate(band):
-                x = margin + position * (box_w + gap_x)
-                parts_columns.append(
-                    f'<text class="boundary-svg-column" x="{x}" y="{band_top + 30}">{html.escape(layer)}</text>'
-                )
-                for row_index, sid in enumerate(layers[layer]):
-                    boxes[sid] = (x, band_top + 44 + row_index * (box_h + gap_y))
-            tallest = max(len(layers[layer]) for layer in band)
-            band_top += 44 + tallest * (box_h + gap_y) + 24
-        width = 2 * margin + min(len(columns), per_band) * (box_w + gap_x) - gap_x
-        height = band_top
-
-        def ends(a: str, b: str) -> tuple[float, float, float, float]:
-            (ax, ay), (bx, by) = boxes[a], boxes[b]
-            if ax == bx:
-                if ay < by:
-                    return ax + box_w / 2, ay + box_h, bx + box_w / 2, by
-                return ax + box_w / 2, ay, bx + box_w / 2, by + box_h
-            if ax < bx:
-                return ax + box_w, ay + box_h / 2, bx, by + box_h / 2
-            return ax, ay + box_h / 2, bx + box_w, by + box_h / 2
-
-        def num(value: float) -> str:
-            return f"{round(value, 1):g}"
-
-        lines: list[str] = []
-        labels: list[str] = []
-        for seam_id, (a, b, record) in seams.items():
-            x1, y1, x2, y2 = ends(a, b)
-            lines.append(
-                f'<line class="boundary-svg-seam" x1="{num(x1)}" y1="{num(y1)}" x2="{num(x2)}" y2="{num(y2)}"{_svg_mark("edge", record)}/>'
-            )
-            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-            label_w = 12 + 6.4 * len(seam_id)
-            labels.append(
-                f'<rect class="boundary-svg-label-box" x="{num(mx - label_w / 2)}" y="{num(my - 8)}" '
-                f'width="{num(label_w)}" height="16" rx="2"/>'
-                f'<text class="boundary-svg-label" x="{num(mx)}" y="{num(my + 3.5)}">{html.escape(seam_id)}</text>'
-            )
-        for a, b, _relation, record in xrefs:
-            x1, y1, x2, y2 = ends(a, b)
-            length = max(((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5, 1.0)
-            ux, uy = (x2 - x1) / length, (y2 - y1) / length
-            edge_mark = _svg_mark("edge", record)
-            lines.append(
-                f'<line class="boundary-svg-xref" x1="{num(x1)}" y1="{num(y1)}" x2="{num(x2)}" y2="{num(y2)}"{edge_mark}/>'
-                f'<path class="boundary-svg-arrow" d="M {num(x2)} {num(y2)} '
-                f'L {num(x2 - 10 * ux - 5 * uy)} {num(y2 - 10 * uy + 5 * ux)} '
-                f'L {num(x2 - 10 * ux + 5 * uy)} {num(y2 - 10 * uy - 5 * ux)} Z"{edge_mark}/>'
-            )
-
-        nodes: list[str] = []
-        for sid, (x, y) in boxes.items():
-            name = names[sid]
-            shown = name if len(name) <= 28 else name[:27].rstrip() + "…"
-            nodes.append(
-                f'<g class="boundary-svg-node" data-subsystem="{html.escape(sid, quote=True)}"{_svg_mark("node", f"subsystem:{sid}")}>'
-                f"<title>{html.escape(f'{sid} {name}')}</title>"
-                f'<rect x="{x}" y="{y}" width="{box_w}" height="{box_h}" rx="3"/>'
-                f'<text class="boundary-svg-id" x="{x + 10}" y="{y + 18}">{html.escape(sid)}</text>'
-                f'<text class="boundary-svg-name" x="{x + 10}" y="{y + 35}">{html.escape(shown)}</text>'
-                "</g>"
-                + _boundary_badges(badges[sid], sid, x, y, box_w)
-            )
-
-        total = len(names)
-        unconnected = total - len(touched)
-        census = (
-            f"{unconnected} of {total} subsystem{'s' if total != 1 else ''} "
-            f"{'has' if unconnected == 1 else 'have'} no recorded boundary"
-        )
-        seam_count = f"{len(seams)} seam{'s' if len(seams) != 1 else ''} as labelled lines"
-        xref_count = (
-            f"{len(xrefs)} recorded dependenc{'ies' if len(xrefs) != 1 else 'y'} as arrows"
-            if xrefs
-            else ""
-        )
-        drawn = "; ".join(part for part in (seam_count, xref_count) if part)
-        account = (
-            "Each arrow is listed in the dependency graph above, and each seam line in the seam topology below"
-            if xrefs
-            else "Each line is listed in the seam topology below"
-        )
-        svg = (
-            f'<svg class="boundary-svg" xmlns="http://www.w3.org/2000/svg" '
-            f'viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" '
-            'aria-labelledby="boundary-svg-title boundary-svg-description">'
-            '<title id="boundary-svg-title">Recorded boundaries</title>'
-            f'<desc id="boundary-svg-description">{total} subsystems in {len(columns)} layer '
-            f'column{"s" if len(columns) != 1 else ""}; {html.escape(drawn)}. {html.escape(census)}. '
-            'No line is inferred from a name or a layer.</desc>'
-            + "".join(parts_columns)
-            + f'<g class="boundary-svg-lines">{"".join(lines)}</g>'
-            + f'<g class="boundary-svg-nodes">{"".join(nodes)}</g>'
-            + f'<g class="boundary-svg-labels">{"".join(labels)}</g>'
-            + "</svg>"
-        )
-        label = html.escape(block.caption or "recorded boundaries", quote=True)
-        return (
-            '<div class="boundary-projection">'
-            f'<figure class="boundary-diagram" aria-label="{label}">'
-            '<figcaption class="runtime-diagram-caption">'
-            "<strong>Recorded boundaries</strong>"
-            f"<span>{html.escape(drawn)}</span>"
-            f"<span>{html.escape(census)}</span>"
-            f"<span>{account}</span>"
-            "</figcaption>"
-            f'<div class="boundary-svg-scroll">{svg}</div></figure></div>'
-        )
-
-    @staticmethod
     def _connection_topology(block: Topology) -> str:
         kind = block.kind
         nodes: dict[str, Inlines] = {}
@@ -1743,8 +1575,6 @@ class _HtmlWriter:
             return self._connection_topology(block)
         if isinstance(block, RuntimeDiagram):
             return self._runtime_boundary_diagram(block)
-        if isinstance(block, BoundaryDiagram):
-            return self._boundary_diagram(block)
         if isinstance(block, CoverageIndex):
             return self._coverage_index(block)
         if isinstance(block, ConcernChecklist):

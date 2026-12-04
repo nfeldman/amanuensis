@@ -129,13 +129,6 @@ LEDGER_STALE_SECTIONS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
 )
 
-LEDGER_STALE_HEADING_BY_CLASSIFICATION: dict[str, str] = {
-    classification: heading
-    for heading, classifications in LEDGER_STALE_SECTIONS
-    for classification in classifications
-}
-
-
 def _ledger_row_token(subsystem_id: str, file_path: str) -> str:
     """One digest per `(subsystem_id, file_path)`, the ledger's own key.
 
@@ -1340,22 +1333,8 @@ def write_contract(output: Path, page_paths: list[str], notice: str = "") -> dic
 # Record marks and drawn elements (store-only PLAN §3.5).
 # ---------------------------------------------------------------------------
 
-#: The attributes a rendered record and a drawn node or edge carry. Nothing else
-#: in a page is named by them, so a golden page that gained only these is unchanged.
-RECORD_MARK_ATTRIBUTES = ("data-record", "data-state", "data-node", "data-edge")
-_RECORD_MARK = re.compile(r' data-(?:record|state|node|edge)="[^"]*"')
-
-
-def without_record_marks(text: str) -> str:
-    """A page with its record marks removed: what it printed before SO20 added them."""
-
-    return _RECORD_MARK.sub("", text)
-
-
 #: The diagrams whose drawn elements are read back, by their SVG's class.
-DRAWN_DIAGRAMS = {"runtime-boundary-svg": "runtime", "boundary-svg": "boundary"}
-#: The record types whose text is compared with the store's (the prose bodies).
-PROSE_RECORDS = ("narrative", "imported-body")
+DRAWN_DIAGRAMS = {"runtime-boundary-svg": "runtime"}
 #: Elements that print a whole record: two of them side by side are two records.
 _WHOLE_RECORD_TAGS = {"article", "li"}
 _VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -1418,9 +1397,7 @@ class _MarkInventory(HTMLParser):
         if within is not None:
             if tag in ("line", "path"):
                 self.drawn.setdefault(within, []).append(("edge", tag, values.get("data-edge", "")))
-            elif "data-node" in values or (tag == "rect" and "runtime-svg-node" in classes) or (
-                tag == "g" and "boundary-svg-node" in classes
-            ):
+            elif "data-node" in values or (tag == "rect" and "runtime-svg-node" in classes):
                 drawn = self.drawn.setdefault(within, [])
                 drawn.append(("node", tag, values.get("data-node", "")))
                 if tag == "g" and "data-node" in values and not closed:
@@ -2805,7 +2782,7 @@ class ProjectionVerifier:
         if text is None:
             return []  # coverage owns the missing page
         drawn = _record_occurrences(text)[1]
-        expected: dict[str, Counter[tuple[str, str, str]]] = {"runtime": Counter(), "boundary": Counter()}
+        expected: dict[str, Counter[tuple[str, str, str]]] = {"runtime": Counter()}
         for edge in runtime_boundary_rows(conn):
             record = runtime_edge_record(edge)
             expected["runtime"].update(
@@ -2816,9 +2793,8 @@ class ProjectionVerifier:
                     ("node", "rect", f"runtime:{runtime_node(edge['to_runtime'])}"),
                 ]
             )
-        # The recorded-boundary drawing left the page for the layer map, which the
-        # figure census reads (owner, 2026-12-03); a boundary SVG drawn there now is
-        # one the store's rows no longer draw.
+        # The boundaries between subsystems are drawn by the layer map, which the
+        # figure census reads.
         mismatches: list[dict[str, str]] = []
         for diagram, wanted in expected.items():
             got = Counter(drawn.get(diagram, []))
@@ -2842,8 +2818,8 @@ class ProjectionVerifier:
     def _badge_census(self, conn: Any, projection: dict[str, str]) -> list[dict[str, str]]:
         """The finding badges (A4), badge by badge, against the Hot spots measures they are read from.
 
-        The atlas and the boundary diagram each print a badge per measure above zero for a
-        subsystem at `concerns` or above, and nothing else. A badge the store does not hold, one
+        The atlas prints a badge per measure above zero for a subsystem at `concerns` or
+        above, and nothing else; a badge printed anywhere else is one the store does not hold. A badge the store does not hold, one
         missing, one whose mark disagrees with its printed words, or one whose count is not
         the store's is a content mismatch.
         """
@@ -2857,14 +2833,11 @@ class ProjectionVerifier:
         for rel, text in sorted(projection.items()):
             if Path(rel).suffix not in HTML_SUFFIXES:
                 continue
-            surfaces = {
-                "atlas": 'class="subsystem-atlas"' in text,
-                "boundary": 'class="boundary-svg-node"' in text,
-            }
-            found: dict[str, Counter[tuple[str, str, int, bool, bool]]] = {"atlas": Counter(), "boundary": Counter()}
+            surfaces = {"atlas": 'class="subsystem-atlas"' in text}
+            found: dict[str, Counter[tuple[str, str, int, bool, bool]]] = {"atlas": Counter()}
             for m in re.finditer(r'<(span|g)\b([^>]*\bdata-finding-badge="[^"]*"[^>]*)>(.*?)</\1>', text, re.S):
                 attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(2)))
-                surface = "atlas" if m.group(1) == "span" else "boundary"
+                surface = "atlas"
                 count = int(attrs.get("data-count") or -1)
                 printed = count in {int(n) for n in re.findall(r"\d+", re.sub(r"<[^>]+>", " ", m.group(3)))}
                 found[surface][(attrs.get("data-subsystem", ""), attrs["data-finding-badge"], count, attrs.get("data-under-review") == "yes", printed)] += 1

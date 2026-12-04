@@ -27,7 +27,6 @@ from .page import (
     AtlasItem,
     AtlasRegion,
     Block,
-    BoundaryDiagram,
     Chip,
     CodeSpan,
     ConcernChecklist,
@@ -521,13 +520,6 @@ class _Walk:
                     items.append(replace(item, code=code, probe=probe, primary_subsystems=where, **named))
                 families.append(replace(family, items=tuple(items)))
             return replace(block, families=tuple(families))
-        if isinstance(block, BoundaryDiagram):
-            # The rows name their subsystems in full, so the page counts both ends as named.
-            for boundary in block.rows:
-                for id_ in (boundary.subsystem_id, boundary.other_id):
-                    if id_ in self.index.names:
-                        self.named.add(id_)
-            return block
         return block
 
 

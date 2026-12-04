@@ -313,8 +313,7 @@ class Badge:
     # `crit-high`, `med-low`, `awaiting` or `undiscriminated`: the Hot spots column it is read from.
     measure: str
     count: int
-    # The short mark drawn on the boundary diagram, and the words the atlas prints.
-    short: str
+    # The words the atlas prints.
     label: str
     # The subsystem's depth is `concerns` or `adversarial`: its findings are not final.
     review: bool = False
@@ -381,29 +380,6 @@ class RuntimeRow:
 class RuntimeDiagram:
     caption: str
     rows: tuple[RuntimeRow, ...]
-
-
-@dataclass(frozen=True)
-class BoundaryRow:
-    layer: str
-    subsystem_id: str
-    name: str
-    # Empty when the row names no other end.
-    other_id: str = ""
-    relation: str = ""
-    # Whether the boundary cell links to a seam, and the seam it names.
-    seam: bool = False
-    seam_id: str = ""
-    # The record the row's line draws: `seam:<id>` or `xref:<from>:<to>:<relationship>`.
-    record: str = ""
-    # The subsystem's finding badges; every row of one subsystem carries the same ones.
-    badges: tuple[Badge, ...] = ()
-
-
-@dataclass(frozen=True)
-class BoundaryDiagram:
-    caption: str
-    rows: tuple[BoundaryRow, ...]
 
 
 # The mark a coverage cell prints for each concern review verdict; the presentation
@@ -635,7 +611,7 @@ class Ledger:
 Block = (
     Heading | Paragraph | List | Code | Quote | Anchor | RecordMarker | Section | Marked | Details
     | Table | EnumTable | LifecycleTable | RecordList | SummaryList | Atlas | Topology
-    | RuntimeDiagram | BoundaryDiagram | CoverageIndex | ConcernChecklist
+    | RuntimeDiagram | CoverageIndex | ConcernChecklist
     | RelationshipTrace | StalenessBars | DiagramSource | Diagram | BadgeNote | Wholes | Ledger
 )
 

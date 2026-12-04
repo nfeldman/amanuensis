@@ -92,6 +92,16 @@ Withdrawing a crossing that is not on the map is refused:
 `record_runtime_boundary refuses: a crossing cites the evidence it was read
 from`.
 
+## Layer order
+
+`record_layer_order` holds the order the pages draw the layers in, top first,
+the principle behind it, the orderings weighed, and a short tile label for a
+subsystem whose name is long. The Overview's map of the parts and the
+Architecture page's layer map both draw from it; with none recorded they fall
+back to an order computed from the seams and say so. `get_layer_order` reads it
+back with the layers and labels it no longer matches. What to weigh and every
+refusal are in [`explanations.md`](explanations.md) § `record_layer_order`.
+
 ## Narratives
 
 `record_narrative` holds the longer prose of a survey, one body for each

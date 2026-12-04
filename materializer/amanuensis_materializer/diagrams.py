@@ -30,8 +30,6 @@ from .page import (
     Badge,
     BadgeNote,
     Block,
-    BoundaryDiagram,
-    BoundaryRow,
     Chip,
     CoverageIndex,
     CoverageReview,
@@ -105,70 +103,6 @@ def _edge_coverage_sentence(covered: int, total: int) -> str:
         " below is what the survey recorded, not the whole dependency surface. No edge is"
         " inferred from a name, a prefix, or a nearby seam._"
     )
-
-
-#: The architecture page's boundary section. The HTML recognises the table by
-#: these four headers and draws it as an SVG, as it does the runtime table.
-BOUNDARY_HEADING = "Recorded boundaries"
-BOUNDARY_COLUMNS = ("Layer", "Subsystem", "Boundary", "Other end")
-#: What the section says when no seam or xref joins two recorded subsystems.
-BOUNDARY_NONE = "No boundary between subsystems is recorded, so no diagram is drawn."
-
-
-def boundary_relations(conn: sqlite3.Connection) -> dict[str, Any]:
-    """Nodes, edges and layer order for the recorded-boundary diagram (§2.5).
-
-    Layers are in the order the Subsystems page lists them (`ORDER BY layer`, a
-    missing layer headed "unlayered"); nodes are in ID order within a layer.
-    Edges are the recorded seams and `xrefs` and nothing else. A relation that
-    names one subsystem twice, or an ID no `subsystems` row carries, has no
-    pair of boxes to join, so it is counted in `not_drawn` instead.
-    """
-    layers: dict[str, list[dict[str, str]]] = {}
-    for s in rows(conn, "SELECT id, name, layer FROM subsystems ORDER BY layer, id"):
-        layer = s["layer"] or "unlayered"
-        layers.setdefault(layer, []).append(
-            {"id": str(s["id"]), "name": str(s["name"]), "layer": layer}
-        )
-    nodes = [node for layer in layers.values() for node in sorted(layer, key=lambda n: n["id"])]
-    known = {node["id"] for node in nodes}
-    # A seam outside the survey is drawn on no diagram (design/scope/PLAN.md §2.6a).
-    outside = set(outside_survey_seams(conn))
-    candidates = [
-        {"kind": "seam", "label": str(s["id"]), "from": str(s["party_a"]), "to": str(s["party_b"])}
-        for s in rows(conn, "SELECT id, party_a, party_b FROM seams ORDER BY id")
-        if str(s["id"]) not in outside
-    ] + [
-        {"kind": "xref", "label": str(x["relationship"]), "from": str(x["from_id"]), "to": str(x["to_id"])}
-        for x in rows(
-            conn, "SELECT from_id, to_id, relationship FROM xrefs ORDER BY from_id, to_id, relationship"
-        )
-    ]
-    edges = [
-        edge
-        for edge in candidates
-        if edge["from"] in known and edge["to"] in known and edge["from"] != edge["to"]
-    ]
-    return {
-        "layers": list(layers),
-        "nodes": nodes,
-        "edges": edges,
-        "not_drawn": len(candidates) - len(edges),
-    }
-
-
-def boundary_edge_record(edge: dict[str, Any]) -> str:
-    """The record a drawn boundary line names: its seam, or its xref's two ends and relationship."""
-
-    if edge["kind"] == "seam":
-        return f"seam:{edge['label']}"
-    return f"xref:{edge['from']}>{edge['to']}:{edge['label']}"
-
-
-def _no_boundary_sentence(unconnected: int, total: int) -> str:
-    verb = "has" if unconnected == 1 else "have"
-    noun = "subsystem" if total == 1 else "subsystems"
-    return f"{unconnected} of {total} {noun} {verb} no recorded boundary."
 
 
 RUNTIME_BOUNDARY_COLUMNS = (
@@ -392,70 +326,6 @@ def _dependency_blocks(
             )
         )
     return (*((_sentence(census),) if census else ()), Topology("dependency", caption, tuple(topology)))
-
-
-def boundary_blocks(conn: sqlite3.Connection, caption: str) -> tuple[Block, ...]:
-    """The boundary section's body: a sentence, or the census and the boundary diagram's rows."""
-
-    graph = boundary_relations(conn)
-    nodes, edges = graph["nodes"], graph["edges"]
-    if not nodes:
-        return (_sentence("_No subsystems recorded yet._"),)
-    touching: dict[str, list[tuple[str, str, str, str]]] = {node["id"]: [] for node in nodes}
-    for edge in edges:
-        record = boundary_edge_record(edge)
-        if edge["kind"] == "seam":
-            label = edge["label"]
-            touching[edge["from"]].append((f"{label} seam", label, edge["to"], record))
-            touching[edge["to"]].append((f"{label} seam", label, edge["from"], record))
-        else:
-            relationship = _safe_label(edge["label"])
-            touching[edge["from"]].append((f"{relationship} →", "", edge["to"], record))
-            touching[edge["to"]].append((f"← {relationship}", "", edge["from"], record))
-    census = _no_boundary_sentence(sum(1 for found in touching.values() if not found), len(nodes))
-    not_drawn = graph["not_drawn"]
-    skipped = (
-        f" {not_drawn} recorded relation{' names' if not_drawn == 1 else 's name'} one subsystem"
-        " twice or a subsystem with no record, and is not drawn."
-        if not_drawn
-        else ""
-    )
-    if not edges:
-        return (_sentence(f"_{BOUNDARY_NONE} {census}{skipped}_"),)
-
-    kinds = []
-    if any(edge["kind"] == "seam" for edge in edges):
-        kinds.append("seam")
-    if any(edge["kind"] == "xref" for edge in edges):
-        kinds.append("recorded dependency")
-    names = {node["id"]: node["name"] for node in nodes}
-    badges = finding_badges(conn)
-    rows_out: list[BoundaryRow] = []
-    for node in nodes:
-        sid = node["id"]
-        layer = _plain(_safe_label(node["layer"])) or "unlayered"
-        for boundary, seam_id, other, record in touching[sid] or [("none recorded", "", "", "")]:
-            rows_out.append(
-                BoundaryRow(
-                    layer=layer,
-                    subsystem_id=sid,
-                    name=_plain(_safe_label(names[sid])),
-                    other_id=other,
-                    relation=boundary,
-                    seam=bool(seam_id),
-                    seam_id=seam_id,
-                    record=record,
-                    badges=badges.get(sid, ()),
-                )
-            )
-    return (
-        _sentence(
-            f"_{census} Each {' and each '.join(kinds)} below joins two recorded subsystems;"
-            f" no line is inferred from a name or a layer.{skipped}_"
-        ),
-        BoundaryDiagram(caption, tuple(rows_out)),
-        *badge_note(conn, badges),
-    )
 
 
 def coverage_blocks(conn: sqlite3.Connection) -> tuple[Block, ...]:
@@ -834,12 +704,12 @@ def ledger_currency(conn: sqlite3.Connection, subsystem_id: str) -> dict[str, in
 
 
 #: A4's measures, in the order a subsystem's badges print: the badge key, the Hot spots
-#: measure it is read from, the short mark on the boundary diagram, and its words.
+#: measure it is read from, and its words.
 BADGE_MEASURES = (
-    ("crit-high", "crit_high", "C+H", "open critical or high"),
-    ("med-low", "med_low", "M+L", "open medium or low"),
-    ("awaiting", "awaiting", "V", "awaiting verification"),
-    ("undiscriminated", "undiscriminated", "U", "undiscriminated"),
+    ("crit-high", "crit_high", "open critical or high"),
+    ("med-low", "med_low", "open medium or low"),
+    ("awaiting", "awaiting", "awaiting verification"),
+    ("undiscriminated", "undiscriminated", "undiscriminated"),
 )
 #: Appendix B rule 2: finding badges come from `concerns` up; the first two are still under review.
 BADGE_FROM = ("concerns", "adversarial", "mapped")
@@ -864,8 +734,8 @@ def finding_badges(
         if status.get(sid) not in BADGE_FROM:
             continue
         found = tuple(
-            Badge(key, int(m[field]), short, f"{int(m[field])} {words}", status[sid] in UNDER_REVIEW)
-            for key, field, short, words in BADGE_MEASURES
+            Badge(key, int(m[field]), f"{int(m[field])} {words}", status[sid] in UNDER_REVIEW)
+            for key, field, words in BADGE_MEASURES
             if int(m[field]) > 0
         )
         if found:
@@ -883,8 +753,8 @@ def badge_note(conn: sqlite3.Connection, badges: dict[str, tuple[Badge, ...]]) -
     review = any(b.review for found in badges.values() for b in found)
     return (
         BadgeNote(
-            "Each badge is one count from the Hot spots page: open critical or high (C+H), open medium or low (M+L),"
-            f" awaiting verification (V), undiscriminated (U). Subsystems below {_DEPTH_LABELS['concerns']} carry none."
+            "Each badge is one count from the Hot spots page: open critical or high, open medium or low,"
+            f" awaiting verification, or undiscriminated. Subsystems below {_DEPTH_LABELS['concerns']} carry none."
             + (f" Those at {_DEPTH_LABELS['concerns']} or {_DEPTH_LABELS['adversarial']} are under review." if review else "")
             + f" {bare} of {len(eligible)} subsystems at {_DEPTH_LABELS['concerns']} or above show no badge: nothing is counted for"
             " them, which is not a verdict that they are clean."

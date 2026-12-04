@@ -24,7 +24,6 @@ from __future__ import annotations
 import hashlib
 import json
 import warnings
-from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC
 from pathlib import Path
@@ -147,10 +146,6 @@ def sha256_json(obj: object) -> str:
     return sha256_bytes(
         json.dumps(obj, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
     )
-
-
-def stable_sources(pairs: Iterable[tuple[str, str]]) -> dict[str, str]:
-    return dict(sorted(pairs))
 
 
 def sources_differ(prev: dict[str, str], curr: dict[str, str]) -> bool:

@@ -75,7 +75,7 @@ MIN_PAGES = 140
 
 # The block kinds the recognition hooks resolved to (SO11's HOOKS table); each must stay a kind.
 BLOCK_KINDS = (
-    "Atlas", "EnumTable", "Topology", "BoundaryDiagram", "RuntimeDiagram", "ConcernChecklist", "RecordList",
+    "Atlas", "EnumTable", "Topology", "RuntimeDiagram", "ConcernChecklist", "RecordList",
     "SummaryList", "LifecycleTable", "CoverageIndex", "Table", "Facets", "RelationshipTrace", "StalenessBars",
     "DiagramSource", "Heading", "Section", "Details", "Paragraph", "List", "Code", "Quote", "Anchor", "RecordMarker",
 )
@@ -175,10 +175,6 @@ def rebuild(store: str, root: Path) -> Path:
 
 # The block kinds the compared store pages print, collected as `write_html` runs.
 PRINTED_KINDS: set[str] = set()
-
-# Block kinds page.py still defines that no page prints any longer, with why. The
-# architecture page's boundary diagram gave way to the layer map (SF1, owner 2026-12-03).
-UNPRINTED_KINDS = {"BoundaryDiagram": "replaced by the layer map; its writer is unused"}
 
 # The elements of the block kinds no store fixture prints, compared on the `hooks`
 # fixture; each pattern is the element its writer branch prints.
@@ -387,10 +383,7 @@ def main() -> int:
                 return f"hooks {kind} #{at + 1} prints {first_difference(wanted[at] if at < len(wanted) else '', shown)}"
         if not PRINTED_KINDS:
             return "no block kind was collected from the store fixtures, so the coverage check is blind"
-        unseen = [
-            kind for kind in BLOCK_KINDS
-            if kind not in PRINTED_KINDS and kind not in HOOKS_ELEMENTS and kind not in UNPRINTED_KINDS
-        ]
+        unseen = [kind for kind in BLOCK_KINDS if kind not in PRINTED_KINDS and kind not in HOOKS_ELEMENTS]
         if unseen:
             return f"block kinds printed by no compared page: {unseen}"
         return None

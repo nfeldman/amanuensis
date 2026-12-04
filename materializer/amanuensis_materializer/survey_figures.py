@@ -46,9 +46,6 @@ KIND_SQUARES = "file-squares"
 KIND_DOTS = "finding-dots"
 KIND_LAYER_MAP = "layer-map"
 KIND_HUBS = "hubs-and-bundles"
-#: The figures whose marks carry no words of their own: a square, a dot or a
-#: cell is named by its link and its title, and the account says it in words.
-UNWORDED_KINDS = (KIND_MATRIX, KIND_SQUARES, KIND_DOTS)
 
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
 _SEVERITY_LABELS = labels("severity")

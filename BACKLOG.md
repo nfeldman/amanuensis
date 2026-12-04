@@ -95,7 +95,7 @@ real run; "read" means found by reading code and not reproduced.
   - D11 decided 2026-11-20: files on disk stay untouched after import; deleting them is the owner's, by hand.
   - D12 decided 2026-11-20: pages lose their `.md` form, a breaking output change released as `0.3.0` with a release note.
   - D13 decided 2026-11-20: the stored-prose grammar (PLAN §3.4) is the documented contract for every prose field.
-  - D14 decided 2026-11-20: illustrations are allowed and labelled; no diagram on the overview; scroll inside the frame on narrow screens.
+  - D14 decided 2026-11-20: illustrations are allowed and labelled; no diagram on the overview; scroll inside the frame on narrow screens. The overview part was reversed 2026-12-03: the overview carries the map of the parts, in a disclosure the reader can collapse.
   - D15 decided 2026-11-20: republish and real-store checks (`docs/`, AxiomDB's copy) only after the lane lands and D6's imports run.
   - D16 decided 2026-11-20, amended: legacy data needs no protecting, so the AxiomDB lanes are not paused and the next nightly open migrates the store; one `VACUUM INTO` backup is taken just before `dist` is rebuilt, as a rollback point only.
 - **Code index: find and cite code exactly, alongside reading it.** Planned 2026-11-22 as a

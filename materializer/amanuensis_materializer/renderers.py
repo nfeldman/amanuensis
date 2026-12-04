@@ -508,8 +508,6 @@ NARRATIVE_DECLINED = "A survey session {declined} to write this at `{sha}` on {d
 NARRATIVE_NO_CLAIMS = "No structural claim is recorded for this subsystem."
 CHALLENGE_HEADING = "Challenge"
 AS_WRITTEN_HEADING = "As written at onboarding"
-CHECKLIST_TITLE = "Review checklist"
-CHECKLIST_HEADERS = ("Code", "Category", "Territory", "Probe", "Primary subsystems")
 
 # §9.1's five structural categories, as the `claim_key` segment that names each
 # and the heading it groups under.  Any other segment a survey recorded is its
@@ -3097,9 +3095,6 @@ CARRIED_LEAD = {
         " store did about it._"
     ),
 }
-
-CARRIED_OUTCOME_LINKS = {"successor-finding": "successor_id"}
-
 
 def _successor_pages(conn: sqlite3.Connection) -> dict[str, str]:
     """Where each finding this store holds renders, so a successor can be linked.

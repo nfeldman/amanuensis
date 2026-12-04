@@ -1,9 +1,9 @@
 # amanuensis-materializer
 
 Renders a navigable human-facing architectural conspectus from the
-Amanuensis `memory.db`; no prose file in the storage directory is read. Every materialized
-Markdown page has a first-class HTML companion; `index.html` is the primary
-reading surface and Markdown remains the portable, inspectable projection.
+Amanuensis `memory.db`. Every page is built from the store; no prose file in the
+storage directory is read, and only prose imported from an older store is still
+parsed as Markdown. The output is HTML only.
 
 The database is the agent's source of truth. The materialized docs are
 the human's source of truth. Both exist; neither is a cache of the
@@ -11,47 +11,71 @@ other.
 
 ## What it produces
 
-Under `<project-storage>/docs/` (each `.md` page below is accompanied by a
-same-path `.html` page):
+Under `<project-storage>/docs/`:
 
 ```
-index.md                project overview, navigation
-architecture.md         runtime map + dependency graph + seam graph + staleness
-master-plan.md          subsystem registry, grouped by layer
-findings.md             confirmed findings, sortable by severity
-concerns.md             active concerns + coverage heatmap
-seams.md                inter-subsystem boundaries + assessability status
-contradictions.md       epistemic conflicts, resolved and open
-diagnosticity.md        ACH matrices (when concerns compete)
-vocabulary.md           codebase-native glossary
-field-notes.md          peripheral observations by category
-onboarding-report.md    the imported onboarding report, as written (imported stores)
-entry-point.md          the imported entry-point doc, as written (imported stores)
-concern-checklist.md    the imported concern checklist, as written (imported stores)
+index.html              Overview: purpose, four bars, open findings, map of the parts, the parts
+architecture.html       how the parts fit, runtime boundary map, dependency graph, layer map, staleness
+master-plan.html        Subsystems: the atlas, grouped by layer, with finding badges
+files.html              every file in the survey, with the file squares
+not-yet-surveyed.html   what the survey has not reached
+seams.html              Boundaries: the boundary matrix, then each seam and its contract
+vocabulary.html         Glossary: the codebase's own terms
+findings.html           Open findings, with the finding dots
+disagreements.html      records that disagree
+open-questions.html     decisions needed
+field-notes.html        leads
+stale.html              stale knowledge
+hot-spots.html          subsystems by open findings and staleness
+resolved-findings.html  resolved findings
+resolution-history.html resolution history
+resolved-leads.html     resolved leads and questions
+sessions.html           survey sessions
+contradictions.html     settled conflicts
+concerns.html           review coverage
+diagnosticity.html      competing explanations
+how-to-read.html        Reader's guide
+about.html              About this survey: how far it got, and its bookkeeping
+onboarding-report.html  the imported onboarding report, as written (imported stores)
+entry-point.html        the imported entry-point doc, as written (imported stores)
+concern-checklist.html  the imported concern checklist, as written (imported stores)
 subsystems/
-  b01-<slug>.md         per-subsystem survey pages
-  ...
+  b01-<slug>.html       one page per subsystem
 diagnosticity/
-  dm-<id>.md            per-matrix detail pages
+  dm-<id>.html          one page per matrix
+assets/                 site.<hash>.css and site.<hash>.js
+search-index.js         the navigation filter's index
+README.md               a pointer to index.html
 .manifest.json          diff-aware rendering manifest
 .projection-contract.json post-xref publication and read-back receipt
 ```
 
-The HTML projection is self-contained: it makes no network requests for fonts,
+The HTML is self-contained: it makes no network requests for fonts,
 stylesheets, scripts or diagram renderers. Its one stylesheet and script are
-files beside the pages (`assets/site.<hash>.css` and `.js`, from
-`amanuensis_materializer/site/`). It can be opened directly from the
-filesystem or served by any static server. Its global navigation uses
-human-facing page names and descriptions, exposes subsystem IDs without making
-them the primary label, supports name/ID/topic filtering, and keeps Markdown
-one click away for audit.
+files beside the pages, from `amanuensis_materializer/site/`. It can be opened
+directly from the filesystem or served by any static server. Every page and row
+is reachable with scripts off; the script adds the navigation filter, the parts
+list's sort buttons, selection on the maps and the remembered state of the
+Overview's map.
 
 Status, severity, evidence-quality, and survey-depth values render with plain
-language labels and explanatory hints. Recorded runtime boundaries render as
-embedded SVG with an equivalent readable relationship account. Generated
-Mermaid relationship data is projected into accessible linked relationship
-traces and staleness bars, so the browser view never depends on a client-side
-Mermaid runtime.
+language labels and explanatory hints.
+
+### Figures
+
+Every figure is inline SVG built at publish time from the store's records, with an
+account beside it that says the same in words. The read-back counts each figure's
+drawn nodes and edges against the model the store gives.
+
+- `diagrams.py`: the runtime boundary map, the survey workflow and status ladders,
+  coverage bars, the seam contract and the flow strip.
+- `survey_figures.py`: the layer map (Architecture), the map of the parts as hubs
+  and bundles (Overview), the boundary matrix (Boundaries), the file squares
+  (Files) and the finding dots (Open findings).
+
+The layers are drawn in the order a survey recorded with `record_layer_order`. With
+none recorded, they fall back to ownership order: a layer sinks below the layers
+that use what it owns, and the page says which order it used.
 
 ## Diff-aware rendering
 
@@ -71,13 +95,13 @@ On each run we:
 3. Run a global cross-reference resolver over every alive page — IDs
    like `B-01`, `CC-1`, `SM-3`, `B01-1`, `DM-5` become working links,
    skipping code fences, inline code, and self-references.
-4. Transform the finished, post-xref Markdown into HTML. Shared navigation is
-   rebuilt from the complete page plan, so renamed, added, removed, or
-   status-changed subsystems are reflected everywhere in the same run.
-5. Retire pages whose generators no longer exist (both their Markdown and
-   HTML files, plus their manifest entries, are deleted).
-6. Read both formats back independently for state markers, planned-page and
-   local-link coverage, fragment targets, and byte correspondence.
+4. Write each page model as HTML. Shared navigation is rebuilt from the
+   complete page plan, so renamed, added, removed, or status-changed
+   subsystems are reflected everywhere in the same run.
+5. Retire pages whose generators no longer exist (the HTML file and its
+   manifest entry are deleted, as is any `.md` page an older version wrote).
+6. Read the pages back for state markers, planned-page and local-link
+   coverage, fragment targets, and each record and figure against the store.
 
 Bumping `MATERIALIZER_VERSION` in `manifest.py` invalidates every page.
 `--force-full` does a full rebuild without touching the version.
@@ -106,10 +130,9 @@ On success the last line of stdout is a JSON summary the MCP server's
 `materialize_docs` tool parses.
 
 Every normal render writes `.projection-contract.json` after global
-cross-reference resolution and HTML generation, then reads both finished
-formats back on independent state, coverage, and content axes. Healthy
-Markdown cannot mask damaged HTML, or vice versa. A read-back failure makes
-the command fail.
+cross-reference resolution and HTML generation, then reads the finished pages
+back on independent state, coverage, and content axes. A read-back failure
+makes the command fail.
 
 For publication, use clean staging:
 
@@ -140,10 +163,14 @@ interpreter, to override the defaults.
 ```bash
 python3 test-materializer.py
 python3 test-readback.py
+python3 test-survey-figures.py
 ```
 
-Seeds a temp DB, runs the materializer five times (full render,
-no-op, prose change, add subsystem, remove subsystem) and verifies the
-manifest-driven behavior in both formats at each step. The read-back suite
-damages finding markers, cross-links, and stale markers in Markdown and HTML
-independently and requires the gate to turn red on the appropriate axis.
+`test-materializer.py` seeds a temp DB, runs the materializer five times (full
+render, no-op, prose change, add subsystem, remove subsystem) and verifies the
+manifest-driven behavior at each step. The read-back suite damages finding
+markers, cross-links and stale markers in the HTML and requires the gate to turn
+red on the appropriate axis. `test-survey-figures.py` (SF1) seeds two stores, one
+with a recorded layer order, and checks each survey figure, the Overview's order
+and the script's behaviours. CI runs every gate in `.github/workflows/test.yml`;
+run them one at a time, since concurrent runs can give false reds.
