@@ -1,0 +1,50 @@
+Figures on the published pages, a stored layer order, and a subsystem status that stays history while drift is reported beside it.
+
+### Changes
+
+- **Survey figures.** The Overview leads with the codebase's purpose, four bars
+  against their wholes (files read, findings, boundaries, decisions open), the open
+  findings named most severe first, and a map of the parts in a disclosure that
+  remembers being collapsed. Architecture draws one layer map in place of the
+  recorded-boundary drawing and seam topology. Boundaries gains a matrix of which
+  subsystems share a boundary, Files a square per file the survey means to read, and
+  Open findings a dot per finding. Every figure has a text list beside it.
+- **Layer order.** `record_layer_order` stores the order the pages draw the layers in,
+  the principle behind it, the orderings weighed, and short tile labels;
+  `get_layer_order` reads it back. Without one the pages fall back to ownership order,
+  where a layer sits below the layers that use what it owns, and say which order they
+  used.
+- **Status and currency.** `mapped` now reads as history: a complete pass finished at
+  a revision. A file added or missed afterwards is listed as unread in
+  `get_stale_backlog`, beside stale files, and counted as `unread_on_mapped` on the
+  dashboard. No subsystem is demoted for it. The pages print "Mapped at" the revision
+  with the unread and stale counts since, and Hot spots gains a Status column.
+- **Fixes.** Re-adding an examined file with `add_files_to_scope` and no
+  classification no longer resets it to unread or moves its revision.
+  `get_stale_backlog` no longer drops rows ledgered under a subsystem id that was
+  never registered.
+
+The store gains a `layer_orders` table. The normal server adds it when it opens a
+store. A store last opened by an earlier release is refused by
+`--consumer-read-only` until the normal server has opened it once.
+
+### Validation scope
+
+Every server and materializer CI step ran serially in a fresh clone of the release
+commit, the materializer under Python 3.11. The project's own published pages were
+rebuilt from its store with this release and read back green on state, coverage and
+content.
+
+Product efficacy remains unestablished.
+
+Install this exact prerelease with:
+
+```bash
+npm install -g @gruetech/amanuensis@0.3.0-beta.3
+amanuensis install
+amanuensis status
+```
+
+If you installed an earlier release, run `amanuensis upgrade` instead of `install`,
+then restart your agents so existing connections load the new server. Until
+`1.0.0`, breaking changes remain possible between releases.

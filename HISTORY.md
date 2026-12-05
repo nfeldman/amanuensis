@@ -5,6 +5,8 @@ receipts carry the executable evidence, exact revisions, and current claim bound
 
 ## [Unreleased]
 
+## [0.3.0-beta.3] - 2026-12-04
+
 - Draw the survey's shape on the pages. The Overview leads with the purpose, four
   bars against their wholes (files read, findings, boundaries, decisions open), the
   open findings named most severe first, a map of the parts that remembers being
@@ -16,6 +18,16 @@ receipts carry the executable evidence, exact revisions, and current claim bound
   order, its principle and the orderings weighed, with short tile labels;
   `get_layer_order` reads it back. Without one the pages fall back to ownership
   order and say so.
+- Keep a subsystem's status as history and report drift beside it. `mapped` says a
+  complete pass finished at a revision; a file added or missed afterwards is listed
+  as unread in `get_stale_backlog`, beside stale files, and counted as
+  `unread_on_mapped` on the dashboard. Nothing is refused and no subsystem is
+  demoted for it. The pages print "Mapped at" the revision, with the unread and
+  stale counts since, and Hot spots gains a Status column.
+- Fix `add_files_to_scope`: re-adding an examined file without a classification no
+  longer resets it to unread or moves its revision.
+- Fix `get_stale_backlog`: rows ledgered under a subsystem id that was never
+  registered no longer drop out of the backlog while the dashboard counts them.
 
 ## [0.3.0-beta.2] - 2026-11-27
 
