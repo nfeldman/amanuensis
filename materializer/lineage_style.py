@@ -40,7 +40,10 @@ off the current side; no start tree printed them.
 The survey figures (owner, 2026-12-03, design/index-visualizations) put a matrix
 at the top of Boundaries, squares at the top of Files and dots at the top of Open
 findings, headed Boundaries' record list with the page's own word, and replaced
-Architecture's "Recorded boundaries" and "Seam topology" with a layer map.
+Architecture's "Recorded boundaries" and "Seam topology" with a layer map. On
+2026-12-05 the layer map moved to the top of Architecture, the dependencies were
+drawn as a matrix and a graph, and the dependency list and runtime cards were
+folded under their drawings.
 `_without_survey_figures` takes the figures and the map off the current side and
 the two retired sections off the start side; SF1 holds the figures.
 
@@ -153,9 +156,22 @@ def _drop_sections(body: str, names: tuple[str, ...]) -> str:
     return body
 
 
+_FIGURE_VIEWS = re.compile(
+    r'<div class="figure-views"[^>]*>(?:\s*<div class="figure-view"[^>]*>\s*(?:<figure\b.*?</figure>\s*)?</div>)+\s*</div>\n?',
+    re.S,
+)
+_FOLDED = re.compile(
+    r'<details class="(?:dependency-list|runtime-details)-disclosure"><summary>[^<]*</summary>\n?(.*?)\n?</details>',
+    re.S,
+)
+
+
 def _without_survey_figures(body: str) -> str:
     """A current page as it read before the survey figures."""
 
+    # Architecture's dependency matrix and graph, and the two lists folded under
+    # their drawings (owner, 2026-12-05).
+    body = _FOLDED.sub(lambda m: m.group(1), _FIGURE_VIEWS.sub("", body))
     body = _drop_sections(_SURVEY_FIGURE.sub("", body), ("layer-map",))
     if 'class="content content-seams"' in body:
         # The seams page's list took its page title, Boundaries, as its label.

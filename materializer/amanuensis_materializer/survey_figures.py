@@ -17,12 +17,16 @@ and every figure reads without it.
   comes into and goes out of each layer beside it.
 - `hubs-and-bundles` (Overview): the layer rows again, the busiest subsystems
   drawn once as rails and the other boundaries between layers bundled.
+- `dependency-matrix` and `dependency-graph` (Architecture): the recorded
+  dependencies and data flows, as a row-to-column matrix and as a layered
+  graph, two views of one set of rows.
 """
 
 from __future__ import annotations
 
 import json
 import sqlite3
+from collections import defaultdict
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from html import escape
@@ -36,7 +40,7 @@ from .db import (
     survey_filter,
     table_exists,
 )
-from .diagrams import _n, _wrap, svg_root, svg_text
+from .diagrams import VIEW_WIDTH, _n, _wrap, svg_root, svg_text
 from .page import Diagram, DiagramEdge, DiagramNode, Inlines, LedgerRow, Whole
 from .slugs import subsystem_page
 from .vocabulary import labels
@@ -46,6 +50,8 @@ KIND_SQUARES = "file-squares"
 KIND_DOTS = "finding-dots"
 KIND_LAYER_MAP = "layer-map"
 KIND_HUBS = "hubs-and-bundles"
+KIND_DEP_MATRIX = "dependency-matrix"
+KIND_DEP_GRAPH = "dependency-graph"
 
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
 _SEVERITY_LABELS = labels("severity")
@@ -1390,6 +1396,458 @@ def _draw_hubs(diagram: Diagram) -> str:
     return svg_root(diagram, height + used + 10, description, body, width)
 
 
+# ---------------------------------------------------------------------------
+# Dependencies: a matrix and a layered graph of the recorded cross-references.
+# ---------------------------------------------------------------------------
+
+_RELATION_TONE = {"dependency": "var(--accent)", "data-flow": "var(--signal)"}
+_OTHER_TONE = "var(--text-muted)"
+_RELATION_RANK = {"dependency": 0, "data-flow": 1}
+_RELATION_WORDS = {"dependency": "depends on", "data-flow": "sends data to"}
+_SURE = ("confirmed", "structural")
+
+
+def _relation_tone(relationship: str) -> str:
+    return _RELATION_TONE.get(relationship, _OTHER_TONE)
+
+
+def _relation_words(relationship: str) -> str:
+    return _RELATION_WORDS.get(relationship, relationship.replace("-", " "))
+
+
+def surveyed_xrefs(conn: sqlite3.Connection, plan: LayerPlan) -> list[dict[str, Any]]:
+    """The recorded cross-references between two different subsystems the figures draw."""
+
+    if not table_exists(conn, "xrefs"):
+        return []
+    known = set(plan.names)
+    return [
+        x
+        for x in rows(
+            conn,
+            "SELECT from_id, to_id, relationship, strength, context FROM xrefs ORDER BY from_id, to_id, relationship",
+        )
+        if str(x["from_id"]) in known and str(x["to_id"]) in known and str(x["from_id"]) != str(x["to_id"])
+    ]
+
+
+def _xref_record(x: dict[str, Any]) -> str:
+    return f"xref:{x['from_id']}:{x['to_id']}:{x['relationship']}"
+
+
+def _xref_words(x: dict[str, Any], names: dict[str, str]) -> str:
+    a, b = str(x["from_id"]), str(x["to_id"])
+    said = f"{a} {names.get(a, a)} {_relation_words(str(x['relationship']))} {b} {names.get(b, b)} ({x['strength']})"
+    context = " ".join(str(x["context"] or "").split())
+    return f"{said}: {context}" if context else said
+
+
+def _relation_census(xrefs: Sequence[dict[str, Any]]) -> str:
+    kinds: dict[str, int] = {}
+    for x in xrefs:
+        kinds[str(x["relationship"])] = kinds.get(str(x["relationship"]), 0) + 1
+    parts = []
+    if kinds.get("dependency"):
+        parts.append(_plural(kinds["dependency"], "dependency", "dependencies"))
+    if kinds.get("data-flow"):
+        parts.append(_plural(kinds["data-flow"], "data flow"))
+    other = sum(n for k, n in kinds.items() if k not in _RELATION_TONE)
+    if other:
+        parts.append(_plural(other, "other link"))
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def dependency_matrix_model(conn: sqlite3.Connection) -> SurveyDiagram:
+    """Subsystem by subsystem in layer order: a filled square where the row depends on the column."""
+
+    title = "Dependency matrix"
+    caption = "Which subsystems depend on which?"
+    plan = layer_plan(conn)
+    xrefs = surveyed_xrefs(conn, plan)
+    if not xrefs:
+        return SurveyDiagram(KIND_DEP_MATRIX, "", title, caption, below="No dependency between two subsystems is recorded, so no matrix is drawn.")
+    figure = figure_rows(conn, plan)
+    index = {r.sid: i for i, r in enumerate(figure)}
+    pairs: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for x in xrefs:
+        pairs.setdefault((str(x["from_id"]), str(x["to_id"])), []).append(x)
+    nodes = []
+    for (a, b), xs in sorted(pairs.items(), key=lambda kv: (index[kv[0][0]], index[kv[0][1]])):
+        xs = sorted(xs, key=lambda x: (_RELATION_RANK.get(str(x["relationship"]), 9), str(x["relationship"])))
+        nodes.append(
+            DiagramNode(
+                f"xref:{a}:{b}",
+                f"{a} to {b}",
+                index[a],
+                index[b],
+                detail="; ".join(_xref_words(x, plan.names) for x in xs),
+                style="solid" if any(str(x["strength"]) in _SURE for x in xs) else "dashed",
+                href=figure[index[a]].href,
+                count=len(xs),
+                tone=str(xs[0]["relationship"]),
+            )
+        )
+    account = (
+        f"Each row is one of {len(figure)} subsystems, and so is each column. A filled square means the row's"
+        f" subsystem depends on the column's, or sends it data, as the survey recorded: {_relation_census(xrefs)}."
+        " A pale square is observed, a full one confirmed. Each square names what the survey wrote about the link.",
+        plan.note,
+    )
+    return SurveyDiagram(
+        KIND_DEP_MATRIX,
+        "",
+        title,
+        caption,
+        (),
+        tuple(nodes),
+        (),
+        account,
+        (),
+        read_at="Read from the xrefs and subsystems tables as they stand.",
+        figure_rows=figure,
+        layer_names=plan.layers,
+    )
+
+
+def _pale(tone: str) -> str:
+    return f"color-mix(in srgb, {tone} 35%, var(--surface))"
+
+
+def _draw_dep_matrix(diagram: Diagram) -> str:
+    assert isinstance(diagram, SurveyDiagram)
+    figure = diagram.figure_rows
+    n = len(figure)
+    cell = 16.0 if n > 40 else 18.0 if n > 30 else 22.0 if n > 20 else 28.0
+    gap, layer_w = 8.0, 104.0
+    label_w = min(220.0, max(120.0, 36 + max(len(r.label) for r in figure) * 6.6))
+    top = 52.0
+    pos: dict[str, float] = {}
+    groups: list[tuple[str, float, float]] = []
+    p, current = 0.0, None
+    for r in figure:
+        if current is not None and r.layer != current:
+            p += gap
+        if r.layer != current:
+            groups.append((r.layer, p, p))
+            current = r.layer
+        pos[r.sid] = p
+        groups[-1] = (groups[-1][0], groups[-1][1], p + cell)
+        p += cell
+    size = p
+    x0 = layer_w + label_w
+    width = max(x0 + size + 24, 480.0)
+    names = dict(diagram.layer_names)
+    body: list[str] = []
+    body.append(svg_text(["Row → column"], x0 - 8, top - 12, size=11, weight="600", anchor="end", fill="var(--text-muted)"))
+    for layer, a, b in groups:
+        body.append(svg_text(_wrap(names.get(layer, layer), 14)[:2], 0, top + (a + b) / 2, size=11, weight="600", anchor="start", fill="var(--text-muted)"))
+    filled = {(node.row, node.column) for node in diagram.nodes}
+    for i, r in enumerate(figure):
+        y = top + pos[r.sid]
+        body.append(f'<g data-sub="{_attr(r.sid)}">' + svg_text([f"{r.sid}  {_fit(r.label, int(label_w / 6.4) - 6)}"], x0 - 8, y + cell / 2, size=11, anchor="end") + "</g>")
+        body.append(
+            f'<g data-sub="{_attr(r.sid)}">'
+            + svg_text([r.sid], 0, 0, size=11, anchor="start", fill="var(--text-muted)").replace(
+                "<text ", f'<text transform="translate({_n(x0 + pos[r.sid] + cell / 2 + 4)} {_n(top - 8)}) rotate(-90)" ', 1
+            )
+            + "</g>"
+        )
+        for j, q in enumerate(figure):
+            if i != j and (i, j) not in filled:
+                body.append(_rect(x0 + pos[q.sid] + 1, y + 1, cell - 2, cell - 2, "var(--canvas-subtle)"))
+    for node in diagram.nodes:
+        a, b = figure[node.row], figure[node.column]
+        x, y = x0 + pos[b.sid], top + pos[a.sid]
+        tone = _relation_tone(node.tone)
+        fill, stroke = (tone, "") if node.style == "solid" else (_pale(tone), tone)
+        body.append(
+            f'<g data-node="{_attr(node.record)}" data-sub="{_attr(a.sid)}" data-with="{_attr(b.sid)}">'
+            f'<a href="{_attr(node.href)}" aria-label="{_attr(node.detail)}">{_title(node.detail)}'
+            + _rect(x + 1.5, y + 1.5, cell - 3, cell - 3, fill, stroke=stroke)
+            + "</a></g>"
+        )
+    height = top + size + 12
+    tones = {node.tone if node.tone in _RELATION_TONE else "" for node in diagram.nodes}
+    legend_items = []
+    if "dependency" in tones:
+        legend_items.append((_RELATION_TONE["dependency"], "", "Depends on"))
+    if "data-flow" in tones:
+        legend_items.append((_RELATION_TONE["data-flow"], "", "Sends data to"))
+    if "" in tones:
+        legend_items.append((_OTHER_TONE, "", "Other link"))
+    if any(node.style != "solid" for node in diagram.nodes):
+        legend_items.append((_pale("var(--text-muted)"), "var(--text-muted)", "Observed, not confirmed"))
+    parts, used = _legend(legend_items, 0, height + 4, width)
+    body += parts
+    description = f"{n} subsystems by {n}, {len(diagram.nodes)} ordered pairs linked: {diagram.caption}"
+    return svg_root(diagram, height + used + 10, description, body, width)
+
+
+def dependency_graph_model(conn: sqlite3.Connection) -> SurveyDiagram:
+    """The subsystems in their layer rows, an arrow for each recorded dependency or data flow."""
+
+    title = "Dependency graph"
+    caption = "Which subsystems depend on which, layer by layer?"
+    plan = layer_plan(conn)
+    xrefs = surveyed_xrefs(conn, plan)
+    if not xrefs:
+        return SurveyDiagram(KIND_DEP_GRAPH, "", title, caption, below="No dependency between two subsystems is recorded, so no graph is drawn.")
+    figure = figure_rows(conn, plan)
+    rank = {layer: i for i, (layer, _name) in enumerate(plan.layers)}
+    nodes = tuple(
+        DiagramNode(f"tile:{r.sid}", r.label, rank[r.layer], i, detail=r.name, href=r.href) for i, r in enumerate(figure)
+    )
+    edges = tuple(
+        DiagramEdge(
+            _xref_record(x),
+            str(x["from_id"]),
+            str(x["to_id"]),
+            label=str(x["relationship"]),
+            style="solid" if str(x["strength"]) in _SURE else "dashed",
+        )
+        for x in xrefs
+    )
+    account = (
+        f"Each box is a subsystem in its layer, and each arrow runs from a subsystem to one it depends on or"
+        f" sends data to: {_relation_census(xrefs)}. An arrow that passes a layer runs between its boxes; a"
+        " dashed arrow is observed, a solid one confirmed.",
+        "Point at or select a box to mark its arrows; select it again to open its page. " + plan.note,
+    )
+    return SurveyDiagram(
+        KIND_DEP_GRAPH,
+        "",
+        title,
+        caption,
+        (),
+        nodes,
+        edges,
+        account,
+        (),
+        read_at="Read from the xrefs and subsystems tables as they stand.",
+        figure_rows=figure,
+        layer_names=plan.layers,
+        marks=tuple((_xref_words(x, plan.names),) for x in xrefs),
+    )
+
+
+#: Barycentre sweeps over the rows, alternating down and up; the order with the fewest crossings is kept.
+GRAPH_SWEEPS = 12
+
+
+def _crossings(ranks: Sequence[Sequence[str]], segments: Sequence[tuple[str, str]]) -> int:
+    """Pairs of segments between the same two adjacent rows that cross."""
+
+    where = {item: (r, i) for r, items in enumerate(ranks) for i, item in enumerate(items)}
+    between: dict[int, list[tuple[int, int]]] = defaultdict(list)
+    for a, b in segments:
+        (ra, ia), (rb, ib) = where[a], where[b]
+        if ra > rb:
+            (ra, ia), (rb, ib) = (rb, ib), (ra, ia)
+        between[ra].append((ia, ib))
+    total = 0
+    for spans in between.values():
+        for k, (a1, b1) in enumerate(spans):
+            for a2, b2 in spans[k + 1 :]:
+                if (a1 - a2) * (b1 - b2) < 0:
+                    total += 1
+    return total
+
+
+def layered_order(ranks: Sequence[Sequence[str]], segments: Sequence[tuple[str, str]]) -> list[list[str]]:
+    """Each row's items reordered to cut crossings, as a layered (Sugiyama) layout does.
+
+    `segments` join items in adjacent rows. Each sweep sorts a row by the mean
+    position of its neighbours in the row before it, positions taken as a share
+    of the row's width; an item with no neighbour there keeps its own share. Ties
+    keep the current order, so the result is the same on every run.
+    """
+
+    rank_of = {item: r for r, items in enumerate(ranks) for item in items}
+    above: dict[str, list[str]] = defaultdict(list)
+    below: dict[str, list[str]] = defaultdict(list)
+    for a, b in segments:
+        upper, lower = (a, b) if rank_of[a] < rank_of[b] else (b, a)
+        below[upper].append(lower)
+        above[lower].append(upper)
+
+    def share(items: Sequence[str]) -> dict[str, float]:
+        return {item: (i + 0.5) / len(items) for i, item in enumerate(items)}
+
+    current = [list(items) for items in ranks]
+    best = [list(items) for items in current]
+    fewest = _crossings(best, segments)
+    for sweep in range(GRAPH_SWEEPS):
+        down = sweep % 2 == 0
+        order = range(1, len(current)) if down else range(len(current) - 2, -1, -1)
+        for r in order:
+            ref = share(current[r - 1] if down else current[r + 1])
+            mine = share(current[r])
+            near = above if down else below
+
+            def key(item: str, ref: dict[str, float] = ref, mine: dict[str, float] = mine, near: dict[str, list[str]] = near) -> tuple[float, float]:
+                found = [ref[x] for x in near[item] if x in ref]
+                return (sum(found) / len(found) if found else mine[item], mine[item])
+
+            current[r] = sorted(current[r], key=key)
+        count = _crossings(current, segments)
+        if count < fewest:
+            best, fewest = [list(items) for items in current], count
+    return best
+
+
+def _draw_dep_graph(diagram: Diagram) -> str:
+    assert isinstance(diagram, SurveyDiagram)
+    figure = diagram.figure_rows
+    names = dict(diagram.layer_names)
+    layers = [layer for layer, _name in diagram.layer_names if any(r.layer == layer for r in figure)]
+    rank = {layer: i for i, layer in enumerate(layers)}
+    by_sid = {r.sid: r for r in figure}
+    rank_of = {r.sid: rank[r.layer] for r in figure}
+    ranks: list[list[str]] = [[r.sid for r in figure if r.layer == layer] for layer in layers]
+    # Edges that pass a row get a waypoint in it, ordered with the boxes.
+    chains: list[list[str]] = []
+    segments: list[tuple[str, str]] = []
+    for k, edge in enumerate(diagram.edges):
+        a, b = rank_of[edge.source], rank_of[edge.target]
+        step = 1 if b > a else -1
+        chain = [edge.source]
+        for r in range(a + step, b, step) if abs(b - a) > 1 else ():
+            waypoint = f"~{k}:{r}"
+            ranks[r].append(waypoint)
+            chain.append(waypoint)
+        chain.append(edge.target)
+        chains.append(chain)
+        if a != b:
+            segments.extend(zip(chain, chain[1:], strict=False))
+    ranks = layered_order(ranks, segments)
+
+    box_w, box_h, way_w = 104.0, 46.0, 5.0
+    row_gap, label_w, margin = 66.0, 96.0, 12.0
+
+    def gap(left: str, right: str) -> float:
+        return 12.0 if not left.startswith("~") and not right.startswith("~") else 3.0
+
+    def span(items: Sequence[str]) -> float:
+        widths = sum(way_w if item.startswith("~") else box_w for item in items)
+        return widths + sum(gap(a, b) for a, b in zip(items, items[1:], strict=False))
+
+    inner = max(span(items) for items in ranks)
+    width = max(VIEW_WIDTH, label_w + inner + 2 * margin)
+    avail = width - label_w - margin
+    top = 14.0
+    x: dict[str, float] = {}
+    y_top: dict[int, float] = {}
+    for r, items in enumerate(ranks):
+        y_top[r] = top + r * (box_h + row_gap)
+        cursor = label_w + (avail - span(items)) / 2
+        for i, item in enumerate(items):
+            if i:
+                cursor += gap(items[i - 1], item)
+            w = way_w if item.startswith("~") else box_w
+            x[item] = cursor + w / 2
+            cursor += w
+    height = top + len(ranks) * (box_h + row_gap) - row_gap + 30
+
+    body: list[str] = []
+    for r, layer in enumerate(layers):
+        body.append(_rect(label_w - 6, y_top[r] - 8, width - label_w - 2, box_h + 16, "var(--canvas-subtle)", rx=4))
+        body.append(svg_text(_wrap(names.get(layer, layer), 13)[:2], 0, y_top[r] + box_h / 2, size=11, weight="600", anchor="start", fill="var(--text-muted)"))
+
+    # Each edge as points: out of its source, through its waypoints, into its target.
+    paths: list[list[tuple[float, float]]] = []
+    ports: dict[tuple[str, str], list[tuple[float, int, int]]] = defaultdict(list)
+    for k, chain in enumerate(chains):
+        a, b = rank_of[chain[0]], rank_of[chain[-1]]
+        if a == b:
+            # Within a row: out of the bottom of one box, into the bottom of the other.
+            pts = [(x[chain[0]], y_top[a] + box_h), (x[chain[-1]], y_top[a] + box_h)]
+            ports[(chain[0], "bottom")].append((x[chain[-1]], k, 0))
+            ports[(chain[-1], "bottom")].append((x[chain[0]], k, -1))
+        else:
+            down = b > a
+            pts = [(x[chain[0]], y_top[a] + (box_h if down else 0))]
+            for waypoint in chain[1:-1]:
+                r = int(waypoint.rsplit(":", 1)[1])
+                first, second = (y_top[r], y_top[r] + box_h) if down else (y_top[r] + box_h, y_top[r])
+                pts += [(x[waypoint], first - (4 if down else -4)), (x[waypoint], second + (4 if down else -4))]
+            pts.append((x[chain[-1]], y_top[b] + (0 if down else box_h)))
+            ports[(chain[0], "bottom" if down else "top")].append((pts[1][0], k, 0))
+            ports[(chain[-1], "top" if down else "bottom")].append((pts[-2][0], k, -1))
+        paths.append(pts)
+    # Spread the ends along each box's side, in the order of where they go.
+    for (sid, _side), ends in ports.items():
+        ends.sort()
+        for i, (_toward, k, at) in enumerate(ends):
+            px = x[sid] - box_w / 2 + box_w * (i + 1) / (len(ends) + 1)
+            paths[k][at] = (px, paths[k][at][1])
+
+    for k, (edge, pts) in enumerate(zip(diagram.edges, paths, strict=True)):
+        tone = _relation_tone(edge.label)
+        same_row = rank_of[edge.source] == rank_of[edge.target]
+        if same_row:
+            (x1, y1), (x2, y2) = pts
+            dip = 18 + abs(x2 - x1) * 0.12
+            d = f"M {_n(x1)} {_n(y1)} C {_n(x1)} {_n(y1 + dip)} {_n(x2)} {_n(y2 + dip)} {_n(x2)} {_n(y2)}"
+        else:
+            d = f"M {_n(pts[0][0])} {_n(pts[0][1])}"
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:], strict=False):
+                if x1 == x2 and abs(y2 - y1) <= box_h + 10:
+                    d += f" L {_n(x2)} {_n(y2)}"
+                else:
+                    ym = (y1 + y2) / 2
+                    d += f" C {_n(x1)} {_n(ym)} {_n(x2)} {_n(ym)} {_n(x2)} {_n(y2)}"
+        said = diagram.marks[k][0] if k < len(diagram.marks) else edge.record
+        dash = ' stroke-dasharray="5 3"' if edge.style != "solid" else ""
+        attrs = f'data-sub="{_attr(edge.source)}" data-with="{_attr(edge.target)}"'
+        body.append(
+            f'<path class="dep-edge" data-edge="{_attr(edge.record)}" {attrs} d="{d}" fill="none" stroke="{tone}"'
+            f' stroke-width="1.4" stroke-opacity=".7"{dash}>{_title(said)}</path>'
+        )
+        ex, ey = pts[-1]
+        pointing_down = not same_row and rank_of[edge.target] > rank_of[edge.source]
+        back = -7 if pointing_down else 7
+        body.append(
+            f'<polygon class="dep-arrow" {attrs} points="{_n(ex - 4)},{_n(ey + back)} {_n(ex + 4)},{_n(ey + back)} {_n(ex)},{_n(ey)}" fill="{tone}"/>'
+        )
+
+    for node in diagram.nodes:
+        r = by_sid[node.record.split(":", 1)[1]]
+        cx, ty = x[r.sid], y_top[rank_of[r.sid]]
+        lx = cx - box_w / 2
+        words = _wrap(r.label, int((box_w - 12) / 6.2))
+        if len(words) > 2:
+            words = [words[0], _fit(" ".join(words[1:]), int((box_w - 12) / 6.2))]
+        outgoing = sum(1 for e in diagram.edges if e.source == r.sid)
+        incoming = sum(1 for e in diagram.edges if e.target == r.sid)
+        said = f"{r.sid} {r.name}: depends on or sends to {_plural(outgoing, 'subsystem')}; {_plural(incoming, 'subsystem')} depend on it or send to it."
+        body.append(
+            f'<g class="map-tile" data-node="{_attr(node.record)}" data-sub="{_attr(r.sid)}">'
+            f'<a href="{_attr(node.href)}" aria-label="{_attr(said)}">{_title(said)}'
+            + _rect(lx + 0.5, ty + 0.5, box_w - 1, box_h - 1, "var(--surface)", stroke="var(--rule-strong)", rx=3)
+            + svg_text([r.sid], lx + 7, ty + 11, size=11, weight="700", anchor="start")
+            + svg_text(words, lx + 7, ty + 30, size=11, anchor="start", fill="var(--text-muted)")
+            + "</a></g>"
+        )
+    tones = {e.label if e.label in _RELATION_TONE else "" for e in diagram.edges}
+    legend_items = []
+    if "dependency" in tones:
+        legend_items.append((_RELATION_TONE["dependency"], "", "Depends on"))
+    if "data-flow" in tones:
+        legend_items.append((_RELATION_TONE["data-flow"], "", "Sends data to"))
+    if "" in tones:
+        legend_items.append((_OTHER_TONE, "", "Other link"))
+    parts, used = _legend(legend_items, 0, height + 4, width)
+    body += parts
+    if any(e.style != "solid" for e in diagram.edges):
+        body.append(svg_text(["Dashed: observed, not confirmed"], 0, height + used + 8, size=11, anchor="start", fill="var(--text-muted)"))
+        used += 18
+    description = (
+        f"{len(figure)} subsystems in {len(layers)} layers, {len(diagram.edges)} arrows from a subsystem to one it"
+        f" depends on or sends data to: {diagram.caption}"
+    )
+    return svg_root(diagram, height + used + 10, description, body, width)
+
+
 def plan_display(names: dict[str, str], layer: str) -> str:
     return names.get(layer, layer) or "no layer"
 
@@ -1409,6 +1867,8 @@ DRAWERS: dict[str, Callable[[Diagram], str]] = {
     KIND_DOTS: _draw_dots,
     KIND_LAYER_MAP: _draw_layer_map,
     KIND_HUBS: _draw_hubs,
+    KIND_DEP_MATRIX: _draw_dep_matrix,
+    KIND_DEP_GRAPH: _draw_dep_graph,
 }
 
 

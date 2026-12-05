@@ -209,6 +209,19 @@ class Details:
 
 
 @dataclass(frozen=True)
+class Views:
+    """Two or more drawings of one thing; the page shows one at a time and a switch between them.
+
+    Every view is printed, so the page reads in full without a script; `site.js`
+    builds the switch and keeps the reader's choice under `name`.
+    """
+
+    name: str
+    labels: tuple[str, ...]
+    blocks: tuple[Block, ...]
+
+
+@dataclass(frozen=True)
 class RowFilter:
     """The facet values one filterable row carries (§8.1.2)."""
 
@@ -609,7 +622,7 @@ class Ledger:
 
 
 Block = (
-    Heading | Paragraph | List | Code | Quote | Anchor | RecordMarker | Section | Marked | Details
+    Heading | Paragraph | List | Code | Quote | Anchor | RecordMarker | Section | Marked | Details | Views
     | Table | EnumTable | LifecycleTable | RecordList | SummaryList | Atlas | Topology
     | RuntimeDiagram | CoverageIndex | ConcernChecklist
     | RelationshipTrace | StalenessBars | DiagramSource | Diagram | BadgeNote | Wholes | Ledger

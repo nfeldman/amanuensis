@@ -1484,7 +1484,8 @@ class _MarkInventory(HTMLParser):
 #: Figures whose marks print no words: a coverage bar's segment, a matrix cell, a
 #: file's square and a finding's dot are named by their links, titles and legends.
 _UNWORDED_FIGURES = tuple(
-    f"figure:{kind}:" for kind in ("coverage-bars", "boundary-matrix", "file-squares", "finding-dots", "hubs-and-bundles")
+    f"figure:{kind}:"
+    for kind in ("coverage-bars", "boundary-matrix", "dependency-matrix", "file-squares", "finding-dots", "hubs-and-bundles")
 )
 
 #: What a node's box is drawn with; a `<path>` or `<line>` inside a figure is an arrow.
@@ -2882,6 +2883,8 @@ class ProjectionVerifier:
         )
         from .survey_figures import (  # noqa: PLC0415 — it imports this module
             boundary_matrix_model,
+            dependency_graph_model,
+            dependency_matrix_model,
             file_squares_model,
             finding_dots_model,
             hubs_model,
@@ -2900,7 +2903,11 @@ class ProjectionVerifier:
         if "index.html" in projection:
             models["index.html"] = [(("hubs-and-bundles", ""), hubs_model(conn))]
         if "architecture.html" in projection:
-            models["architecture.html"] = [(("layer-map", ""), layer_map_model(conn))]
+            models["architecture.html"] = [
+                (("layer-map", ""), layer_map_model(conn)),
+                (("dependency-matrix", ""), dependency_matrix_model(conn)),
+                (("dependency-graph", ""), dependency_graph_model(conn)),
+            ]
         # The dots head the Unresolved lens only when it holds a record; an empty
         # lens says so in words instead.
         if "findings.html" in projection and table_exists(conn, "finding_state_current") and row(

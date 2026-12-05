@@ -18,14 +18,21 @@ Turns red when:
   - `architecture.html` keeps "Recorded boundaries" or "Seam topology", or its
     layer map does not draw one tile per subsystem and one hidden line per
     boundary;
+  - `architecture.html` does not open with the layer map, before the account of
+    how the parts fit together; does not draw the recorded dependencies twice,
+    as a matrix (one cell per ordered pair) and a layered graph (one box per
+    subsystem, one arrow per dependency, an arrow that passes a layer drawn
+    through it), in one switchable group; or does not fold the full list of
+    dependencies and the runtime boundary cards;
   - the overview is not, in order: the purpose, the revision line, the four
     bars, the open findings most severe first, the map in a disclosure that is
     open and remembered, the ledger with one row per subsystem in layer order,
     and the list of pages; or the map does not state its rail rule or draw the
     busiest subsystem as a rail;
   - the publish's read-back is not green;
-  - `site.js` lacks the remembered disclosure, the ledger ordering or the tile
-    selection, or CI does not run this gate.
+  - `site.js` lacks the remembered disclosure, the ledger ordering, the tile
+    selection, the switch between views or pointing at a graph's box, or CI does
+    not run this gate.
 
 Prints one last line: `GATE SF1 GREEN` (exit 0) or `GATE SF1 RED: <reason>`.
 Reads no real store.
@@ -83,6 +90,16 @@ SEAMS = (
     ("SM-5", "discount codes", "L-01", "W-02", "L-01"),
     ("SM-6", "price export", "L-01", "X-01", "L-01"),
 )
+# from, to, relationship, strength. W-01 to D-01 passes the logic layer; W-01
+# and W-02 share a layer; L-01 to W-02 points up.
+XREFS = (
+    ("W-01", "L-01", "dependency", "confirmed"),
+    ("W-01", "D-01", "data-flow", "observed"),
+    ("W-01", "W-02", "dependency", "confirmed"),
+    ("L-01", "D-01", "dependency", "confirmed"),
+    ("L-01", "D-01", "data-flow", "confirmed"),
+    ("L-01", "W-02", "mirrors", "observed"),
+)
 # subsystem, path, classification, stale
 FILES = (
     ("W-01", "web/a.ts", "examined", 0),
@@ -121,6 +138,14 @@ def seed(storage: Path, *, order: bool = False) -> None:
         "INSERT INTO findings (finding_id, subsystem_id, severity, status, symptom, root_cause)"
         " VALUES (?, ?, ?, ?, ?, 'a cause')",
         [(*f, f"The symptom of {f[0]}. More detail.") for f in FINDINGS],
+    )
+    db.executemany(
+        "INSERT INTO xrefs (from_id, to_id, relationship, strength, context) VALUES (?, ?, ?, ?, 'a reason')", XREFS
+    )
+    db.execute(
+        "INSERT INTO runtime_boundaries (from_runtime, from_language, to_runtime, mechanism, origin, ref_sha, session_id)"
+        " VALUES ('Web server', 'TypeScript', 'Postgres', 'SQL over TCP', 'imported', ?, 'sf1')",
+        (SHA,),
     )
     if order:
         db.execute(
@@ -276,14 +301,49 @@ def main() -> int:
 
         check("SF1.7 the overview holds its parts in the settled order", overview)
 
+        def dependencies() -> str | None:
+            arch = page("architecture.html")
+            heads = re.findall(r'<h2 id="([^"]+)"', arch)
+            want = ["layer-map", "how-the-parts-fit-together", "runtime-boundary-map", "subsystem-dependency-graph"]
+            if [h for h in heads if h in want] != want:
+                return f"sections {heads}"
+            views = re.search(r'<div class="figure-views" data-views="dependencies">.*?</figure>\s*</div>\s*</div>', arch, re.S)
+            if not views:
+                return "the matrix and the graph are not one switchable group"
+            group = views.group(0)
+            labels = re.findall(r'data-view="([^"]+)"', group)
+            if labels != ["Matrix", "Graph"]:
+                return f"views {labels}"
+            cells = sorted(nodes(figure(arch, "dependency-matrix"), "xref:"))
+            pairs = sorted({f"xref:{a}:{b}" for a, b, _r, _s in XREFS})
+            if cells != pairs:
+                return f"matrix cells {cells}, wanted {pairs}"
+            graph = figure(arch, "dependency-graph")
+            boxes = sorted(n.split(":", 1)[1] for n in nodes(graph, "tile:"))
+            if boxes != sorted(s[0] for s in SUBSYSTEMS):
+                return f"graph boxes {boxes}"
+            arrows = sorted(re.findall(r'<path class="dep-edge" data-edge="xref:([^"]+)"', graph))
+            if arrows != sorted(f"{a}:{b}:{r}" for a, b, r, _s in XREFS):
+                return f"graph arrows {arrows}"
+            passing = re.search(r'data-edge="xref:W-01:D-01:data-flow"[^>]* d="([^"]+)"', graph)
+            if not passing or " L " not in passing.group(1):
+                return "the arrow from W-01 to D-01 does not run through the logic layer"
+            if not re.search(r'<details class="dependency-list-disclosure"><summary>The 6 dependencies in full</summary>', arch):
+                return "the full list of dependencies is not folded"
+            if not re.search(r'<details class="runtime-details-disclosure"><summary>The 1 boundary in full</summary>', arch):
+                return "the runtime boundary cards are not folded"
+            return None
+
+        check("SF1.10 architecture opens with the layer map and draws the dependencies as a matrix and a graph", dependencies)
+
         def script() -> str | None:
             js = SITE_JS.read_text()
-            for needle in ("details[data-remember]", "[data-ledger]", "is-selecting"):
+            for needle in ("details[data-remember]", "[data-ledger]", "is-selecting", "[data-views]", "pointerover"):
                 if needle not in js:
                     return f"site.js lacks {needle}"
             return None
 
-        check("SF1.8 site.js remembers the disclosure, orders the ledger and selects tiles", script)
+        check("SF1.8 site.js remembers the disclosure, orders the ledger, selects tiles and switches views", script)
         check(
             "SF1.9 CI runs this gate",
             lambda: None if "python3 test-survey-figures.py" in CI_FILE.read_text() else "not in test.yml",

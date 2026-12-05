@@ -77,6 +77,7 @@ from .page import (
     Text,
     Topology,
     TraceNode,
+    Views,
     Wholes,
 )
 from .prose import (
@@ -1031,10 +1032,13 @@ class _HtmlWriter:
             '<span>Runtime → communication mechanism → recorded target</span>'
             '</figcaption>'
             f'<div class="runtime-svg-scroll">{svg}</div></figure>'
+            # The drawing says what the cards say; the cards stay a click away.
+            '<details class="runtime-details-disclosure">'
+            f'<summary>The {count} {boundary_word} in full</summary>'
             '<div class="runtime-boundary-details" role="list" '
             'aria-label="Complete runtime boundary details">'
             + "".join(details)
-            + '</div></div>'
+            + '</div></details></div>'
         )
 
     @staticmethod
@@ -1536,6 +1540,14 @@ class _HtmlWriter:
                 )
                 self._elements(block.blocks, out)
                 out.append("</details>")
+            elif isinstance(block, Views):
+                # Every view is printed; site.js shows one and builds the switch.
+                out.append(f'<div class="figure-views" data-views="{html.escape(block.name, quote=True)}">')
+                for label, view in zip(block.labels, block.blocks, strict=True):
+                    out.append(f'<div class="figure-view" data-view="{html.escape(label, quote=True)}">')
+                    self._elements((view,), out)
+                    out.append("</div>")
+                out.append("</div>")
             elif isinstance(block, Marked):
                 # Every element the record prints carries its mark, so the read-back can
                 # gather its text without a wrapper changing the page's layout.

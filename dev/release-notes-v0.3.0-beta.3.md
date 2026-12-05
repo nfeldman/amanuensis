@@ -5,8 +5,11 @@ Figures on the published pages, a stored layer order, and a subsystem status tha
 - **Survey figures.** The Overview leads with the codebase's purpose, four bars
   against their wholes (files read, findings, boundaries, decisions open), the open
   findings named most severe first, and a map of the parts in a disclosure that
-  remembers being collapsed. Architecture draws one layer map in place of the
-  recorded-boundary drawing and seam topology. Boundaries gains a matrix of which
+  remembers being collapsed. Architecture opens with one layer map in place of the
+  recorded-boundary drawing and seam topology, and draws the dependencies as a
+  matrix or a layered graph, with a switch between them; the full lists of
+  dependencies and runtime boundaries are folded under their drawings. Pointing at
+  a box in the graph marks its arrows. Boundaries gains a matrix of which
   subsystems share a boundary, Files a square per file the survey means to read, and
   Open findings a dot per finding. Every figure has a text list beside it.
 - **Layer order.** `record_layer_order` stores the order the pages draw the layers in,

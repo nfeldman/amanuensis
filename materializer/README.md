@@ -71,7 +71,14 @@ drawn nodes and edges against the model the store gives.
   coverage bars, the seam contract and the flow strip.
 - `survey_figures.py`: the layer map (Architecture), the map of the parts as hubs
   and bundles (Overview), the boundary matrix (Boundaries), the file squares
-  (Files) and the finding dots (Open findings).
+  (Files), the finding dots (Open findings), and the dependency matrix and
+  dependency graph (Architecture).
+
+The dependency graph is a layered layout computed at publish time: each subsystem
+sits in its layer's row, an edge that passes a row gets a waypoint in it, and
+barycentre sweeps reorder each row to cut crossings, keeping the order with the
+fewest. Two drawings of one thing are printed together as `Views`; `site.js` shows
+one at a time with a switch, and without the script both are shown.
 
 The layers are drawn in the order a survey recorded with `record_layer_order`. With
 none recorded, they fall back to ownership order: a layer sinks below the layers

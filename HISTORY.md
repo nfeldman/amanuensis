@@ -11,9 +11,11 @@ receipts carry the executable evidence, exact revisions, and current claim bound
   bars against their wholes (files read, findings, boundaries, decisions open), the
   open findings named most severe first, a map of the parts that remembers being
   collapsed, and a sortable list of the parts with their purposes. Architecture's
-  recorded-boundary drawing and seam topology give way to one layer map; Boundaries
-  gains a matrix of who shares a boundary with whom, Files a square per file, and
-  Open findings a dot per finding.
+  recorded-boundary drawing and seam topology give way to one layer map, which now
+  opens the page; the dependencies are drawn as a matrix or a layered graph, with a
+  switch between them, and the full lists of dependencies and runtime boundaries
+  are folded under their drawings. Boundaries gains a matrix of who shares a
+  boundary with whom, Files a square per file, and Open findings a dot per finding.
 - Record the order the pages draw the layers in. `record_layer_order` holds the
   order, its principle and the orderings weighed, with short tile labels;
   `get_layer_order` reads it back. Without one the pages fall back to ownership

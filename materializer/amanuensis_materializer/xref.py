@@ -60,6 +60,7 @@ from .page import (
     Text,
     Topology,
     TopologyEdge,
+    Views,
 )
 from .prose import _html_href, _plain
 from .slugs import slugify
@@ -421,7 +422,7 @@ class _Walk:
                     for item in resolved
                 )
             return replace(block, slug=slug, blocks=resolved)
-        if isinstance(block, Details | Marked):
+        if isinstance(block, Details | Marked | Views):
             return replace(block, blocks=self.blocks(block.blocks))
         if isinstance(block, SummaryList):
             items: list[SummaryItem] = []

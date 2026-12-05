@@ -226,7 +226,7 @@ def labelled_terms(text: str, names: list[str]) -> dict[str, str]:
     body = (head.group(1) if head else "") + (article.group(0) if article else "")
     ordered = sorted(names, key=len, reverse=True)
     cells = [html_cell(m).lstrip("§").strip() for m in re.findall(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", body, re.S)]
-    cells += [html_cell(m) for m in re.findall(r"<strong>(.*?)</strong>\s*:", body, re.S)]
+    cells += [html_cell(m) for m in re.findall(r"<strong>((?:(?!</strong>).)*?)</strong>\s*:", body, re.S)]
     cells += [html_cell(m) for m in re.findall(r"<th\b[^>]*>(.*?)</th>", body, re.S)]
     cells += [html_cell(m) for m in re.findall(r"<dt\b[^>]*>(.*?)</dt>", body, re.S)]
     cells += [html_cell(m) for m in re.findall(r'<p class="record-label">(.*?)</p>', body, re.S)]

@@ -712,11 +712,23 @@ figure[data-diagram="boundary-matrix"] .diagram-svg,
 figure[data-diagram="file-squares"] .diagram-svg,
 figure[data-diagram="finding-dots"] .diagram-svg,
 figure[data-diagram="layer-map"] .diagram-svg,
-figure[data-diagram="hubs-and-bundles"] .diagram-svg { display: block; max-width: 100%; height: auto; }
+figure[data-diagram="hubs-and-bundles"] .diagram-svg,
+figure[data-diagram="dependency-matrix"] .diagram-svg,
+figure[data-diagram="dependency-graph"] .diagram-svg { display: block; max-width: 100%; height: auto; }
 figure[data-diagram="file-squares"] .diagram-svg,
 figure[data-diagram="finding-dots"] .diagram-svg,
 figure[data-diagram="layer-map"] .diagram-svg,
-figure[data-diagram="hubs-and-bundles"] .diagram-svg { min-width: 46rem; }
+figure[data-diagram="hubs-and-bundles"] .diagram-svg,
+figure[data-diagram="dependency-graph"] .diagram-svg { min-width: 46rem; }
+/* Two drawings of one thing: site.js shows one and puts a switch above them. */
+.figure-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 1rem 0 0; color: var(--text-muted); font-size: .85rem; }
+.figure-switch button { padding: .2rem .6rem; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.figure-switch button[aria-pressed="true"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+/* Lists the drawing above already says, folded until asked for. */
+.runtime-details-disclosure,
+.dependency-list-disclosure { margin: 1.2rem 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+.runtime-details-disclosure > summary,
+.dependency-list-disclosure > summary { padding: .8rem .1rem; cursor: pointer; font-weight: 650; }
 /* The overview: four bars against their wholes, the map's disclosure, the ledger. */
 .overview-revision { color: var(--text-muted); font-size: .85rem; }
 .wholes { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.1rem 1.6rem; margin: 1.6rem 0 2rem; }
@@ -766,6 +778,9 @@ figure[data-diagram="hubs-and-bundles"] .diagram-svg { min-width: 46rem; }
 .diagram-svg.is-selecting .bundle-count:not(.is-on),
 .diagram-svg.is-selecting .rail-stop:not(.is-on) { opacity: .25; }
 .diagram-svg.is-selecting .bundle.is-on { stroke: var(--text); stroke-opacity: 1; }
+.diagram-svg.is-selecting .dep-edge:not(.is-on),
+.diagram-svg.is-selecting .dep-arrow:not(.is-on) { opacity: .08; }
+.diagram-svg.is-selecting .dep-edge.is-on { stroke-opacity: 1; stroke-width: 2; }
 .diagram-svg .map-tile.is-selected > a > rect:first-of-type { stroke: var(--text); stroke-width: 2.5; }
 .diagram-svg .map-tile.is-on:not(.is-selected) > a > rect:first-of-type { stroke: var(--text); }
 .figure { margin: 1.4rem 0 1.7rem; padding: 1rem 0 1.15rem; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }

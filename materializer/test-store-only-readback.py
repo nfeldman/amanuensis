@@ -375,7 +375,12 @@ def _runtime_edge_added(record: str | None) -> Callable[[str], str]:
     def edit(text: str) -> str:
         mark = f' data-edge="{record}"' if record else ""
         line = f'<line class="runtime-svg-edge" x1="268" y1="90" x2="692" y2="140"{mark}/>'
-        return text.replace("</svg>", line + "</svg>", 1) if 'class="runtime-boundary-svg"' in text else text
+        # Into the runtime SVG itself: the layer map, which opens the page, is an SVG too.
+        at = text.find('class="runtime-boundary-svg"')
+        if at < 0:
+            return text
+        end = text.index("</svg>", at)
+        return text[:end] + line + text[end:]
 
     return edit
 

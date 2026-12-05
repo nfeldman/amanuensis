@@ -108,6 +108,7 @@ from .page import (
     Table,
     Text,
     Topology,
+    Views,
     Wholes,
 )
 from .prose import _plain, inlines, render_prose
@@ -157,6 +158,8 @@ from .readback import (
 from .slugs import matrix_page, matrix_slug, slugify, subsystem_page
 from .survey_figures import (
     boundary_matrix_model,
+    dependency_graph_model,
+    dependency_matrix_model,
     file_squares_model,
     finding_dots_model,
     hubs_model,
@@ -362,7 +365,7 @@ def page_text(page: Page) -> str:
 
     def walk(blocks: Sequence[Block]) -> None:
         for block in blocks:
-            if isinstance(block, Section | Details | Marked):
+            if isinstance(block, Section | Details | Marked | Views):
                 walk(block.blocks)
             elif isinstance(block, Heading):
                 lines.extend(["", f"{'#' * block.level} {_words(block.text)}", ""])
@@ -2287,17 +2290,32 @@ def render_architecture(
     if lines:
         fit.append(_bullets(lines))
     explanations = explanation_rows(conn)
+    # The dependencies are drawn twice, as a matrix and as a graph, with a switch
+    # between them; the list of every edge stays on the page, folded (owner,
+    # 2026-12-05). The atlas a store with no edge gets is printed as it was.
+    if dependency_body and isinstance(dependency_body[-1], Topology):
+        matrix, graph = dependency_matrix_model(conn), dependency_graph_model(conn)
+        edges = len(dependency_body[-1].edges)
+        dependency_body = (
+            *dependency_body[:-1],
+            *((Views("dependencies", ("Matrix", "Graph"), (matrix, graph)),) if matrix.nodes else ()),
+            Details(
+                f"The {edges} {'dependency' if edges == 1 else 'dependencies'} in full",
+                (dependency_body[-1],),
+                css_class="dependency-list-disclosure",
+            ),
+        )
 
+    # The layer map opens the page, before the words, and replaces the
+    # recorded-boundary drawing and the seam topology list (owner, 2026-12-03).
     blocks: tuple[Block, ...] = (
+        _section("Layer map", layer_map_model(conn)),
         _section(ARCHITECTURE_FIT_HEADING, *fit),
         _section(
             "Runtime boundary map",
             *runtime_boundary_blocks(conn, _caption("Runtime boundary map")),
         ),
         _section(dependency_heading, *dependency_body),
-        # The layer map replaces the recorded-boundary drawing and the seam
-        # topology list, which repeated the Boundaries page (owner, 2026-12-03).
-        _section("Layer map", layer_map_model(conn)),
         _section("Staleness map", *staleness_blocks(conn)),
     )
     sources = {
