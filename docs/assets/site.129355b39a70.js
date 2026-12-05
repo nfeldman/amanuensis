@@ -561,13 +561,48 @@
     });
   });
 
+  // Two drawings of one thing: every view is printed; this shows one, puts a
+  // switch above them, and keeps the reader's choice in this browser only.
+  document.querySelectorAll('[data-views]').forEach((group) => {
+    const views = [...group.querySelectorAll(':scope > .figure-view')];
+    if (views.length < 2) return;
+    const key = `amanuensis.views.${group.getAttribute('data-views')}`;
+    let chosen = views[0].getAttribute('data-view');
+    try {
+      const kept = localStorage.getItem(key);
+      if (views.some((v) => v.getAttribute('data-view') === kept)) chosen = kept;
+    } catch (_) {}
+    const control = document.createElement('p');
+    control.className = 'figure-switch';
+    control.append('Show as');
+    views.forEach((view) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = view.getAttribute('data-view');
+      control.append(' ', button);
+    });
+    const show = (name) => {
+      views.forEach((view) => { view.hidden = view.getAttribute('data-view') !== name; });
+      control.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === name)));
+    };
+    control.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      show(button.textContent);
+      try { localStorage.setItem(key, button.textContent); } catch (_) {}
+    });
+    group.prepend(control);
+    show(chosen);
+  });
+
   // Survey maps: selecting a tile draws its boundaries and dims what it has none
   // with; selecting it again follows its link. The drawing is built with the site;
   // this only toggles classes over the data-sub and data-with attributes it carries.
-  document.querySelectorAll('figure[data-diagram="layer-map"] svg, figure[data-diagram="hubs-and-bundles"] svg').forEach((svg) => {
+  // On the dependency graph, pointing at a box marks its arrows until the pointer leaves.
+  document.querySelectorAll('figure[data-diagram="layer-map"] svg, figure[data-diagram="hubs-and-bundles"] svg, figure[data-diagram="dependency-graph"] svg').forEach((svg) => {
     let current = '';
-    const select = (sid) => {
-      current = sid;
+    const select = (sid) => { current = sid; show(sid); };
+    const show = (sid) => {
       svg.classList.toggle('is-selecting', Boolean(sid));
       const partners = new Set(sid ? [sid] : []);
       svg.querySelectorAll('[data-with]').forEach((el) => {
@@ -592,5 +627,15 @@
       select(sid);
     });
     svg.addEventListener('keydown', (event) => { if (event.key === 'Escape' && current) select(''); });
+    if (svg.closest('figure').getAttribute('data-diagram') === 'dependency-graph') {
+      svg.addEventListener('pointerover', (event) => {
+        const tile = event.target.closest('[data-node][data-sub]:not([data-with])');
+        if (tile) show(tile.getAttribute('data-sub'));
+      });
+      svg.addEventListener('pointerout', (event) => {
+        const tile = event.target.closest('[data-node][data-sub]:not([data-with])');
+        if (tile && !tile.contains(event.relatedTarget)) show(current);
+      });
+    }
   });
 })();
