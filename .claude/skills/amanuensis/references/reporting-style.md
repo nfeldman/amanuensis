@@ -224,8 +224,8 @@ surfaces so the chromatic marks keep their information value.
   Mermaid or another diagram runtime in the browser.
 - Use a compact atlas for place and a separate topology for recorded relations;
   neither should become a decorative heroic graph or the only route to content.
-- Draw the layers in the order the survey recorded with `record_layer_order`;
-  without one, say which order the page fell back to. A map of the parts keeps
+- Draw the layers in the order the survey recorded (see `records.md` § Layer
+  order); without one, say which order the page fell back to. A map of the parts keeps
   a complete readable account beside it (each subsystem, its layer, and the
   boundaries it shares), and every tile links to its subsystem.
 - When the recorded workspace's origin is on `github.com`, `gitlab.com` or

@@ -99,8 +99,11 @@ the principle behind it, the orderings weighed, and a short tile label for a
 subsystem whose name is long. The Overview's map of the parts and the
 Architecture page's layer map both draw from it; with none recorded they fall
 back to an order computed from the seams and say so. `get_layer_order` reads it
-back with the layers and labels it no longer matches. What to weigh and every
-refusal are in [`explanations.md`](explanations.md) § `record_layer_order`.
+back with the layers and labels it no longer matches. A list that leaves out a
+layer, or names one no subsystem records, is refused: `record_layer_order
+refuses: layers names every layer the subsystems record, once each, top first`.
+What to weigh and every other refusal are in [`explanations.md`](explanations.md)
+§ `record_layer_order`.
 
 ## Narratives
 
