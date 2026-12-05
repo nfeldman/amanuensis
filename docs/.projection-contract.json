@@ -7,99 +7,99 @@
     },
     {
       "path": "about.html",
-      "content_hash": "29bb913c66825b374126ec251ebbbec793e530455658d65ac234e7df10233aa8"
+      "content_hash": "b448280b8c2dfcad05bb0e4ff184236faa7ac8089f4e8fbf921140013615cb75"
     },
     {
       "path": "architecture.html",
-      "content_hash": "5e257ff1efede3bf205b71294e1ae670e19336eedfad0b7c0c593efe19c3c91d"
+      "content_hash": "ee570dae0af7a77c69105cad8f2e1c60ef6e454f7f1c55180ecd7f27e11c2093"
     },
     {
-      "path": "assets/site.8aa7f686e806.css",
-      "content_hash": "8aa7f686e80633e0cc7f92ad403bb883bfa6723c2a59bab5e3a13a3ad5eb924e"
+      "path": "assets/site.08b66cf2e44d.js",
+      "content_hash": "08b66cf2e44da7d47ed2ba25e95ce9847979736e7003b43d634f0d36997ac095"
     },
     {
-      "path": "assets/site.bdc4ca859219.js",
-      "content_hash": "bdc4ca859219c8eb88eb87df2514f77ff46ef545fcd381e88e64f000330b0fe0"
+      "path": "assets/site.a4df4de2d901.css",
+      "content_hash": "a4df4de2d901f84222b1696c07f66ec3d43efc8a85c1c6f319b4806d8ecd52b9"
     },
     {
       "path": "concern-checklist.html",
-      "content_hash": "bedce0eac693551601294a53ec6955b941140cdeba22c10d1f587f857315bda7"
+      "content_hash": "a9779aa541c696da02077ad078b94f8c925d4ccc0695c41ef33ce617f0b2eb94"
     },
     {
       "path": "concerns.html",
-      "content_hash": "000d43110b7e8264719bc9625dc1c732cb3bea0454ddb5eb65a4bb362bd228ac"
+      "content_hash": "ab634100f829e8c6d449b3dfae095ee0a5826bb7134cccf5c4404610cee094ce"
     },
     {
       "path": "contradictions.html",
-      "content_hash": "e622996bdf80804a81d2f1e29f79db3c03baa9cd69f780ad497f07b2c1212982"
+      "content_hash": "0328864f1c5da1a697e258aedbb71799fd397f78c62b3569cbfde767cf2f97d7"
     },
     {
       "path": "diagnosticity.html",
-      "content_hash": "bc9bb7c63428970c25c67219ebaf112e2cdba3f70de7d3037e8c9f03c14059e6"
+      "content_hash": "1ee5a8812875081a5ca49741be54bb654fecd2d6db92fb79102758c667983d89"
     },
     {
       "path": "disagreements.html",
-      "content_hash": "0999e2557315df082299d2285a2116b1bb5a2e2b10cbe026296478645608b6ea"
+      "content_hash": "5d274a6ee8a2d35078e416d101dbdf4ce0253153c0daf0926dc60d0703c358b7"
     },
     {
       "path": "entry-point.html",
-      "content_hash": "9170ecc8a16e528f82f6c0853dbb54ae6134f75cb13a93af7b90b5bb2daa9c90"
+      "content_hash": "cc015d7aae7649e4361b7e4ed22f86d692cf3c27c5ccb3dfbab64558ea376125"
     },
     {
       "path": "field-notes.html",
-      "content_hash": "0856c344bae45dfde827652c1f90e9d63da59864e6c9600fa01d88b271ba0cef"
+      "content_hash": "6ea76e04a1451ef07ff977ddf42758786a9a544561daae4b5eeb954866773c12"
     },
     {
       "path": "files.html",
-      "content_hash": "82dfe984be8595ac67946e29ce400479a77ae6225ca95492ec90b6d02a9f9f08"
+      "content_hash": "3dac622c858950e0c500f86e56bd479df7c8d04fb0e7c032894f093dbb1e2a71"
     },
     {
       "path": "findings.html",
-      "content_hash": "15ca63b8dc510e5f2686247953aa59749fdc583fe7250ca9b36c1fd82774fea1"
+      "content_hash": "b8ebf1601f9fe4be8ea9f7490a9416a7c21c30af2e7aabd0bd5b1039da87c287"
     },
     {
       "path": "hot-spots.html",
-      "content_hash": "69797680b07dc975f51f4bb93c2c6c87b321a8ed3432a08bca56b975a9ba6623"
+      "content_hash": "a0ad30bc9f620b4cdc1255ee72ec6b9823c699b7b9130d3ef1448446a2c8549e"
     },
     {
       "path": "how-to-read.html",
-      "content_hash": "61bc36a67988871719b5c8e7b4c4a34828333ab9755b4701c3c37474363d7d56"
+      "content_hash": "97659a258a7f909f2ba417da127209814a02acdefe9373325ac998de0a5bbfaf"
     },
     {
       "path": "index.html",
-      "content_hash": "b046a931f24de7c983a92b99358b66f68876b87380cb42ba26c0520cea4ae30e"
+      "content_hash": "c1ea51259a859a44e9061ea1d35d5dad2730955b9a2b9d92f40c943449d6340a"
     },
     {
       "path": "master-plan.html",
-      "content_hash": "7b616642b5db2ccede1e4df2471faf53b47187a2be7f3da38f7d85333852737f"
+      "content_hash": "d40fbb64362edd0c06ad99bc5b0780b092259ef909ceba0447ec0e17ca141280"
     },
     {
       "path": "not-yet-surveyed.html",
-      "content_hash": "6a48cee746409ea6da0c00c9841f42d16a59f53fdeb603e9f9da4cc45eeb3a42"
+      "content_hash": "cced4fbce5b41028e10ab46b05c4f12db74aabb8a6a3f3324178d0f6094b0667"
     },
     {
       "path": "onboarding-report.html",
-      "content_hash": "998125422cc0305cfd9a7e1891e4fe950ea2518540c388a2550f0a0285b79d9c"
+      "content_hash": "d64eaacc118fc6d0c5bfb70b36771e1b1f6f550482553eeb8113251dab2d90e4"
     },
     {
       "path": "open-questions.html",
-      "content_hash": "b1a402e9594355e27a0c4be6d790a929e866c7b63c6fe46239f63a3da1062d85"
+      "content_hash": "7f8353fda8ce0366dbc65ab3e89f8de74e7dcbc0d62fa4faea89bb97f7e54561"
     },
     {
       "path": "resolution-history.html",
-      "content_hash": "8e3ad7bbe2b3577b76348827fdd3065b9611fa4fe60239dabd43d2a4d35c1f16"
+      "content_hash": "49807bf374b637239e5bb617036e5b5e7eac86184f085a233954558a46361f97"
     },
     {
       "path": "resolved-findings.html",
-      "content_hash": "9cbc4db7868d86d741be8c944e752310ac2d089e7e5849c520175999f8cfd535"
+      "content_hash": "555908fe42e3ab0978bb69cf3f6aad7ea099d872985c94144efa0156685c7b0f"
     },
     {
       "path": "resolved-leads.html",
-      "content_hash": "e3b41213646624ed5fd9834950cbccccc361ed8befe4492a8318ad3af9d72580"
+      "content_hash": "656563da7bb417b77a6e6240a245bb515c3c73058b636fbb2ddd2ce41bc7084d"
     },
     {
       "path": "seams.html",
-      "content_hash": "0a478b480c917cc9fb0dfbe5556e69b0855b099a8fe594730e23c1134b2feb53"
+      "content_hash": "3264f3172dd49ca6be7a13453e7860fa51c80c6615a2ae50db4f426e7b671b15"
     },
     {
       "path": "search-index.js",
@@ -107,127 +107,127 @@
     },
     {
       "path": "sessions.html",
-      "content_hash": "312fb3715afa07083af91ed9957a9ecac9774a431962dc8fd1987bbf51dbe531"
+      "content_hash": "6b9de8f35447079bb3cfebd61d91417d3883eab2eef1c201bb69f219f8e1bd05"
     },
     {
       "path": "stale.html",
-      "content_hash": "3c10f278ddc0437e27e07ae04164fc02c2fe350a6ee48f0e6f21f8eaa10fe037"
+      "content_hash": "00f247ac9c6f4397f14803dc150977ca871efac298135a6d89aa4a18a8578818"
     },
     {
       "path": "subsystems/c01-locus-route-standing-and-attention.html",
-      "content_hash": "56ff0be89367042536337aa09a840a61fbce0a7ae1a4e642f13be6ea29c6eaa3"
+      "content_hash": "f17f9f7bbe0d5b2acbf6130eaf0ed33f4917d1259aa5c6705342d47ad378e3f4"
     },
     {
       "path": "subsystems/d01-activation-evidence-and-release-readiness-harness.html",
-      "content_hash": "0affa74c87bea4c839c2186e65c9a300352f3088d983933b4b45a6a98ce82de4"
+      "content_hash": "261a8f061bd72cfe5e9cc29e6ca1afe96f5aa41de9068b45819e8b1c0cb66e6e"
     },
     {
       "path": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html",
-      "content_hash": "ab6cc8b4689501db36025adb92ed75980b3f593ca410830ac47be908a376bc9f"
+      "content_hash": "7629d8c18a10a45bfa7d11bf2954d5d5bd4fd131e852c3a514d59c1e7005271e"
     },
     {
       "path": "subsystems/d03-repository-docs-ci-and-documentation-gates.html",
-      "content_hash": "e448aec321b5203b961ce7b550043b6b9b18cd8386398fe42c328cf029f168d4"
+      "content_hash": "f3ce9cc9d40ad005634ab09d5f471d5fd1ea31f7bd712e4f39a176fad43837aa"
     },
     {
       "path": "subsystems/k01-agent-skill.html",
-      "content_hash": "503f735bd4c36479b5e3f5225dbc250940bb3680d6cc0d5c008db043d50cb400"
+      "content_hash": "390ef8effef39bf2f3665a44c1bf5c4ca6c57d6da76e8341d56db1e438413f1a"
     },
     {
       "path": "subsystems/m01-materializer-entry-read-model-and-publication.html",
-      "content_hash": "5c07a9ed079dde3d33fd564fd3c351e550f0110e6f8e316df86b1da12e4db2d6"
+      "content_hash": "585abc50508f2f60f095074a2b43b2774df0b382aedacde2d3f6ab6eb865066a"
     },
     {
       "path": "subsystems/m02-page-renderers.html",
-      "content_hash": "7eab72fac09abce18d5b9d7882b6bd4d2dae5751d92b5086d35ff66791a67975"
+      "content_hash": "2f982e84b28244918cf815382f8bd25fc9e266a01a3a8a7888265e2457f277ac"
     },
     {
       "path": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html",
-      "content_hash": "4e9c40eabf07a3158b7e8df073fccba2be1ec3f6d54113864438565070c9ee16"
+      "content_hash": "d7b2b51d8c3ea1a8f1171491d3dd400d0426e3efdeb394e72e1171f60f714d6d"
     },
     {
       "path": "subsystems/m04-html-projection-search-index-and-diagrams.html",
-      "content_hash": "c63192db0c79bbd2aff97c814114c5cf4f3b760e04e124e43484f4844f801329"
+      "content_hash": "9b55fcf954385969bab22bb105b1ac8eafa0fb51c15ff2d07e379a4d3f3ccdfc"
     },
     {
       "path": "subsystems/m05-publication-read-back.html",
-      "content_hash": "5726c76a8981dbaacfbe63299aacbfec42b7b147997a993ac3e8430d2046e15f"
+      "content_hash": "45c0e2493dcbecee45e9a49878abcff1dab9af1991e20db2098f4946cf274fe4"
     },
     {
       "path": "subsystems/m06-orientation-exposure.html",
-      "content_hash": "eadb4b2162cccb3968503bbd9f0c0d5e9a5fcd89291f674c30070323ee3fd180"
+      "content_hash": "61b0836f388040beae8843980a8c944549253cc46978c932f65f48a00395849f"
     },
     {
       "path": "subsystems/m07-golden-corpus-generator-and-rebuildable-goldens.html",
-      "content_hash": "1fd13da2e4b00d4cf82109691ad6225278f176b8ac983779d5f54568ac84182a"
+      "content_hash": "1620ef3f9b7e577dc45f318f806b54dffc80eaa25cba0eb6adf3f25366f9a7df"
     },
     {
       "path": "subsystems/m08-lens-golden-pages.html",
-      "content_hash": "e69b77a449974352885307efaf24b066a768d5509b0a670487cb4aae6d1790e4"
+      "content_hash": "6a2c88182cd4c5a0f50a61093ab4b4b0a7b609d9a567496b2cc8ebab553bdc0f"
     },
     {
       "path": "subsystems/p01-server-runtime-and-dispatch.html",
-      "content_hash": "b6790588fc340f97e5612ff5c836e4542cddd9eda352fe337ec5322229bb70cc"
+      "content_hash": "ba38ad22ff1bebc82ed1f8ec6eb543d448dc582e2c8aebb0fa5712a6eefd47b9"
     },
     {
       "path": "subsystems/p02-store-schema-migrations-and-storage-history.html",
-      "content_hash": "98263666275819d2746eb516c2c542933d6b7de75afae9cfd157180f71221d51"
+      "content_hash": "1d0047567df661856daf6849e17b96d74d78e1d3dbfd4aadd1d893ff227aadfd"
     },
     {
       "path": "subsystems/p03-workspace-binding-activation-and-installer.html",
-      "content_hash": "cca665dd282ff1694714e3e6e7ebb3b55209d6518a5c0ea39280621ea2d9d3c8"
+      "content_hash": "9e920df633c654fa345a404dfb6e342ffdfcc6520c691eb3ecac218172468ad4"
     },
     {
       "path": "subsystems/p04-code-index.html",
-      "content_hash": "8d76bd0a8b98c934fb7c579146dfc60439328e3b82aa32c64a0be1359ebda02a"
+      "content_hash": "35e2b77725c8296065f5516ca1cc193610cc5031250820ae731de64adb3cc4be"
     },
     {
       "path": "subsystems/r01-survey-scope-ledger-and-reconciliation.html",
-      "content_hash": "07074a5cbd012b7ce9a505c10f2ee3e8d8ef17948febbe9a1495c0c3d0706406"
+      "content_hash": "657bf2f339d56bd903c533bb988daee45298060d722dfaf18a69c268c73a987b"
     },
     {
       "path": "subsystems/r02-survey-ladder-and-judgment-records.html",
-      "content_hash": "409694290772a236c730a641b99164c0fba41ab9d9e044fc424222c30fbf72d8"
+      "content_hash": "9ba24a6b4cae0c7b7b4ba714054117f140dfd27966ce6370c8456fce49bf2485"
     },
     {
       "path": "subsystems/r03-evidence-claims-and-findings.html",
-      "content_hash": "1945e645c31e94656cac1afe6bedeab3898fe784fbd81e4c6ac44b1add3d043e"
+      "content_hash": "8937828c23d53d5016abe0b61943f03dbdc409f2b2a478c10b3b6f6e708ca567"
     },
     {
       "path": "subsystems/r04-explanations-narratives-and-project-records.html",
-      "content_hash": "961f0495ea0e068f836a33022107fb7034e94dbb22a6e69675254d9c3730826f"
+      "content_hash": "fd8670f9128ab73fc45b092fc113ede67972d9c96ecd1e5cb3c57549ec855ea5"
     },
     {
       "path": "subsystems/r05-vocabulary-contract-and-parity-checks.html",
-      "content_hash": "17d6e7a0f7bdd010701d08cfddbefab2922eb0912d96341032eb091e663f3788"
+      "content_hash": "6642606cb7b6c57d2c0a52634410d3a8dc25bc679b5fa508e1af12f24ac8b6b8"
     },
     {
       "path": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html",
-      "content_hash": "84dbe54e2ddb18e15a9a8a522dd60a0fe59ba2fdcad6463b2301e9cf74d977af"
+      "content_hash": "bef61abdc40c70dd707c6dd136e5828900d544148a5b26e012b458bdbcbcf58a"
     },
     {
       "path": "subsystems/w02-review-sessions-review-analysis-and-composition.html",
-      "content_hash": "a97a0863cc0e5ef8a36bd72d7719dd56440ed12a003da13e7a2c1326cd3c5216"
+      "content_hash": "62c22ab1b103c54bdf386a2d3d95f80ceb6177f143da9a93a432cbb01a142b2d"
     },
     {
       "path": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html",
-      "content_hash": "5aefc04802758647a57a1fee3d243e530a4bc8fef3fb6c4f6f966eb0cba17c73"
+      "content_hash": "9cc95de0ad084f31fa1c8c63ed91ed0efe0797f52e0bfef8524a43a6ed7dcf6f"
     },
     {
       "path": "subsystems/w04-research-crosswalk-and-learning-ledger.html",
-      "content_hash": "ee5cd1407c2250e11e8f27a054b8bf3f37736c8b4b1f2ddb001a37fdc60515a2"
+      "content_hash": "dd9661ec86d6af2f2fd3a647c67c33a22495b836ea01ee59fa9b7298fcba9ea0"
     },
     {
       "path": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html",
-      "content_hash": "c72a5fe37dbfbf2bbfa5960c409d6ad1409682ae000669cbb07bc8cc397ca411"
+      "content_hash": "969a526518e78b071888ce40e47695e900667d570cfd677754f909c81a93bbce"
     },
     {
       "path": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html",
-      "content_hash": "d926739d2aac333ea61876a288cd3359f03be8040e4cc85aebd3909a11fc756d"
+      "content_hash": "c9ff9a3d526aaea50f9f78c0a2cced19267310210e7ab2192152973b57002681"
     },
     {
       "path": "vocabulary.html",
-      "content_hash": "daaa95b937bf33596a3042702349404361177d0750059dbf804be9b8ce549e24"
+      "content_hash": "1628d8caec9ffd9fbcb7709d2f6b62d9ea8fa435fc53877737a122d001ac50cd"
     }
   ],
   "local_links": [
@@ -633,382 +633,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "seams.html#sm-d01-p01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d02-c01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d02-k01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d02-m01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d02-m03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d02-m05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d02-p01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d02-p02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d02-r01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d02-w06"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d03-d02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-d03-p03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-k01-p01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-k01-p03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-k01-r05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m01-m02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m01-m04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m01-m05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m02-m03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m02-m04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m02-m05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m02-p02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m05-m03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m05-m04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m06-d03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m06-m01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m06-m03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m06-m04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m06-p02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m07-m01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m07-m02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m07-m08"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m08-m01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m08-m04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m08-m05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-m08-p02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p01-all-dispatch"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p01-m01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p01-p03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p01-p04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p02-m01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p02-m05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p02-p01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p02-p03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p02-r01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p02-r03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p02-r05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p03-d01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p03-k01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-p03-m01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r01-c01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r01-m01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r01-p01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r01-p04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r02-p02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r02-r01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r02-r03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r02-r04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r02-r05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r03-c01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r03-p04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r03-w01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r04-m03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r04-m05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r05-k01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-r05-m03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w02-p01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w02-p02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w02-p03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w02-r02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w02-r03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w02-r04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w02-w01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w02-w01-brief"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w03-p01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w03-p02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w03-r03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w03-w01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w03-w02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w03-w04"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w03-w05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w04-r03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w04-w02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w05-p01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w05-r03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w06-c01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w06-m01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w06-m01t"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w06-m05"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w06-p01"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w06-p02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w06-r02"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w06-r03"
-    },
-    {
-      "source": "architecture.html",
-      "target": "seams.html#sm-w06-r04"
-    },
-    {
-      "source": "architecture.html",
       "target": "sessions.html"
     },
     {
@@ -1045,22 +669,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/c01-locus-route-standing-and-attention.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/c01-locus-route-standing-and-attention.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/c01-locus-route-standing-and-attention.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/c01-locus-route-standing-and-attention.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/d01-activation-evidence-and-release-readiness-harness.html"
     },
     {
@@ -1081,46 +689,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/d01-activation-evidence-and-release-readiness-harness.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
     },
     {
@@ -1185,14 +753,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/d03-repository-docs-ci-and-documentation-gates.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/d03-repository-docs-ci-and-documentation-gates.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/k01-agent-skill.html"
     },
     {
@@ -1210,78 +770,6 @@
     {
       "source": "architecture.html",
       "target": "subsystems/k01-agent-skill.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/k01-agent-skill.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/k01-agent-skill.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/k01-agent-skill.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/k01-agent-skill.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/k01-agent-skill.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
     },
     {
       "source": "architecture.html",
@@ -1377,46 +865,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/m02-page-renderers.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m02-page-renderers.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m02-page-renderers.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m02-page-renderers.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m02-page-renderers.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
     },
     {
@@ -1469,22 +917,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/m04-html-projection-search-index-and-diagrams.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m04-html-projection-search-index-and-diagrams.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m04-html-projection-search-index-and-diagrams.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m04-html-projection-search-index-and-diagrams.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/m05-publication-read-back.html"
     },
     {
@@ -1522,54 +954,6 @@
     {
       "source": "architecture.html",
       "target": "subsystems/m05-publication-read-back.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m05-publication-read-back.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m05-publication-read-back.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m05-publication-read-back.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m05-publication-read-back.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m05-publication-read-back.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m05-publication-read-back.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m05-publication-read-back.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m05-publication-read-back.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m06-orientation-exposure.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m06-orientation-exposure.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m06-orientation-exposure.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m06-orientation-exposure.html"
     },
     {
       "source": "architecture.html",
@@ -1633,14 +1017,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/m07-golden-corpus-generator-and-rebuildable-goldens.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m07-golden-corpus-generator-and-rebuildable-goldens.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/m08-lens-golden-pages.html"
     },
     {
@@ -1670,70 +1046,6 @@
     {
       "source": "architecture.html",
       "target": "subsystems/m08-lens-golden-pages.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m08-lens-golden-pages.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m08-lens-golden-pages.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m08-lens-golden-pages.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/m08-lens-golden-pages.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p01-server-runtime-and-dispatch.html"
     },
     {
       "source": "architecture.html",
@@ -1837,10 +1149,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/p02-store-schema-migrations-and-storage-history.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
     },
     {
@@ -1886,42 +1194,6 @@
     {
       "source": "architecture.html",
       "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p04-code-index.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/p04-code-index.html"
     },
     {
       "source": "architecture.html",
@@ -2017,30 +1289,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/r01-survey-scope-ledger-and-reconciliation.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r01-survey-scope-ledger-and-reconciliation.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r01-survey-scope-ledger-and-reconciliation.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r01-survey-scope-ledger-and-reconciliation.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r01-survey-scope-ledger-and-reconciliation.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r01-survey-scope-ledger-and-reconciliation.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
     },
     {
@@ -2094,66 +1342,6 @@
     {
       "source": "architecture.html",
       "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r03-evidence-claims-and-findings.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r03-evidence-claims-and-findings.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r03-evidence-claims-and-findings.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r03-evidence-claims-and-findings.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r03-evidence-claims-and-findings.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r03-evidence-claims-and-findings.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r03-evidence-claims-and-findings.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r03-evidence-claims-and-findings.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r03-evidence-claims-and-findings.html"
     },
     {
       "source": "architecture.html",
@@ -2245,42 +1433,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/r04-explanations-narratives-and-project-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r04-explanations-narratives-and-project-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r04-explanations-narratives-and-project-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r04-explanations-narratives-and-project-records.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html"
     },
     {
@@ -2345,54 +1497,6 @@
     },
     {
       "source": "architecture.html",
-      "target": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
-    },
-    {
-      "source": "architecture.html",
       "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
     },
     {
@@ -2482,38 +1586,6 @@
     {
       "source": "architecture.html",
       "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w04-research-crosswalk-and-learning-ledger.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w04-research-crosswalk-and-learning-ledger.html"
     },
     {
       "source": "architecture.html",
@@ -2574,50 +1646,6 @@
     {
       "source": "architecture.html",
       "target": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
-    },
-    {
-      "source": "architecture.html",
-      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
     },
     {
       "source": "architecture.html",
@@ -16577,6 +15605,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/c01-locus-route-standing-and-attention.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/c01-locus-route-standing-and-attention.html#le-08de915a23"
     },
     {
@@ -16618,6 +15650,10 @@
     {
       "source": "files.html",
       "target": "subsystems/c01-locus-route-standing-and-attention.html#le-e7678f47c0"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/d01-activation-evidence-and-release-readiness-harness.html"
     },
     {
       "source": "files.html",
@@ -16698,6 +15734,10 @@
     {
       "source": "files.html",
       "target": "subsystems/d01-activation-evidence-and-release-readiness-harness.html#le-f32d9af507"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
     },
     {
       "source": "files.html",
@@ -16790,6 +15830,10 @@
     {
       "source": "files.html",
       "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html#le-fe1bdc5dbb"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/d03-repository-docs-ci-and-documentation-gates.html"
     },
     {
       "source": "files.html",
@@ -16921,6 +15965,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/k01-agent-skill.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/k01-agent-skill.html#le-04598bb3ef"
     },
     {
@@ -17045,6 +16093,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/m01-materializer-entry-read-model-and-publication.html#le-01eb1110a0"
     },
     {
@@ -17133,6 +16185,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/m02-page-renderers.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/m02-page-renderers.html#le-0259a985ec"
     },
     {
@@ -17201,6 +16257,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html#le-11ef3fcba5"
     },
     {
@@ -17242,6 +16302,10 @@
     {
       "source": "files.html",
       "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html#le-e7152ab674"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/m04-html-projection-search-index-and-diagrams.html"
     },
     {
       "source": "files.html",
@@ -17305,6 +16369,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/m05-publication-read-back.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/m05-publication-read-back.html#le-4ba7b1dee6"
     },
     {
@@ -17326,6 +16394,10 @@
     {
       "source": "files.html",
       "target": "subsystems/m05-publication-read-back.html#le-eec33f12e8"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/m06-orientation-exposure.html"
     },
     {
       "source": "files.html",
@@ -17370,6 +16442,10 @@
     {
       "source": "files.html",
       "target": "subsystems/m06-orientation-exposure.html#le-f4cca5e445"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/m07-golden-corpus-generator-and-rebuildable-goldens.html"
     },
     {
       "source": "files.html",
@@ -18357,6 +17433,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/m08-lens-golden-pages.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/m08-lens-golden-pages.html#le-05d1ac1204"
     },
     {
@@ -18613,6 +17693,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/p01-server-runtime-and-dispatch.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/p01-server-runtime-and-dispatch.html#le-041e5d0478"
     },
     {
@@ -18741,6 +17825,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/p02-store-schema-migrations-and-storage-history.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/p02-store-schema-migrations-and-storage-history.html#le-02155ff385"
     },
     {
@@ -18778,6 +17866,10 @@
     {
       "source": "files.html",
       "target": "subsystems/p02-store-schema-migrations-and-storage-history.html#le-d7255e337b"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
     },
     {
       "source": "files.html",
@@ -18922,6 +18014,10 @@
     {
       "source": "files.html",
       "target": "subsystems/p03-workspace-binding-activation-and-installer.html#le-fa00c614e9"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/p04-code-index.html"
     },
     {
       "source": "files.html",
@@ -19141,6 +18237,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/r01-survey-scope-ledger-and-reconciliation.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/r01-survey-scope-ledger-and-reconciliation.html#le-0e0180bab6"
     },
     {
@@ -19213,6 +18313,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/r02-survey-ladder-and-judgment-records.html#le-1aad2f2cc4"
     },
     {
@@ -19274,6 +18378,10 @@
     {
       "source": "files.html",
       "target": "subsystems/r02-survey-ladder-and-judgment-records.html#le-fdf00cf7b4"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/r03-evidence-claims-and-findings.html"
     },
     {
       "source": "files.html",
@@ -19357,6 +18465,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/r04-explanations-narratives-and-project-records.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/r04-explanations-narratives-and-project-records.html#le-0c6d7b9913"
     },
     {
@@ -19421,6 +18533,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html#le-1bdb17d6e4"
     },
     {
@@ -19454,6 +18570,10 @@
     {
       "source": "files.html",
       "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html#le-f5c31dbc66"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html"
     },
     {
       "source": "files.html",
@@ -19505,6 +18625,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html#le-0677b2767e"
     },
     {
@@ -19538,6 +18662,10 @@
     {
       "source": "files.html",
       "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html#le-d63bcee817"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
     },
     {
       "source": "files.html",
@@ -19589,6 +18717,10 @@
     },
     {
       "source": "files.html",
+      "target": "subsystems/w04-research-crosswalk-and-learning-ledger.html"
+    },
+    {
+      "source": "files.html",
       "target": "subsystems/w04-research-crosswalk-and-learning-ledger.html#le-2b38f9dffe"
     },
     {
@@ -19630,6 +18762,10 @@
     {
       "source": "files.html",
       "target": "subsystems/w04-research-crosswalk-and-learning-ledger.html#le-ed020667fd"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html"
     },
     {
       "source": "files.html",
@@ -19686,6 +18822,10 @@
     {
       "source": "files.html",
       "target": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html#le-fc957eb51d"
+    },
+    {
+      "source": "files.html",
+      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
     },
     {
       "source": "files.html",
@@ -21417,6 +20557,10 @@
     },
     {
       "source": "index.html",
+      "target": "architecture.html"
+    },
+    {
+      "source": "index.html",
       "target": "concern-checklist.html"
     },
     {
@@ -21449,7 +20593,55 @@
     },
     {
       "source": "index.html",
+      "target": "files.html"
+    },
+    {
+      "source": "index.html",
+      "target": "files.html"
+    },
+    {
+      "source": "index.html",
       "target": "findings.html"
+    },
+    {
+      "source": "index.html",
+      "target": "findings.html"
+    },
+    {
+      "source": "index.html",
+      "target": "findings.html"
+    },
+    {
+      "source": "index.html",
+      "target": "findings.html"
+    },
+    {
+      "source": "index.html",
+      "target": "findings.html#c01-1"
+    },
+    {
+      "source": "index.html",
+      "target": "findings.html#d01-1"
+    },
+    {
+      "source": "index.html",
+      "target": "findings.html#d03-1"
+    },
+    {
+      "source": "index.html",
+      "target": "findings.html#w03-1"
+    },
+    {
+      "source": "index.html",
+      "target": "findings.html#w04-1"
+    },
+    {
+      "source": "index.html",
+      "target": "findings.html#w05-1"
+    },
+    {
+      "source": "index.html",
+      "target": "hot-spots.html"
     },
     {
       "source": "index.html",
@@ -21497,11 +20689,23 @@
     },
     {
       "source": "index.html",
+      "target": "master-plan.html"
+    },
+    {
+      "source": "index.html",
       "target": "not-yet-surveyed.html"
     },
     {
       "source": "index.html",
       "target": "onboarding-report.html"
+    },
+    {
+      "source": "index.html",
+      "target": "open-questions.html"
+    },
+    {
+      "source": "index.html",
+      "target": "open-questions.html"
     },
     {
       "source": "index.html",
@@ -21525,6 +20729,14 @@
     },
     {
       "source": "index.html",
+      "target": "seams.html"
+    },
+    {
+      "source": "index.html",
+      "target": "seams.html"
+    },
+    {
+      "source": "index.html",
       "target": "sessions.html"
     },
     {
@@ -21541,11 +20753,31 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/c01-locus-route-standing-and-attention.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/c01-locus-route-standing-and-attention.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/d01-activation-evidence-and-release-readiness-harness.html"
     },
     {
       "source": "index.html",
       "target": "subsystems/d01-activation-evidence-and-release-readiness-harness.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/d01-activation-evidence-and-release-readiness-harness.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/d01-activation-evidence-and-release-readiness-harness.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html"
     },
     {
       "source": "index.html",
@@ -21565,11 +20797,27 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/d03-repository-docs-ci-and-documentation-gates.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/d03-repository-docs-ci-and-documentation-gates.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/k01-agent-skill.html"
     },
     {
       "source": "index.html",
       "target": "subsystems/k01-agent-skill.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/k01-agent-skill.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/m01-materializer-entry-read-model-and-publication.html"
     },
     {
       "source": "index.html",
@@ -21589,11 +20837,23 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/m02-page-renderers.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
     },
     {
       "source": "index.html",
       "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/m04-html-projection-search-index-and-diagrams.html"
     },
     {
       "source": "index.html",
@@ -21613,11 +20873,23 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/m05-publication-read-back.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/m06-orientation-exposure.html"
     },
     {
       "source": "index.html",
       "target": "subsystems/m06-orientation-exposure.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/m06-orientation-exposure.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/m07-golden-corpus-generator-and-rebuildable-goldens.html"
     },
     {
       "source": "index.html",
@@ -21637,11 +20909,31 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/m08-lens-golden-pages.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/p01-server-runtime-and-dispatch.html"
     },
     {
       "source": "index.html",
       "target": "subsystems/p01-server-runtime-and-dispatch.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/p01-server-runtime-and-dispatch.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/p01-server-runtime-and-dispatch.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/p02-store-schema-migrations-and-storage-history.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/p02-store-schema-migrations-and-storage-history.html"
     },
     {
       "source": "index.html",
@@ -21661,11 +20953,23 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/p03-workspace-binding-activation-and-installer.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/p04-code-index.html"
     },
     {
       "source": "index.html",
       "target": "subsystems/p04-code-index.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/p04-code-index.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/r01-survey-scope-ledger-and-reconciliation.html"
     },
     {
       "source": "index.html",
@@ -21685,11 +20989,31 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/r02-survey-ladder-and-judgment-records.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/r03-evidence-claims-and-findings.html"
     },
     {
       "source": "index.html",
       "target": "subsystems/r03-evidence-claims-and-findings.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/r03-evidence-claims-and-findings.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/r03-evidence-claims-and-findings.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/r03-evidence-claims-and-findings.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/r04-explanations-narratives-and-project-records.html"
     },
     {
       "source": "index.html",
@@ -21709,11 +21033,23 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/r05-vocabulary-contract-and-parity-checks.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html"
     },
     {
       "source": "index.html",
       "target": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/w02-review-sessions-review-analysis-and-composition.html"
     },
     {
       "source": "index.html",
@@ -21733,6 +21069,22 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/w04-research-crosswalk-and-learning-ledger.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/w04-research-crosswalk-and-learning-ledger.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/w04-research-crosswalk-and-learning-ledger.html"
     },
     {
@@ -21749,11 +21101,27 @@
     },
     {
       "source": "index.html",
+      "target": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html"
+    },
+    {
+      "source": "index.html",
       "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
     },
     {
       "source": "index.html",
       "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
+    },
+    {
+      "source": "index.html",
+      "target": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html"
+    },
+    {
+      "source": "index.html",
+      "target": "vocabulary.html"
     },
     {
       "source": "index.html",
@@ -49688,5 +49056,5 @@
       "target": "vocabulary.html"
     }
   ],
-  "render_notice": null
+  "render_notice": "Rendered from the command line. Its read-back was not recorded in the survey's record, so the Publication integrity figures on About this survey describe an earlier publication."
 }

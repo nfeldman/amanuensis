@@ -508,4 +508,89 @@
     addEventListener('scroll', hide, { passive: true, capture: true });
     addEventListener('resize', hide);
   }
+
+  // A disclosure the reader closed stays closed on their next visit, in this browser only.
+  document.querySelectorAll('details[data-remember]').forEach((details) => {
+    const key = `amanuensis.disclosure.${details.getAttribute('data-remember')}`;
+    try { if (localStorage.getItem(key) === 'closed') details.open = false; } catch (_) {}
+    details.addEventListener('toggle', () => {
+      try {
+        if (details.open) localStorage.removeItem(key); else localStorage.setItem(key, 'closed');
+      } catch (_) {}
+    });
+  });
+
+  // The overview's ledger: rows are printed in layer order; the buttons reorder them.
+  document.querySelectorAll('[data-ledger]').forEach((ledger) => {
+    const control = document.createElement('p');
+    control.className = 'ledger-sort';
+    control.append('Order by');
+    [['layer', 'Layer'], ['open', 'Open findings'], ['boundaries', 'Boundaries']].forEach(([by, words], i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('data-sort', by);
+      button.setAttribute('aria-pressed', String(i === 0));
+      button.textContent = words;
+      control.append(' ', button);
+    });
+    ledger.prepend(control);
+    const rows = [...ledger.querySelectorAll('.ledger-row')];
+    const layers = [...ledger.querySelectorAll('.ledger-layer')];
+    const number = (row, name) => Number(row.getAttribute(`data-${name}`)) || 0;
+    const order = {
+      layer: (a, b) => number(a, 'position') - number(b, 'position'),
+      open: (a, b) => number(b, 'open') - number(a, 'open') || number(b, 'repaired') - number(a, 'repaired') || number(a, 'position') - number(b, 'position'),
+      boundaries: (a, b) => number(b, 'boundaries') - number(a, 'boundaries') || number(a, 'position') - number(b, 'position'),
+    };
+    control.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-sort]');
+      if (!button) return;
+      const by = button.getAttribute('data-sort');
+      control.querySelectorAll('button[data-sort]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      if (by === 'layer') {
+        // Back to the printed order: each layer's label, then its rows.
+        rows.slice().sort(order.layer).forEach((row) => {
+          const label = layers.find((l) => l.getAttribute('data-layer') === row.getAttribute('data-layer'));
+          if (label && label.hidden) { label.hidden = false; ledger.appendChild(label); }
+          ledger.appendChild(row);
+        });
+        return;
+      }
+      layers.forEach((label) => { label.hidden = true; });
+      rows.slice().sort(order[by]).forEach((row) => ledger.appendChild(row));
+    });
+  });
+
+  // Survey maps: selecting a tile draws its boundaries and dims what it has none
+  // with; selecting it again follows its link. The drawing is built with the site;
+  // this only toggles classes over the data-sub and data-with attributes it carries.
+  document.querySelectorAll('figure[data-diagram="layer-map"] svg, figure[data-diagram="hubs-and-bundles"] svg').forEach((svg) => {
+    let current = '';
+    const select = (sid) => {
+      current = sid;
+      svg.classList.toggle('is-selecting', Boolean(sid));
+      const partners = new Set(sid ? [sid] : []);
+      svg.querySelectorAll('[data-with]').forEach((el) => {
+        const on = Boolean(sid) && (el.getAttribute('data-sub') === sid || el.getAttribute('data-with') === sid);
+        el.classList.toggle('is-on', on);
+        if (on) { partners.add(el.getAttribute('data-sub')); partners.add(el.getAttribute('data-with')); }
+      });
+      svg.querySelectorAll('[data-sub]:not([data-with])').forEach((el) => {
+        el.classList.toggle('is-on', partners.has(el.getAttribute('data-sub')));
+        el.classList.toggle('is-selected', Boolean(sid) && el.getAttribute('data-sub') === sid);
+      });
+      svg.querySelectorAll('[data-subs]').forEach((el) => {
+        el.classList.toggle('is-on', Boolean(sid) && el.getAttribute('data-subs').split(' ').includes(sid));
+      });
+    };
+    svg.addEventListener('click', (event) => {
+      const tile = event.target.closest('[data-node][data-sub]:not([data-with])');
+      if (!tile) { if (current) select(''); return; }
+      const sid = tile.getAttribute('data-sub');
+      if (sid === current) return;
+      event.preventDefault();
+      select(sid);
+    });
+    svg.addEventListener('keydown', (event) => { if (event.key === 'Escape' && current) select(''); });
+  });
 })();

@@ -203,7 +203,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   background: transparent; border-radius: 0; cursor: pointer; font: .68rem/1 var(--mono);
 }
 .quiet-button:hover { border-color: var(--accent); color: var(--accent-strong); }
-.rail-note { margin: .7rem 0 0; color: var(--text-subtle); font: .64rem/1.45 var(--mono); }
 
 .document { margin-left: var(--rail); min-height: 100vh; background: var(--surface); }
 .mobile-bar { display: none; }
@@ -312,7 +311,6 @@ li { padding-left: .25rem; margin: 0 0 .48rem; }
 li::marker { color: var(--accent); }
 blockquote { max-width: var(--measure); margin: 1.2rem 0; padding: .25rem 0 .25rem 1.2rem; border-left: 3px solid var(--accent); color: var(--text-muted); }
 blockquote p { margin: 0; font: italic 1rem/1.58 var(--heading); }
-.raw-prose-note { border-left-color: var(--signal); }
 
 .prose-flow {
   max-width: var(--measure);
@@ -572,21 +570,6 @@ a .identifier-definition { text-decoration-color: currentColor; }
 .runtime-svg-language { fill: var(--text-muted); font: 11px/1.3 var(--mono); }
 .runtime-svg-mechanism { fill: var(--accent-strong); font: 600 11px/1.3 var(--mono); text-anchor: middle; }
 .runtime-boundary-details { display: grid; }
-.boundary-projection { margin: 1.2rem 0 1.8rem; border-bottom: 1px solid var(--rule-strong); }
-.boundary-diagram { margin: 0; }
-.boundary-svg-scroll { max-width: 100%; overflow-x: auto; }
-.boundary-svg { display: block; max-width: none; height: auto; background: var(--surface); }
-.boundary-svg-node { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 1; }
-.boundary-svg-seam { stroke: var(--text-subtle); stroke-width: 1.25; }
-.boundary-svg-xref { stroke: var(--accent); stroke-width: 1.5; }
-.boundary-svg-arrow { fill: var(--accent); }
-.boundary-svg-label-box { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 1; }
-.boundary-svg-label { fill: var(--text-muted); font: 600 10px/1 var(--mono); text-anchor: middle; }
-.boundary-svg-column {
-  fill: var(--text-subtle); font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
-}
-.boundary-svg-id { fill: var(--text); font: 600 12px/1.2 var(--mono); }
-.boundary-svg-name { fill: var(--text-muted); font: 12px/1.2 var(--heading); }
 .runtime-detail {
   display: grid; grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.2fr);
   min-width: 0; border-bottom: 1px solid var(--rule);
@@ -723,6 +706,68 @@ a .identifier-definition { text-decoration-color: currentColor; }
 .evidence-pattern-matched { --enum-color: var(--evidence-pattern); }
 
 .diagram-frame { max-width: 100%; overflow-x: auto; }
+/* Survey figures are drawn 960 wide: they shrink to a narrower column down to a
+   legible floor, and scroll below it. */
+figure[data-diagram="boundary-matrix"] .diagram-svg,
+figure[data-diagram="file-squares"] .diagram-svg,
+figure[data-diagram="finding-dots"] .diagram-svg,
+figure[data-diagram="layer-map"] .diagram-svg,
+figure[data-diagram="hubs-and-bundles"] .diagram-svg { display: block; max-width: 100%; height: auto; }
+figure[data-diagram="file-squares"] .diagram-svg,
+figure[data-diagram="finding-dots"] .diagram-svg,
+figure[data-diagram="layer-map"] .diagram-svg,
+figure[data-diagram="hubs-and-bundles"] .diagram-svg { min-width: 46rem; }
+/* The overview: four bars against their wholes, the map's disclosure, the ledger. */
+.overview-revision { color: var(--text-muted); font-size: .85rem; }
+.wholes { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.1rem 1.6rem; margin: 1.6rem 0 2rem; }
+.whole p { margin: 0; }
+.whole-label { font: .7rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.whole-label a { color: var(--text-subtle); }
+.whole-figure { margin: .25rem 0 .45rem !important; color: var(--text-muted); font-size: .9rem; }
+.whole-figure b { color: var(--text); font: 600 1.5rem/1.1 var(--heading); margin-right: .2rem; }
+.segbar, .meter { display: flex; gap: 1px; height: .55rem; background: var(--canvas-subtle); }
+.meter { width: 5.5rem; height: .45rem; flex: none; }
+.seg { display: block; min-width: 2px; }
+.whole-legend { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin-top: .4rem !important; color: var(--text-muted); font-size: .75rem; }
+.whole-legend .sw { display: inline-block; width: .7rem; height: .55rem; margin-right: .3rem; vertical-align: baseline; }
+.seg-read { background: var(--rule-strong); }
+.seg-changed { background: var(--signal); }
+.seg-hollow { background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.seg-critical { background: var(--severity-critical); }
+.seg-high { background: var(--severity-high); }
+.seg-medium { background: var(--severity-medium); }
+.seg-low { background: var(--severity-low); }
+.map-disclosure { margin: 2rem 0; }
+.map-disclosure > summary { cursor: pointer; font: 600 1.15rem/1.3 var(--heading); }
+.ledger { margin: 1rem 0; }
+.ledger-sort { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; color: var(--text-muted); font-size: .85rem; }
+.ledger-sort button { padding: .2rem .6rem; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.ledger-sort button[aria-pressed="true"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+.ledger-head, .ledger-row > summary { display: grid; grid-template-columns: minmax(14rem, 1fr) 10rem 9rem 6rem; gap: .9rem; align-items: center; }
+.ledger-head { margin: .8rem 0 0; padding: 0 0 .3rem 1.2rem; border-bottom: 1px solid var(--rule-strong); color: var(--text-subtle); font: .65rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.ledger-layer { margin: 1rem 0 .2rem; color: var(--text-subtle); font: .7rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.ledger-row { border-bottom: 1px solid var(--rule); }
+.ledger-row > summary { padding: .45rem 0; cursor: pointer; font-size: .9rem; }
+.ledger-sub b { font: 600 .75rem/1.3 var(--mono); margin-right: .3rem; }
+.ledger-cell { display: flex; align-items: center; gap: .5rem; }
+.ledger-cell .num { color: var(--text-muted); font-size: .8rem; white-space: nowrap; }
+.ledger-detail { padding: 0 0 .6rem 1.2rem; color: var(--text-muted); font-size: .85rem; }
+@media (max-width: 760px) {
+  .ledger-head { display: none; }
+  .ledger-row > summary { grid-template-columns: 1fr 1fr; }
+  .ledger-sub { grid-column: 1 / -1; }
+}
+/* Survey maps: a tile's boundaries are drawn with the site and shown when it is selected. */
+.diagram-svg .seam-path { visibility: hidden; pointer-events: none; }
+.diagram-svg.is-selecting .seam-path.is-on { visibility: visible; }
+.diagram-svg.is-selecting [data-sub]:not([data-with]):not(.is-on),
+.diagram-svg.is-selecting .flow-line:not(.is-on),
+.diagram-svg.is-selecting .bundle:not(.is-on),
+.diagram-svg.is-selecting .bundle-count:not(.is-on),
+.diagram-svg.is-selecting .rail-stop:not(.is-on) { opacity: .25; }
+.diagram-svg.is-selecting .bundle.is-on { stroke: var(--text); stroke-opacity: 1; }
+.diagram-svg .map-tile.is-selected > a > rect:first-of-type { stroke: var(--text); stroke-width: 2.5; }
+.diagram-svg .map-tile.is-on:not(.is-selected) > a > rect:first-of-type { stroke: var(--text); }
 .figure { margin: 1.4rem 0 1.7rem; padding: 1rem 0 1.15rem; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
 .figure-label { margin: 0 0 .9rem; color: var(--text-subtle); font: .65rem/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .relationship-map { display: grid; gap: .55rem; }
@@ -849,8 +894,6 @@ a .identifier-definition { text-decoration-color: currentColor; }
   .document-inner { width: auto; padding: 0; }
   .runtime-svg-scroll { overflow: visible; }
   .runtime-boundary-svg { min-width: 0; }
-  .boundary-svg-scroll { overflow: visible; }
-  .boundary-svg { width: 100%; }
-  .content section, .figure, .runtime-boundary-projection, .table-wrap, .record { break-inside: avoid-page; }
+      .content section, .figure, .runtime-boundary-projection, .table-wrap, .record { break-inside: avoid-page; }
   a { color: inherit; text-decoration: none; }
 }
