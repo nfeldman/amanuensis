@@ -249,6 +249,14 @@ try {
     !existsSync(join(packageRoot, "materializer", "test-materializer.py")),
     "materializer test leaked into the package",
   );
+  assert(
+    !existsSync(join(packageRoot, "materializer", "test-survey-figures.py")),
+    "materializer test leaked into the package",
+  );
+  assert(
+    !existsSync(join(packageRoot, "materializer", "fixtures")),
+    "materializer test fixtures leaked into the package",
+  );
 
   for (const client of ["claude", "codex", "vscode", "generic"]) {
     const workspace = join(scratch, `workspace-${client}`);

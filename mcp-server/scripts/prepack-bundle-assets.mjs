@@ -45,8 +45,9 @@ const targets = [
       relPath.startsWith(".ruff_cache/") ||
       relPath === "__pycache__" ||
       relPath.includes("/__pycache__") ||
-      relPath === "test-materializer.py" ||
-      relPath === "test-readback.py" ||
+      relPath === "fixtures" ||
+      relPath.startsWith("fixtures/") ||
+      /^test-[^/]+\.(py|mjs)$/.test(relPath) ||
       relPath === ".gitignore",
   },
 ];

@@ -25,7 +25,8 @@ Figures on the published pages, a stored layer order, and a subsystem status tha
 - **Fixes.** Re-adding an examined file with `add_files_to_scope` and no
   classification no longer resets it to unread or moves its revision.
   `get_stale_backlog` no longer drops rows ledgered under a subsystem id that was
-  never registered.
+  never registered. The npm package no longer ships the materializer's test fixtures
+  and test scripts, which takes the packed tarball from 3.6 MB to 2.6 MB.
 
 The store gains a `layer_orders` table. The normal server adds it when it opens a
 store. A store last opened by an earlier release is refused by

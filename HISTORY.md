@@ -30,6 +30,8 @@ receipts carry the executable evidence, exact revisions, and current claim bound
   longer resets it to unread or moves its revision.
 - Fix `get_stale_backlog`: rows ledgered under a subsystem id that was never
   registered no longer drop out of the backlog while the dashboard counts them.
+- Stop shipping the materializer's test fixtures and test scripts in the npm
+  package. The packed tarball drops from 3.6 MB to 2.6 MB.
 
 ## [0.3.0-beta.2] - 2026-11-27
 
