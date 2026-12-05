@@ -2783,17 +2783,14 @@ class ProjectionVerifier:
         if text is None:
             return []  # coverage owns the missing page
         drawn = _record_occurrences(text)[1]
+        # Each runtime is one box however many boundaries it has, and each boundary
+        # one path (owner, 2026-12-05); the arrowheads are polygons, not counted.
         expected: dict[str, Counter[tuple[str, str, str]]] = {"runtime": Counter()}
+        runtimes: set[str] = set()
         for edge in runtime_boundary_rows(conn):
-            record = runtime_edge_record(edge)
-            expected["runtime"].update(
-                [
-                    ("edge", "line", record),
-                    ("edge", "path", record),
-                    ("node", "rect", f"runtime:{runtime_node(edge['from_runtime'])}"),
-                    ("node", "rect", f"runtime:{runtime_node(edge['to_runtime'])}"),
-                ]
-            )
+            expected["runtime"].update([("edge", "path", runtime_edge_record(edge))])
+            runtimes.update(runtime_node(edge[key]) for key in ("from_runtime", "to_runtime"))
+        expected["runtime"].update(("node", "rect", f"runtime:{name}") for name in runtimes)
         # The boundaries between subsystems are drawn by the layer map, which the
         # figure census reads.
         mismatches: list[dict[str, str]] = []

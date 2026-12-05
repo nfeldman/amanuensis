@@ -9,7 +9,10 @@ Figures on the published pages, a stored layer order, and a subsystem status tha
   recorded-boundary drawing and seam topology, and draws the dependencies as a
   matrix or a layered graph, with a switch between them; the full lists of
   dependencies and runtime boundaries are folded under their drawings. Pointing at
-  a box in the graph marks its arrows. Boundaries gains a matrix of which
+  a box in the graph marks its arrows. The runtime boundary map draws each runtime
+  once, with an arrow per boundary labelled by its mechanism; imported boundaries
+  are dashed. Each Architecture section folds under its heading and stays folded
+  on the reader's next visit. Boundaries gains a matrix of which
   subsystems share a boundary, Files a square per file the survey means to read, and
   Open findings a dot per finding. Every figure has a text list beside it.
 - **Layer order.** `record_layer_order` stores the order the pages draw the layers in,

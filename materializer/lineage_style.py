@@ -166,12 +166,52 @@ _FOLDED = re.compile(
 )
 
 
+_SECTION_FOLD = re.compile(
+    r'(<section class="section-[^"]*">\n)<details class="section-fold"[^>]*><summary>(.*?)</summary>(.*?)\n</details>\n(</section>)',
+    re.S,
+)
+_IMPORTED_NOTE = re.compile(r'<p class="runtime-imported-note">(.*?)</p></div>', re.S)
+#: The runtime boundary map's drawing: a row of boxes per boundary, then a box per runtime
+#: (owner, 2026-12-05). The cards and the read-back say what it draws; the gates compare the rest.
+_RUNTIME_FIGURE = re.compile(r'<figure class="runtime-boundary-diagram".*?</figure>', re.S)
+
+
+def _section_named(body: str, name: str) -> tuple[int, int] | None:
+    opening = f'<section class="section-{name}">'
+    at = body.find(opening)
+    if at < 0:
+        return None
+    depth = 0
+    for tag in _SECTION_TAG.finditer(body, at):
+        depth += -1 if tag.group(0) == "</section>" else 1
+        if depth == 0:
+            return at, tag.end()
+    return None
+
+
+def _runtime_after_fit(body: str) -> str:
+    """Architecture with the runtime boundary map after the account again, where it stood."""
+
+    runtime, fit = _section_named(body, "runtime-boundary-map"), _section_named(body, "how-the-parts-fit-together")
+    if runtime is None or fit is None or runtime[0] > fit[0]:
+        return body
+    moved = body[runtime[0] : runtime[1]]
+    body = body[: runtime[0]] + body[runtime[1] :].removeprefix("\n")
+    fit = _section_named(body, "how-the-parts-fit-together")
+    assert fit is not None
+    return body[: fit[1]] + "\n" + moved + body[fit[1] :]
+
+
 def _without_survey_figures(body: str) -> str:
     """A current page as it read before the survey figures."""
 
+    # Architecture's sections fold under their headings, and the runtime boundary map
+    # moved ahead of the account (owner, 2026-12-05).
+    body = _runtime_after_fit(_SECTION_FOLD.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + "\n" + m.group(4), body))
     # Architecture's dependency matrix and graph, and the two lists folded under
-    # their drawings (owner, 2026-12-05).
+    # their drawings (owner, 2026-12-05); the imported runtime sentence moved into the fold.
     body = _FOLDED.sub(lambda m: m.group(1), _FIGURE_VIEWS.sub("", body))
+    body = _IMPORTED_NOTE.sub(lambda m: f"</div>\n<p>{m.group(1)}</p>", body)
     body = _drop_sections(_SURVEY_FIGURE.sub("", body), ("layer-map",))
     if 'class="content content-seams"' in body:
         # The seams page's list took its page title, Boundaries, as its label.
@@ -275,7 +315,7 @@ def _article(text: str) -> str:
 
 
 def _both(text: str) -> str:
-    return _TONE_CLASS.sub("", _STYLE_ATTR.sub("", text))
+    return _RUNTIME_FIGURE.sub('<figure class="runtime-boundary-diagram"></figure>', _TONE_CLASS.sub("", _STYLE_ATTR.sub("", text)))
 
 
 def current(text: str) -> str:

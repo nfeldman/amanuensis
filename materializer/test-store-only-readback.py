@@ -732,7 +732,7 @@ def main() -> int:
             if runtime is None or boundary is None:
                 return "architecture.html lacks the runtime SVG or the layer map"
             for row_id, from_runtime, to_runtime in facts["runtime"]:
-                if len(re.findall(rf'<line[^>]*data-edge="runtime-boundary:{row_id}"', runtime.group(0))) != 1:
+                if len(re.findall(rf'<path[^>]*data-edge="runtime-boundary:{row_id}"', runtime.group(0))) != 1:
                     return f"the runtime SVG does not draw boundary {row_id} as one marked edge"
                 for name in (from_runtime, to_runtime):
                     if f'data-node="runtime:{name}"' not in runtime.group(0):

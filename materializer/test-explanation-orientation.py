@@ -21,8 +21,8 @@ Turns red when:
     contract (declined, not recorded, ineligible), or the HTML record list drops it;
   - a subsystem id's hover definition is not its name and the first sentence of
     its recorded purpose, or changes for a subsystem without a recorded one;
-  - the architecture page does not open with the layer map and then the section
-    "How the parts fit together", the
+  - the architecture page does not open with the layer map, the runtime boundary
+    map and then the section "How the parts fit together", the
     project account with its provenance line, the declination sentence, or the
     no-account sentence, then one line per subsystem;
   - a project account, its declination reason, or a purpose excerpt that the
@@ -134,6 +134,8 @@ NO_PURPOSE_PATTERN = re.compile(re.escape(NO_PURPOSE_STEM) + r"[.;]")
 NO_ACCOUNT = "No account of how the parts fit together is recorded."
 ARCH_HEADING = "How the parts fit together"
 LAYER_MAP = "Layer map"
+#: The runtime boundary map follows the layer map, ahead of the account (owner, 2026-12-05).
+RUNTIME_MAP = "Runtime boundary map"
 REFUSAL = (
     "The recorded {slot} carries survey-status vocabulary and was not published;"
     " record a corrected version."
@@ -649,8 +651,8 @@ def main() -> int:
                 return why
             text = page("good", "architecture.html")
             # The layer map opens the page (owner, 2026-12-05); the words come next.
-            if h2s(text)[:2] != [LAYER_MAP, ARCH_HEADING]:
-                return f"the architecture page opens with {h2s(text)[:2]}, not the layer map then `{ARCH_HEADING}`"
+            if h2s(text)[:3] != [LAYER_MAP, RUNTIME_MAP, ARCH_HEADING]:
+                return f"the architecture page opens with {h2s(text)[:3]}, not the layer map, the runtime boundary map, then `{ARCH_HEADING}`"
             opening = section(text, ARCH_HEADING)
             body = plain(opening)
             if ACCOUNT_PROJECT not in body:
@@ -681,7 +683,7 @@ def main() -> int:
                 return f"the architecture page lost its other sections: {rest}"
             return None
 
-        check("the architecture page opens with the layer map, then the project account and one line per subsystem", architecture)
+        check("the architecture page opens with the layer map and the runtime boundary map, then the project account and one line per subsystem", architecture)
 
         def architecture_states() -> str | None:
             if (why := published("declined")) or (why := published("none")) or (why := published("ineligible")):
@@ -695,7 +697,7 @@ def main() -> int:
             if "B-01 — Read path:" not in " ".join(lines(declined)):
                 return "a declined project account drops the per-subsystem lines"
             absent = page("none", "architecture.html")
-            if h2s(absent)[:2] != [LAYER_MAP, ARCH_HEADING] or NO_ACCOUNT not in plain(section(absent, ARCH_HEADING)):
+            if h2s(absent)[:3] != [LAYER_MAP, RUNTIME_MAP, ARCH_HEADING] or NO_ACCOUNT not in plain(section(absent, ARCH_HEADING)):
                 return "an unrecorded project account does not print the no-account sentence"
             if f"B-03 — Queue: {LABEL_NOT_RECORDED}" not in lines(absent):
                 return "the per-subsystem lines do not render beside the no-account sentence"
@@ -715,8 +717,8 @@ def main() -> int:
             if (why := published()) or (why := published("declined")) or (why := published("none")):
                 return why
             good = html_sections(read(docs_of("good") / "architecture.html"))
-            if list(good)[:2] != [LAYER_MAP, ARCH_HEADING]:
-                return f"the HTML architecture page opens with {list(good)[:2]!r}"
+            if list(good)[:3] != [LAYER_MAP, RUNTIME_MAP, ARCH_HEADING]:
+                return f"the HTML architecture page opens with {list(good)[:3]!r}"
             if ACCOUNT_PROJECT not in good[ARCH_HEADING]:
                 return "the project account is not under its heading on the HTML page"
             if PROVENANCE_STEM not in good[ARCH_HEADING]:

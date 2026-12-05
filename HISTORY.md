@@ -14,7 +14,10 @@ receipts carry the executable evidence, exact revisions, and current claim bound
   recorded-boundary drawing and seam topology give way to one layer map, which now
   opens the page; the dependencies are drawn as a matrix or a layered graph, with a
   switch between them, and the full lists of dependencies and runtime boundaries
-  are folded under their drawings. Boundaries gains a matrix of who shares a
+  are folded under their drawings. The runtime boundary map draws each runtime
+  once, with an arrow per boundary labelled by its mechanism, where it drew a row
+  of boxes per boundary. Each Architecture section folds under its heading and
+  stays folded on the reader's next visit. Boundaries gains a matrix of who shares a
   boundary with whom, Files a square per file, and Open findings a dot per finding.
 - Record the order the pages draw the layers in. `record_layer_order` holds the
   order, its principle and the orderings weighed, with short tile labels;

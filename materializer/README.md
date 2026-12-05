@@ -15,7 +15,7 @@ Under `<project-storage>/docs/`:
 
 ```
 index.html              Overview: purpose, four bars, open findings, map of the parts, the parts
-architecture.html       how the parts fit, runtime boundary map, dependency graph, layer map, staleness
+architecture.html       layer map, runtime boundary map, how the parts fit, dependencies, staleness
 master-plan.html        Subsystems: the atlas, grouped by layer, with finding badges
 files.html              every file in the survey, with the file squares
 not-yet-surveyed.html   what the survey has not reached
@@ -67,8 +67,13 @@ Every figure is inline SVG built at publish time from the store's records, with 
 account beside it that says the same in words. The read-back counts each figure's
 drawn nodes and edges against the model the store gives.
 
-- `diagrams.py`: the runtime boundary map, the survey workflow and status ladders,
-  coverage bars, the seam contract and the flow strip.
+- `diagrams.py`: the survey workflow and status ladders, coverage bars, the seam
+  contract and the flow strip.
+- `runtime_graph.py`: the runtime boundary map. Each runtime or target is one box,
+  each boundary one arrow, landing on the line inside the box it reaches that names
+  its mechanism. Boxes stand in columns the way the boundaries run; runtimes the
+  boundaries do not connect are separate groups, stacked below the largest. An
+  imported boundary is dashed.
 - `survey_figures.py`: the layer map (Architecture), the map of the parts as hubs
   and bundles (Overview), the boundary matrix (Boundaries), the file squares
   (Files), the finding dots (Open findings), and the dependency matrix and
@@ -79,6 +84,9 @@ sits in its layer's row, an edge that passes a row gets a waypoint in it, and
 barycentre sweeps reorder each row to cut crossings, keeping the order with the
 fewest. Two drawings of one thing are printed together as `Views`; `site.js` shows
 one at a time with a switch, and without the script both are shown.
+
+Each Architecture section folds under its heading (`Section.remember`). It is
+printed open; `site.js` keeps a reader's choice to close it, in that browser only.
 
 The layers are drawn in the order a survey recorded with `record_layer_order`. With
 none recorded, they fall back to ownership order: a layer sinks below the layers

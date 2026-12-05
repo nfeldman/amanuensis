@@ -180,6 +180,9 @@ class RecordMarker:
 class Section:
     slug: str
     blocks: tuple[Block, ...]
+    # When it names a key, the section folds under its heading: drawn open, and the
+    # page keeps a reader's choice to close it, as a remembered `Details` does.
+    remember: str = ""
 
 
 @dataclass(frozen=True)
@@ -387,12 +390,17 @@ class RuntimeRow:
     record: str = ""
     source_node: str = ""
     target_node: str = ""
+    # Copied from the onboarding report and tied to no evidence (store-only PLAN §8 SO9).
+    imported: bool = False
 
 
 @dataclass(frozen=True)
 class RuntimeDiagram:
     caption: str
     rows: tuple[RuntimeRow, ...]
+    # The sentence naming the rows the import copied from the onboarding report,
+    # printed with the cards; the drawing dashes those arrows.
+    imported: Inlines | None = None
 
 
 # The mark a coverage cell prints for each concern review verdict; the presentation

@@ -18,12 +18,17 @@ Turns red when:
   - `architecture.html` keeps "Recorded boundaries" or "Seam topology", or its
     layer map does not draw one tile per subsystem and one hidden line per
     boundary;
-  - `architecture.html` does not open with the layer map, before the account of
-    how the parts fit together; does not draw the recorded dependencies twice,
+  - `architecture.html` does not open with the layer map and the runtime boundary
+    map, before the account of how the parts fit together; does not fold each
+    section under its heading, remembered; does not draw the recorded dependencies twice,
     as a matrix (one cell per ordered pair) and a layered graph (one box per
     subsystem, one arrow per dependency, an arrow that passes a layer drawn
     through it), in one switchable group; or does not fold the full list of
     dependencies and the runtime boundary cards;
+  - the runtime boundary map does not draw each runtime once and one arrow per
+    boundary, writes a mechanism nowhere in the drawing, does not dash the
+    imported boundary, run an arrow through the columns it passes, or set a pair
+    nothing else touches apart; or the imported sentence is not after the cards;
   - the overview is not, in order: the purpose, the revision line, the four
     bars, the open findings most severe first, the map in a disclosure that is
     open and remembered, the ledger with one row per subsystem in layer order,
@@ -100,6 +105,17 @@ XREFS = (
     ("L-01", "D-01", "data-flow", "confirmed"),
     ("L-01", "W-02", "mirrors", "observed"),
 )
+#: Runtime boundaries: a fan-out from the web server, a boundary that passes two
+#: columns (web server to Postgres, past the queue and the worker), one imported, and
+#: a pair nothing else touches, drawn as a group of its own.
+RUNTIME = (
+    ("Browser", "", "Web server", "HTTPS", "recorded"),
+    ("Web server", "TypeScript", "Postgres", "SQL over TCP", "imported"),
+    ("Worker", "Go", "Postgres", "SQL over TCP", "recorded"),
+    ("Web server", "TypeScript", "Queue", "AMQP publish", "recorded"),
+    ("Queue", "", "Worker", "AMQP delivery", "recorded"),
+    ("Cron", "", "Mailer", "SMTP", "recorded"),
+)
 # subsystem, path, classification, stale
 FILES = (
     ("W-01", "web/a.ts", "examined", 0),
@@ -142,10 +158,10 @@ def seed(storage: Path, *, order: bool = False) -> None:
     db.executemany(
         "INSERT INTO xrefs (from_id, to_id, relationship, strength, context) VALUES (?, ?, ?, ?, 'a reason')", XREFS
     )
-    db.execute(
+    db.executemany(
         "INSERT INTO runtime_boundaries (from_runtime, from_language, to_runtime, mechanism, origin, ref_sha, session_id)"
-        " VALUES ('Web server', 'TypeScript', 'Postgres', 'SQL over TCP', 'imported', ?, 'sf1')",
-        (SHA,),
+        " VALUES (?, ?, ?, ?, ?, ?, 'sf1')",
+        [(*r, SHA) for r in RUNTIME],
     )
     if order:
         db.execute(
@@ -304,9 +320,13 @@ def main() -> int:
         def dependencies() -> str | None:
             arch = page("architecture.html")
             heads = re.findall(r'<h2 id="([^"]+)"', arch)
-            want = ["layer-map", "how-the-parts-fit-together", "runtime-boundary-map", "subsystem-dependency-graph"]
-            if [h for h in heads if h in want] != want:
+            want = ["layer-map", "runtime-boundary-map", "how-the-parts-fit-together", "subsystem-dependency-graph", "staleness-map"]
+            if heads != want:
                 return f"sections {heads}"
+            for slug in want:
+                fold = f'<details class="section-fold" open data-remember="architecture.{slug}"><summary><h2 id="{slug}"'
+                if fold not in arch:
+                    return f"the {slug} section does not fold under its heading"
             views = re.search(r'<div class="figure-views" data-views="dependencies">.*?</figure>\s*</div>\s*</div>', arch, re.S)
             if not views:
                 return "the matrix and the graph are not one switchable group"
@@ -330,11 +350,40 @@ def main() -> int:
                 return "the arrow from W-01 to D-01 does not run through the logic layer"
             if not re.search(r'<details class="dependency-list-disclosure"><summary>The 6 dependencies in full</summary>', arch):
                 return "the full list of dependencies is not folded"
-            if not re.search(r'<details class="runtime-details-disclosure"><summary>The 1 boundary in full</summary>', arch):
+            if not re.search(r'<details class="runtime-details-disclosure"><summary>The 6 boundaries in full</summary>', arch):
                 return "the runtime boundary cards are not folded"
             return None
 
         check("SF1.10 architecture opens with the layer map and draws the dependencies as a matrix and a graph", dependencies)
+
+        def runtime() -> str | None:
+            arch = page("architecture.html")
+            svg = re.search(r'<svg class="runtime-boundary-svg".*?</svg>', arch, re.S)
+            if not svg:
+                return "no runtime drawing"
+            drawn = svg.group(0)
+            boxes = re.findall(r'<rect class="runtime-svg-node" data-node="runtime:([^"]+)"', drawn)
+            names = {r[0] for r in RUNTIME} | {r[2] for r in RUNTIME}
+            if sorted(boxes) != sorted(names):
+                return f"runtime boxes {sorted(boxes)}, wanted each of {sorted(names)} once"
+            paths = re.findall(r'<path class="runtime-svg-edge([^"]*)" data-edge="runtime-boundary:\d+" d="([^"]+)"', drawn)
+            if len(paths) != len(RUNTIME) or len(re.findall(r"<path\b", drawn)) != len(RUNTIME):
+                return f"{len(paths)} runtime arrows, wanted one per boundary ({len(RUNTIME)})"
+            if [extra.strip() for extra, _d in paths] != ["runtime-svg-imported" if r[4] == "imported" else "" for r in RUNTIME]:
+                return "the imported boundary is not the one dashed arrow"
+            if " L " not in paths[1][1]:
+                return "the arrow from the web server to Postgres does not pass the queue's and the worker's columns"
+            for _source, _language, _target, mechanism, _origin in RUNTIME:
+                if f">{mechanism}</tspan>" not in drawn:
+                    return f"the mechanism {mechanism!r} is not written in the drawing"
+            if 'class="runtime-svg-group-rule"' not in drawn:
+                return "the cron and mailer pair is not drawn as a group of its own"
+            fold = re.search(r'<details class="runtime-details-disclosure">.*?</details>', arch, re.S)
+            if not fold or not re.search(r'</article></div><p class="runtime-imported-note">Imported from the onboarding report', fold.group(0)):
+                return "the imported sentence is not printed after the cards, in the fold"
+            return None
+
+        check("SF1.11 the runtime boundary map draws each runtime once and an arrow per boundary", runtime)
 
         def script() -> str | None:
             js = SITE_JS.read_text()

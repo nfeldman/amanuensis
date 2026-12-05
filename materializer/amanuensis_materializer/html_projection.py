@@ -20,7 +20,6 @@ import json
 import posixpath
 import re
 import string
-import textwrap
 from collections.abc import Sequence
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -880,113 +879,15 @@ class _HtmlWriter:
 
     @staticmethod
     def _runtime_boundary_diagram(block: RuntimeDiagram) -> str:
-        """Recorded runtime relations as inline SVG plus readable HTML."""
+        """Recorded runtime relations as an inline SVG graph, with every boundary's card folded under it."""
 
-        def wrapped(value: Inlines, width: int) -> list[str]:
-            plain = value.plain.strip() or "Not recorded"
-            return textwrap.wrap(
-                plain,
-                width=width,
-                break_long_words=False,
-                break_on_hyphens=False,
-            ) or [plain]
+        from .runtime_graph import runtime_graph  # noqa: PLC0415 — it imports the figures
 
-        def svg_text(
-            lines: list[str],
-            *,
-            x: float,
-            y: float,
-            css_class: str,
-            line_height: int,
-            anchor: str = "start",
-        ) -> str:
-            tspans = "".join(
-                f'<tspan x="{x:g}" dy="{0 if index == 0 else line_height}">'
-                f'{html.escape(line)}</tspan>'
-                for index, line in enumerate(lines)
-            )
-            return (
-                f'<text class="{css_class}" x="{x:g}" y="{y:g}" '
-                f'text-anchor="{anchor}">{tspans}</text>'
-            )
-
-        width = 960
-        source_x, source_width = 24, 244
-        target_x, target_width = 692, 244
-        mechanism_x, mechanism_width = 308, 344
-        current_y = 48
-        svg_rows: list[str] = []
         details: list[str] = []
-
-        for index, row in enumerate(block.rows):
+        for row in block.rows:
             source, language, target, mechanism, note = (
                 row.source, row.language, row.target, row.mechanism, row.note
             )
-            source_lines = wrapped(source, 26)
-            language_lines = wrapped(language, 32)
-            target_lines = wrapped(target, 27)
-            mechanism_lines = wrapped(mechanism, 42)
-
-            source_height = 42 + 17 * len(source_lines) + 15 * len(language_lines)
-            target_height = 42 + 17 * len(target_lines)
-            mechanism_height = 22 + 15 * len(mechanism_lines)
-            content_height = max(82, source_height, target_height, mechanism_height)
-            lane_height = content_height + 24
-            box_y = current_y + 12
-            center_y = box_y + content_height / 2
-            mechanism_y = center_y - mechanism_height / 2
-            lane_class = "runtime-svg-lane-even" if index % 2 else "runtime-svg-lane"
-            # A drawn runtime and a drawn edge name what the store holds (§3.5).
-            source_node = _svg_mark("node", f"runtime:{row.source_node}" if row.source_node else "")
-            target_node = _svg_mark("node", f"runtime:{row.target_node}" if row.target_node else "")
-            edge_mark = _svg_mark("edge", row.record)
-
-            svg_rows.append(
-                f'<g class="runtime-svg-row">'
-                f'<rect class="{lane_class}" x="0" y="{current_y:g}" '
-                f'width="{width}" height="{lane_height:g}"/>'
-                f'<rect class="runtime-svg-node" x="{source_x}" y="{box_y:g}" '
-                f'width="{source_width}" height="{content_height:g}"{source_node}/>'
-                f'<rect class="runtime-svg-node runtime-svg-target" x="{target_x}" y="{box_y:g}" '
-                f'width="{target_width}" height="{content_height:g}"{target_node}/>'
-                f'<line class="runtime-svg-edge" x1="{source_x + source_width}" y1="{center_y:g}" '
-                f'x2="{target_x}" y2="{center_y:g}"{edge_mark}/>'
-                f'<path class="runtime-svg-arrow" d="M {target_x:g} {center_y:g} '
-                f'L {target_x - 10:g} {center_y - 5:g} L {target_x - 10:g} {center_y + 5:g} Z"{edge_mark}/>'
-                f'<rect class="runtime-svg-edge-label" x="{mechanism_x}" y="{mechanism_y:g}" '
-                f'width="{mechanism_width}" height="{mechanism_height:g}"/>'
-                + svg_text(
-                    source_lines,
-                    x=source_x + 14,
-                    y=box_y + 27,
-                    css_class="runtime-svg-title",
-                    line_height=17,
-                )
-                + svg_text(
-                    language_lines,
-                    x=source_x + 14,
-                    y=box_y + 34 + 17 * len(source_lines),
-                    css_class="runtime-svg-language",
-                    line_height=15,
-                )
-                + svg_text(
-                    target_lines,
-                    x=target_x + 14,
-                    y=box_y + 31,
-                    css_class="runtime-svg-title",
-                    line_height=17,
-                )
-                + svg_text(
-                    mechanism_lines,
-                    x=mechanism_x + mechanism_width / 2,
-                    y=mechanism_y + 15,
-                    css_class="runtime-svg-mechanism",
-                    line_height=15,
-                    anchor="middle",
-                )
-                + '</g>'
-            )
-
             note_html = (
                 '<p class="runtime-detail-note"><span class="runtime-detail-label">Recorded note</span>'
                 f'{_inlines_html(note)}</p>'
@@ -1005,40 +906,49 @@ class _HtmlWriter:
                 '<p><span class="runtime-detail-label">Mechanism</span>'
                 f'{_inlines_html(mechanism)}</p>{note_html}</div></article>'
             )
-            current_y += lane_height
 
         count = len(block.rows)
         boundary_word = "boundary" if count == 1 else "boundaries"
-        svg_height = current_y
+        drawn, width, height = runtime_graph(block.rows)
+        runtimes = len({row.source_node for row in block.rows} | {row.target_node for row in block.rows})
+        imported = any(row.imported for row in block.rows)
         svg = (
             f'<svg class="runtime-boundary-svg" xmlns="http://www.w3.org/2000/svg" '
-            f'viewBox="0 0 {width} {svg_height}" role="img" '
+            f'viewBox="0 0 {width:g} {height:g}" style="max-width:{width:g}px" role="img" '
             'aria-labelledby="runtime-boundary-svg-title runtime-boundary-svg-description">'
             '<title id="runtime-boundary-svg-title">Runtime boundary map</title>'
-            f'<desc id="runtime-boundary-svg-description">{count} recorded runtime {boundary_word}; '
-            'each row connects a runtime or process to its recorded target through the stated mechanism.</desc>'
-            '<text class="runtime-svg-column-label" x="24" y="27">Runtime or process</text>'
-            '<text class="runtime-svg-column-label" x="480" y="27" text-anchor="middle">Mechanism</text>'
-            '<text class="runtime-svg-column-label" x="692" y="27">Communicates with</text>'
-            + "".join(svg_rows)
+            f'<desc id="runtime-boundary-svg-description">{runtimes} runtimes and targets, each drawn once, and'
+            f' {count} recorded runtime {boundary_word}, each an arrow from the runtime that starts it to the'
+            ' box it reaches, landing on the line that names its mechanism.</desc>'
+            + drawn
             + '</svg>'
         )
+        legend = (
+            '<span>A dashed arrow was imported from the onboarding report and is not tied to evidence.</span>'
+            if imported
+            else ""
+        )
         label = html.escape(block.caption or "runtime boundary map", quote=True)
+        note = f'<p class="runtime-imported-note">{_inlines_html(block.imported)}</p>' if block.imported else ""
         return (
             '<div class="runtime-boundary-projection">'
             f'<figure class="runtime-boundary-diagram" aria-label="{label}">'
             '<figcaption class="runtime-diagram-caption">'
             f'<strong>{count} recorded runtime {boundary_word}</strong>'
-            '<span>Runtime → communication mechanism → recorded target</span>'
-            '</figcaption>'
+            '<span>Each runtime is drawn once; an arrow runs from the runtime that starts a boundary to the'
+            ' line that names its mechanism.</span>'
+            + legend
+            + '</figcaption>'
             f'<div class="runtime-svg-scroll">{svg}</div></figure>'
             # The drawing says what the cards say; the cards stay a click away.
             '<details class="runtime-details-disclosure">'
             f'<summary>The {count} {boundary_word} in full</summary>'
-            '<div class="runtime-boundary-details" role="list" '
+            + '<div class="runtime-boundary-details" role="list" '
             'aria-label="Complete runtime boundary details">'
             + "".join(details)
-            + '</div></details></div>'
+            + '</div>'
+            + note
+            + '</details></div>'
         )
 
     @staticmethod
@@ -1529,7 +1439,16 @@ class _HtmlWriter:
         for block in blocks:
             if isinstance(block, Section):
                 out.append(f'<section class="section-{html.escape(block.slug, quote=True)}">')
-                self._elements(block.blocks, out)
+                if block.remember and block.blocks and isinstance(block.blocks[0], Heading):
+                    # The heading is the disclosure's summary, so a closed section keeps its title.
+                    out.append(
+                        f'<details class="section-fold" open data-remember="{html.escape(block.remember, quote=True)}">'
+                        f"<summary>{self._heading(block.blocks[0])}</summary>"
+                    )
+                    self._elements(block.blocks[1:], out)
+                    out.append("</details>")
+                else:
+                    self._elements(block.blocks, out)
                 out.append("</section>")
             elif isinstance(block, Details):
                 opened = " open" if block.open else ""

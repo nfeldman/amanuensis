@@ -485,11 +485,12 @@ def runtime_boundary_blocks(conn: sqlite3.Connection, caption: str) -> tuple[Blo
                     record=runtime_edge_record(edge),
                     source_node=runtime_node(edge["from_runtime"]),
                     target_node=runtime_node(edge["to_runtime"]),
+                    imported=str(edge["origin"]) == "imported",
                 )
                 for edge in edges
             ),
+            imported=inlines(label) if label else None,
         ),
-        *((_sentence(label),) if label else ()),
     )
 
 

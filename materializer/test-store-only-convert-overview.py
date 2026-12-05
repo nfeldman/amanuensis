@@ -552,11 +552,14 @@ def main() -> int:
         for path, markdown in samples.items():
             html_path = path.replace(".md", ".html")
             got = xref.resolve_model(lp._LegacyParser(html_path).parse(markdown), path, index)
-            if repr(got) != expected[path]:
+            # Fields added since the start tree, at their defaults, are not a difference
+            # (a section's fold and a runtime row's origin, owner 2026-12-05).
+            printed = re.sub(r", (?:remember=''|imported=(?:False|None))(?=[,)])", "", repr(got))
+            if printed != expected[path]:
                 at = next(
-                    (i for i, (a, b) in enumerate(zip(repr(got), expected[path], strict=False)) if a != b), 0
+                    (i for i, (a, b) in enumerate(zip(printed, expected[path], strict=False)) if a != b), 0
                 )
-                return f"{path}: the resolved model differs from the text pass then the parser at {at}: {repr(got)[at:at + 160]} for {expected[path][at:at + 160]}"
+                return f"{path}: the resolved model differs from the text pass then the parser at {at}: {printed[at:at + 160]} for {expected[path][at:at + 160]}"
         return None
 
     check("resolve_model links, names and prefixes as the start tree's text pass then parser did", model_xref)

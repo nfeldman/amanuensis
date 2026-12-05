@@ -2307,16 +2307,22 @@ def render_architecture(
         )
 
     # The layer map opens the page, before the words, and replaces the
-    # recorded-boundary drawing and the seam topology list (owner, 2026-12-03).
-    blocks: tuple[Block, ...] = (
-        _section("Layer map", layer_map_model(conn)),
-        _section(ARCHITECTURE_FIT_HEADING, *fit),
-        _section(
-            "Runtime boundary map",
-            *runtime_boundary_blocks(conn, _caption("Runtime boundary map")),
-        ),
-        _section(dependency_heading, *dependency_body),
-        _section("Staleness map", *staleness_blocks(conn)),
+    # recorded-boundary drawing and the seam topology list (owner, 2026-12-03); the
+    # runtime boundary map follows it, ahead of the words (owner, 2026-12-05).
+    # Each section folds under its heading, and stays folded on the reader's next
+    # visit if they closed it (owner, 2026-12-05).
+    blocks: tuple[Block, ...] = tuple(
+        replace(section, remember=f"architecture.{section.slug}")
+        for section in (
+            _section("Layer map", layer_map_model(conn)),
+            _section(
+                "Runtime boundary map",
+                *runtime_boundary_blocks(conn, _caption("Runtime boundary map")),
+            ),
+            _section(ARCHITECTURE_FIT_HEADING, *fit),
+            _section(dependency_heading, *dependency_body),
+            _section("Staleness map", *staleness_blocks(conn)),
+        )
     )
     sources = {
         **_db_source("arch:xrefs", xrefs),
