@@ -32,11 +32,11 @@ The horizons are dependency bands, not calendar promises. An initiative advances
 
 **Conspectus read-back:** `v2-integration-0e2dafb-terminal` passed state, coverage, and content with 0 mismatches at source `0e2dafb81d08ebfd3bce718aed376a588095a3a8`; durable storage commit `533962b5d55edfe112caf6fff7fb82d0588bed63`.
 
-**Release:** established; [v0.3.0-beta.2](https://github.com/nfeldman/amanuensis/tree/v0.3.0-beta.2) published [@gruetech/amanuensis@0.3.0-beta.2](https://www.npmjs.com/package/@gruetech/amanuensis/v/0.3.0-beta.2) as `latest` on npmjs.
+**Release:** established; [v0.3.0-beta.3](https://github.com/nfeldman/amanuensis/tree/v0.3.0-beta.3) published [@gruetech/amanuensis@0.3.0-beta.3](https://www.npmjs.com/package/@gruetech/amanuensis/v/0.3.0-beta.3) as `latest` on npmjs.
 
-**Publication evidence:** [publish.yml run 46103332224](https://github.com/nfeldman/amanuensis/actions/runs/46103332224) concluded success at tag commit `153106e4b86ec2b157b9ad95b841069e26d52126`; registry shasum `4ab822b1406edce5cb3943e7cd457381b79e6597`.
+**Publication evidence:** [publish.yml run 47695082789](https://github.com/nfeldman/amanuensis/actions/runs/47695082789) concluded success at tag commit `51c721fb7dd539bacf07791946adf4495c4b53fe`; registry shasum `c1284771d7d59b356924d66528a65d05461a7239`.
 
-**Published-package smoke:** [published-smoke.yml run 46104002708](https://github.com/nfeldman/amanuensis/actions/runs/46104002708) concluded success for `0.3.0-beta.2`.
+**Published-package smoke:** [published-smoke.yml run 47695969628](https://github.com/nfeldman/amanuensis/actions/runs/47695969628) concluded success for `0.3.0-beta.3`.
 
 ## Epistemic baseline
 
