@@ -1065,9 +1065,15 @@ class _HtmlWriter:
             + f'<p class="diagram-read-at">{text(block.read_at)}</p>'
             + "</div>"
         )
-        return (
-            f'<figure class="diagram" data-diagram="{html.escape(block.kind, quote=True)}"{subject}>'
+        caption = (
             f'<figcaption><strong>{text(block.title)}</strong> <span>{text(block.caption)}</span></figcaption>'
+            if block.print_caption
+            else ""
+        )
+        named = "" if block.print_caption else f' aria-label="{html.escape(block.title, quote=True)}"'
+        return (
+            f'<figure class="diagram" data-diagram="{html.escape(block.kind, quote=True)}"{subject}{named}>'
+            f"{caption}"
             f'<div class="diagram-frame">{draw_svg(block)}</div>'
             f"{account}</figure>"
         )

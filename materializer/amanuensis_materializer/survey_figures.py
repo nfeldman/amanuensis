@@ -1101,9 +1101,10 @@ RAIL_FLOOR = 4
 RAIL_SHARE = 0.12
 
 RAIL_RULE = (
-    f"A subsystem is drawn as a rail when it takes part in at least {RAIL_FLOOR} of the boundaries between"
-    f" layers and at least {round(RAIL_SHARE * 100)} in a hundred of them, the busiest first, up to {RAIL_LIMIT};"
-    " the boundaries between layers that no rail carries are bundled, one arc per pair of layers."
+    f"Up to {RAIL_LIMIT} subsystems are drawn as rails, the busiest first. A subsystem qualifies when it takes"
+    f" part in at least {RAIL_FLOOR} of the boundaries between layers, and in at least"
+    f" {round(RAIL_SHARE * 100)} of every 100. Every other boundary between layers is bundled: one arc for"
+    " each pair of layers."
 )
 
 
@@ -1211,6 +1212,7 @@ def hubs_model(conn: sqlite3.Connection) -> SurveyDiagram:
         marks=tuple(
             (str(s["id"]), str(s["party_a"]), str(s["party_b"]), _owner(s)) for s in seams
         ),
+        print_caption=False,
     )
 
 

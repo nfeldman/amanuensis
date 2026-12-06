@@ -313,7 +313,7 @@ def main() -> int:
             hubs = figure(index, "hubs-and-bundles")
             if "rail:L-01" not in hubs:
                 return "L-01, on four boundaries between layers, is not a rail"
-            return None if "is drawn as a rail when it takes part in at least 4" in index else "the rail rule is not stated"
+            return None if "A subsystem qualifies when it takes part in at least 4 of the boundaries between layers" in index else "the rail rule is not stated"
 
         check("SF1.7 the overview holds its parts in the settled order", overview)
 

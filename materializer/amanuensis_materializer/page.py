@@ -566,6 +566,10 @@ class Diagram:
     below: str = ""
     # Lines printed beneath the drawing, inside it, as its caption (a seam's assumptions).
     notes: tuple[str, ...] = ()
+    # False when what holds the figure already names it (the overview's map, in its
+    # disclosure): the title and question then name the drawing for assistive
+    # technology only (owner, 2026-12-05).
+    print_caption: bool = True
 
 
 @dataclass(frozen=True)

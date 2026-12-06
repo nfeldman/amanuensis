@@ -704,6 +704,13 @@ a .identifier-definition { text-decoration-color: currentColor; }
 .evidence-pattern-matched { --enum-color: var(--evidence-pattern); }
 
 .diagram-frame { max-width: 100%; overflow-x: auto; }
+/* How to read a figure: a note beside the drawing, not running text. */
+.diagram-account {
+  margin: .7rem 0 0; padding: .05rem 0 .05rem .85rem; border-left: 2px solid var(--rule);
+  max-width: 46rem; color: var(--text-muted); font-size: .84rem; line-height: 1.5;
+}
+.diagram-account p { margin: .4rem 0; }
+.diagram-account .diagram-read-at { color: var(--text-subtle); font-size: .78rem; }
 /* Survey figures are drawn 960 wide: they shrink to a narrower column down to a
    legible floor, and scroll below it. */
 figure[data-diagram="boundary-matrix"] .diagram-svg,

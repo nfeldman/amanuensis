@@ -5,7 +5,7 @@ receipts carry the executable evidence, exact revisions, and current claim bound
 
 ## [Unreleased]
 
-## [0.3.0-beta.3] - 2026-12-04
+## [0.3.0-beta.3] - 2026-12-06
 
 - Draw the survey's shape on the pages. The Overview leads with the purpose, four
   bars against their wholes (files read, findings, boundaries, decisions open), the
