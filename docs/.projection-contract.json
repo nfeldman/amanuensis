@@ -7,99 +7,99 @@
     },
     {
       "path": "about.html",
-      "content_hash": "ca3c38e6e56485a3f082ae0af1b925775bd7892170b3f43203335c8d540086e7"
+      "content_hash": "9eb78dc05d36f52c57f3d7c343be8d7efe4b3c9950081325372aa7c1c850a707"
     },
     {
       "path": "architecture.html",
-      "content_hash": "0ea957e0e9259cc0bde6a4c4ff4c48dae1c0ec56b884d75d74689baaa46a1a0e"
+      "content_hash": "eeb1bd07adc7ea6d28b6ed1c185e624142257666f8a37b578d1dc2a5c1c4ce40"
+    },
+    {
+      "path": "assets/site.0b527dca7654.css",
+      "content_hash": "0b527dca7654c074198d1e97b1a8603cc1fdbc9a8e4aa9873fb1afc17ad6a0cc"
     },
     {
       "path": "assets/site.129355b39a70.js",
       "content_hash": "129355b39a7099cc40981cfbb1772593e3375529935231fa5ef24859f6af3bba"
     },
     {
-      "path": "assets/site.beb5708c8d55.css",
-      "content_hash": "beb5708c8d554027f56c69014b95beaa2b8a297f1cd8e550910bfc2df8831db9"
-    },
-    {
       "path": "concern-checklist.html",
-      "content_hash": "1a3d6bd7d21b5aeb50ce2317410e6046013181cdf53d56b5f21587770321e36f"
+      "content_hash": "7183f0051f2fe5f1ea2d7ce6c4f95a31e42568010ed703cb20e31f5de182deb6"
     },
     {
       "path": "concerns.html",
-      "content_hash": "87d5016d02e276ac616bc6f166ae4d7bc140d50c04c7c02a81f596f4a3488a65"
+      "content_hash": "1f0bb3e325707317d6c6230326a5f3e7a523458d28a94f48f79319542458319a"
     },
     {
       "path": "contradictions.html",
-      "content_hash": "b3b8c9c743437d682aee180581c277d0ba46c472f6ac2024d55ebf5ea7b3ca1c"
+      "content_hash": "40e0b3878b471c7a7357059f2b43dc3f63d25451a615c308f673e53a9e076aad"
     },
     {
       "path": "diagnosticity.html",
-      "content_hash": "72295841b6c0b3ffe3aa5a4e15c34571680edebf4a8d14d1fe039c07bcb847dc"
+      "content_hash": "0af07aed0bd48e6a560001a54a4aacef86afe0db3d3bcf274297503456eb3e17"
     },
     {
       "path": "disagreements.html",
-      "content_hash": "2370422eaba2aa7f9024c625dba26d01b32b79b93f43cbce0be10799d9be35d6"
+      "content_hash": "7dfe904b10160f8e9368bd8bd68bb1ef544ddfc83e319a678bd7a1d8eb0fd089"
     },
     {
       "path": "entry-point.html",
-      "content_hash": "920f04b567ac5f9d0dc6289409dc7f7a06bfeac8793ba863df5d5def58cb6251"
+      "content_hash": "55cda22acaeb927d7087a27da93ce2f994b4fc331c10ae1a0b509a28192e84aa"
     },
     {
       "path": "field-notes.html",
-      "content_hash": "208e5fe14842908634a3bbffd358d4fb8c043a7178fda1c2fe602a04f03a4a16"
+      "content_hash": "269fc43498c2836dd8329692ef067feae9e1b27c6b441a644e8c9bf59b5de077"
     },
     {
       "path": "files.html",
-      "content_hash": "e2cc1bcfcacc8bb6311dc7c12aa9f6aab185f3130b657e21b3be745270d68312"
+      "content_hash": "2572a92025811883c34cf9a074190669727643c420c96a04c75fad722bcd4ae3"
     },
     {
       "path": "findings.html",
-      "content_hash": "393b1b8debee88f88455d3b30d960b301ba6721bef3cc5d04bed4b0bee5d2197"
+      "content_hash": "41cece8f649190cdf8437283fb54acc6d01d73854f8d5444d919b0073109b439"
     },
     {
       "path": "hot-spots.html",
-      "content_hash": "7f5cf327d288870991bd22058ae73f8b78d1f2792c0ab0d0f31c22aa447fbda7"
+      "content_hash": "01c1a8e8712e43e8c9ef2cf6e50e71a9111acc3a8fb8011e1d40817b7f31af75"
     },
     {
       "path": "how-to-read.html",
-      "content_hash": "b13f7641e77e3c459b2038f1a6b6ddcd0be3aa61520ea73c08641f5c5ff126e7"
+      "content_hash": "aba0f3ad06254067a0df9d689dcf13cc7a73026a37f5e6fcd3dc24c78735b07a"
     },
     {
       "path": "index.html",
-      "content_hash": "e43f1ca9bdd243397505b847fab978f7f9218ce29ec2f7c13cf51a80a26c3ebb"
+      "content_hash": "e875119d5c77f76c1a6d70e250b487688373f0ba900e933f850f6349c8ac41e2"
     },
     {
       "path": "master-plan.html",
-      "content_hash": "8f567e6cbdb80a3eeb9d8616af981dcff054da2832810155bf277e02854a2530"
+      "content_hash": "cd8ccee687c4dae7359649a3bd9b704029c6a0685efb9a8d2c3a1f816f387b7f"
     },
     {
       "path": "not-yet-surveyed.html",
-      "content_hash": "988776ef27b97e6eef9a67dd71cbc59b93208f0e179cab4ae2f269933ea877e4"
+      "content_hash": "146672b877907ba311ad2592029185d9c575f3e52412477f8bac965570e16110"
     },
     {
       "path": "onboarding-report.html",
-      "content_hash": "88a6a959e4ea3995a7f77154b7284c38d2748901e0cef53391e62f4e250c4b99"
+      "content_hash": "efaa0180538020ce63c0d31a236860441cd9cbfbe0340b4e1d1aa3c9c3ed8c6b"
     },
     {
       "path": "open-questions.html",
-      "content_hash": "8578bd545052a1146df581353a8b12ed65ebed073916e86a8cfe492a3c192c1d"
+      "content_hash": "265dbc202bff29d0732ae5e8845d809871c79883e5dbbcd47bb49eee23cd07b5"
     },
     {
       "path": "resolution-history.html",
-      "content_hash": "3d77cb06f3adfeb074d3e430624b843f40837df432e0092e0e54bb0813a28098"
+      "content_hash": "3c8e1537f4b13686625c32bbf6759d45fdbe3446bebee8d2c50fd00a279505b9"
     },
     {
       "path": "resolved-findings.html",
-      "content_hash": "55d4c450248397312d499e930eaba9a864cceda0afedc23ca58d4490139f7c0e"
+      "content_hash": "9d385df36634bf731e47a97815b36cb3d566534b132c7e21d86f64cd7d5c1af2"
     },
     {
       "path": "resolved-leads.html",
-      "content_hash": "592590ecc05157d3944124af770fd2d655d71e835d6460ea8de1d30c6d7b0b7e"
+      "content_hash": "9f4778ae8785172a27db4a74a1f2c982d98b4591f764ab833e9a85b340d20aa0"
     },
     {
       "path": "seams.html",
-      "content_hash": "a3d79a7c01fcaade657592472748365602ee34791e89efce161c45ea92a7f4a1"
+      "content_hash": "24a0a98fd75fcbccafd01cbee6e7122d04f681c885ef0b2a5b92ce4e96d99928"
     },
     {
       "path": "search-index.js",
@@ -107,127 +107,127 @@
     },
     {
       "path": "sessions.html",
-      "content_hash": "ade70697a3a9ba3228b5b23ea8e85bdd53dacc8967286189227c3b8410128558"
+      "content_hash": "6cf5469ac433e944c8069b43135e050a8283c41b9b0c0a5440ca25596c3c0c09"
     },
     {
       "path": "stale.html",
-      "content_hash": "f3c2e60ae70381fbfecab43564181ab55f9320bc220c15ef49097fc8577f912d"
+      "content_hash": "a9e2dffc48e8dcd71b62e39a93f2a8a1494c8826024ac257dc5ceeb730e5e15d"
     },
     {
       "path": "subsystems/c01-locus-route-standing-and-attention.html",
-      "content_hash": "3ed1fd43da8547c018f42802ac5aa1d70236011bf6d43ed76e7e20e68e7840c7"
+      "content_hash": "42fa5c1496704b9e509d995984d1649ca2e7ff29fc0006e50b5810fac8a33dee"
     },
     {
       "path": "subsystems/d01-activation-evidence-and-release-readiness-harness.html",
-      "content_hash": "8103baf9efa35fec67e93a437826562d6aa75b52a565d1ad0e8aed0d057a59be"
+      "content_hash": "a0ab4c61d79a70422f1a6744e4406151dd9ec35cd8e814f6579373ed9ce3b8b4"
     },
     {
       "path": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html",
-      "content_hash": "f96450f2d27c6e65568607a871f30ca8ac8dc9ecfe31069bb50c5b1335c557dc"
+      "content_hash": "0e20a8108576074a9e566d77117095be9bd39b900f019f0b59722c4bd55bd5ec"
     },
     {
       "path": "subsystems/d03-repository-docs-ci-and-documentation-gates.html",
-      "content_hash": "c1f7dc7c79260078c232ac58f3b9b2fdc9515d864b93741993e715ad09e446de"
+      "content_hash": "6a0a1eb50f325fa8793e0f076d0359989aadaeeca9224faa9ba48e8b96952a7d"
     },
     {
       "path": "subsystems/k01-agent-skill.html",
-      "content_hash": "71128edbcfd56ff48af5d7d54a12673eaa906ceed898cc7540b3d4a96a6e950e"
+      "content_hash": "67b6a2038e0ab0e46b0f280447b6f6134510e63c6575adf57f0d1c6dd55ab99d"
     },
     {
       "path": "subsystems/m01-materializer-entry-read-model-and-publication.html",
-      "content_hash": "8cef7d832670f1ef4c68e6e5127e985ecc61243f0830471fc12f83c6e4dd1be3"
+      "content_hash": "4d3fe9c70313bff6d2e68f1844b301ab8fb1926392e2e80441863afd3aa6b933"
     },
     {
       "path": "subsystems/m02-page-renderers.html",
-      "content_hash": "48ab8d166cb8d0440451cf9de2d15970891b872ef824b911661043895f180060"
+      "content_hash": "bc3c7eac093cf1ca6b4de884a36f8eb63d9224a7f52692e3be7428aa05e28ab9"
     },
     {
       "path": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html",
-      "content_hash": "2281a44312d7b1d5e40c45f4a0fbee56b8ce816123c71d90123da515632cc54e"
+      "content_hash": "1f6f2bfb659e9f89b44af5027ef44a011f3f57dd0e0f9781563d52ec8b452201"
     },
     {
       "path": "subsystems/m04-html-projection-search-index-and-diagrams.html",
-      "content_hash": "7e37ebd049048d534955518f253c21ff44a1715b805d2b5cd19dd82ebb1766b9"
+      "content_hash": "cd4d6b6d6cbf5dcaf025b78ac014bee1471c3e158eae84b413fcb51075561777"
     },
     {
       "path": "subsystems/m05-publication-read-back.html",
-      "content_hash": "665da2fc271bfa3e78c7c55a1fa074fc7a69c4e194db1b5f357aba47e4abe587"
+      "content_hash": "0368ce287ad2388d59d72aa2a68ce9bebb92dd89176967c5c83f6e6e1be553ed"
     },
     {
       "path": "subsystems/m06-orientation-exposure.html",
-      "content_hash": "e8b0c1c20685e2697dd4958570834dd85e117813c9882554a430ff0ec603a2d0"
+      "content_hash": "b3f8c500291982c4ed77ed38243fe4f5401af840f78b489172dfce20548ea55a"
     },
     {
       "path": "subsystems/m07-golden-corpus-generator-and-rebuildable-goldens.html",
-      "content_hash": "d364e16e4c5c7606a176bb1a1ea197f73f1dc17101436143286586d008067381"
+      "content_hash": "882b0b65d50c1ed8f11ee72374a7186ef6f1bcd7ba2a8ef8b28980b2809ebbb3"
     },
     {
       "path": "subsystems/m08-lens-golden-pages.html",
-      "content_hash": "735bfdc009aeaa048374cf7c18e35f4ecb1150900c9afd31f023dcc5999559dd"
+      "content_hash": "8387b545f252f66f5dda2158862de89b4e2d1ce76836df643d19bc465361a1a7"
     },
     {
       "path": "subsystems/p01-server-runtime-and-dispatch.html",
-      "content_hash": "fecd27b62e76a4968a8102286394911f16c20aab9024a8fb9e955e501d341bf2"
+      "content_hash": "d88d730a1a41124b0988801fadce82342d1e7fe65a4b5aeae86e5e16a15087ec"
     },
     {
       "path": "subsystems/p02-store-schema-migrations-and-storage-history.html",
-      "content_hash": "c39f5a07d1a3114af2fa8e71f6cf9ad0fa62d618ae08f41cc299134474eaff0e"
+      "content_hash": "62578929c7c0d387440f9e0585e6aed89ca4465779b3cad5d98671647d38ed07"
     },
     {
       "path": "subsystems/p03-workspace-binding-activation-and-installer.html",
-      "content_hash": "55993cec59eff4c0835a35aba8c826fec626fa4b0170ab16431539f8faf6143f"
+      "content_hash": "767dbbf193c8cb1183dea94d2bfa97d31978f341b418271ebf67c69faee543c2"
     },
     {
       "path": "subsystems/p04-code-index.html",
-      "content_hash": "a2131738ac2abbf438ad4e5f2e89bdfc3b335067268f30c40bf079f8259ed3c2"
+      "content_hash": "39528967c9ee5e41a0252fc4997a1ee3670e9481f6084dd096d2f3cb1691c329"
     },
     {
       "path": "subsystems/r01-survey-scope-ledger-and-reconciliation.html",
-      "content_hash": "cb9660bad3148d02309780d1a3b189c279229a55a478b56a9b0808f809290fbc"
+      "content_hash": "31fda2f57e1fbc76c118722c19241b9430d94da5434f26cf72a01e41cf4b4f53"
     },
     {
       "path": "subsystems/r02-survey-ladder-and-judgment-records.html",
-      "content_hash": "2e0488fc8f971fe05ee7172de0b7b5724f261bcf267b81c3cc3ff03015c71611"
+      "content_hash": "1355af26ab41eb6bafae1b8ee8fbc61dab9047cd03a2ca4617b9ef1e473eaae0"
     },
     {
       "path": "subsystems/r03-evidence-claims-and-findings.html",
-      "content_hash": "707d28413911375f89ed8c6f34388608d7010b7a65d3e12e41d2c75638226e11"
+      "content_hash": "07e516eb10778a48c2f5d226685185138df2b2cbb6fdd187a10914767a9b9f62"
     },
     {
       "path": "subsystems/r04-explanations-narratives-and-project-records.html",
-      "content_hash": "76dab0a9f0e3c542ecc6ac47e9b1b472782a204f715079fda80d854fadb4e81e"
+      "content_hash": "2c268af788e1f459df8036a782da84dc85a12265516f5c596be12f292a1b7a98"
     },
     {
       "path": "subsystems/r05-vocabulary-contract-and-parity-checks.html",
-      "content_hash": "4581c9a96e0e2f0c81168c1313283e1ad73f87aeb62fd20c13ff5a419c752296"
+      "content_hash": "bfb9f13741fa37a52ea8dde986053453772189813d68664f11115fac789ae085"
     },
     {
       "path": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html",
-      "content_hash": "a69f7a8e93288a497e77ec91b095baa4b63fe77e0d597f9cfbf01d272ecf4235"
+      "content_hash": "1dcdfd4cb8baa8cf19b7b6bf051e234a5a51e497b7853622e8c1d054e9ccb7ee"
     },
     {
       "path": "subsystems/w02-review-sessions-review-analysis-and-composition.html",
-      "content_hash": "15bc6dbb1cedb8f4c147ec413f53e2dc0b333b10b6bf81b78ffde63ae6c99b51"
+      "content_hash": "56943e7b7b1838fe3b05bac393f27c423c50fda1fafcb4e593ec2e33442bdda7"
     },
     {
       "path": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html",
-      "content_hash": "af22b486a4c0b0983a6d9a75d044e41e440ef0703550bb78a02224a483c4b4bc"
+      "content_hash": "46efeb0a672a430aeceecb09cf8a32967e69bf595fe1f2aa7cbe17b467d21a69"
     },
     {
       "path": "subsystems/w04-research-crosswalk-and-learning-ledger.html",
-      "content_hash": "3f9d8269fcab070f6730e2ba4042685fee4ede0972a88e52e4b2633ee9f94cec"
+      "content_hash": "a6b8cddb945db769b9fd2716e6c5d3a83b5a0e44a5dcb83a006d23a5c2ae2140"
     },
     {
       "path": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html",
-      "content_hash": "abcaf18055584194528d192e9c7cedff3e476e760d9697fc702611771b2de053"
+      "content_hash": "3d7445f35ea23b2fafe4d5721df5db7f28b33fb6652e22ea5efe29cae950c26d"
     },
     {
       "path": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html",
-      "content_hash": "6374593308cbb539655e222a3a3db74fe1796705640f07166e90b9b7c80e966c"
+      "content_hash": "4c103b983e738c88ad9e9be7aea21a6bb4f543e9def10a13ac29c18772734008"
     },
     {
       "path": "vocabulary.html",
-      "content_hash": "f41c6ecb1941431d96310253724cb51a016c4c1118f6234a738ca7f85ce61e42"
+      "content_hash": "e764c98ff7069732ad00374f881bc868dabe24a641893446f3c8fc2f72dbb0e1"
     }
   ],
   "local_links": [

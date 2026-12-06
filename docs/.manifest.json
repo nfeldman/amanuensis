@@ -1,6 +1,6 @@
 {
   "version": "0.6.0",
-  "generated_at": "2026-12-05T18:38:07Z",
+  "generated_at": "2026-12-06T19:30:13Z",
   "views": [
     "html"
   ],
@@ -8,7 +8,7 @@
     {
       "path": "about.html",
       "sources": {
-        "db:about:alignment": "bdc6a043358b558e378bab2bc24a200e78bae16b6a7ac26c45d52bca474ee437",
+        "db:about:alignment": "dc95eed9e448db9eabb7fd6715d75e528003f890f24b83dfe0752e1dc65a05e0",
         "db:about:carried": "0611b50252be5bd39dd38f7ac86220011f4b4a9ca560cdf21798fef50d6cb333",
         "db:about:decisions": "6caf899d67cf6d60680d8645cc09837f8d48c4d85ba0f8a4f112428fd03c358d",
         "db:about:reconciliation": "e965284246b3580ccac3fcc9339ce6a843812b86910a1e970b616a5964a71e81",
@@ -18,9 +18,9 @@
         "db:about:unresolved": "f3013f933b9fb80ab6d995e7ad9da36f683837ba1d81e950c943d40111eac2f0",
         "db:about:verification": "b1728c889199d04d40a4bfd0467ebe7309968e6cf9e6327f11464d3bd28d93b6"
       },
-      "content_hash": "2ad31e30a7172d1e06e683803c812e4dbd9d562f30f418ed8d732a5d007dc280",
-      "rendered_at": "2026-12-05T18:37:57Z",
-      "linked_hash": "1d65901edd04e1a6350030ff1732341fd798f199b263b3405dbac78fbb8d997c"
+      "content_hash": "15f17f98f97652916a1cd57bda8432e1be797bd5f3ca8f65c7c0c1fd00105a1d",
+      "rendered_at": "2026-12-06T19:30:04Z",
+      "linked_hash": "c7b1045e16069895fcd9754522d7a68548ef9f1dd8c6c8061df9370b0ff9b3d0"
     },
     {
       "path": "architecture.html",
@@ -32,9 +32,9 @@
         "db:arch:survey": "afe3ff27c68452f6b1ee95aef047fce746f016dc3151b2c28601a83cc1a273a4",
         "db:arch:xrefs": "886e0365aee501e392f8b7d7d7dd259aab1969057d0a494a393555adbdd46cc0"
       },
-      "content_hash": "07dd3a9f15e7b2ea403f0409fc9a19db88b76cecb5108e0fee91053b53a6d4f2",
-      "rendered_at": "2026-12-05T18:37:55Z",
-      "linked_hash": "c6b6b4fa68999f8e09bda8c4d1fa76382dfe1ecfe17b3e1da0ad9a8f067cfdb1"
+      "content_hash": "549686380d0b555a8482eca481e4c9f6a2f3dd1354cd350aa87c641309f90691",
+      "rendered_at": "2026-12-06T19:30:02Z",
+      "linked_hash": "21cbd05e6880790a95f6d9119a7f4aa8440c04db300f5512aa2fe225a9e224d6"
     },
     {
       "path": "concern-checklist.html",
@@ -44,7 +44,7 @@
         "db:narratives:concern-checklist": "0d9a22fd9610294e431818b2e046b1de94eef0a8d5553e17dac902d43b1f0c15"
       },
       "content_hash": "0c867a97ee00565bff0630ed8dbaae79b94c409d46ebc2c892eb8524a1be9d28",
-      "rendered_at": "2026-12-05T18:37:57Z",
+      "rendered_at": "2026-12-06T19:30:04Z",
       "linked_hash": "89fee14dfe2b05698450ea32bfd04a606f952bfa91fe82de93d7ac5820b39acb"
     },
     {
@@ -56,7 +56,7 @@
         "db:concerns:subs": "dd0269843960c3f13036ed966c713c7e6e12532d9a7226dd4e2ec85ed4ff3a3b"
       },
       "content_hash": "a45bc2cec196918d9dae28535be0507eace3bc83197a203269ed6b3b27c7e462",
-      "rendered_at": "2026-12-05T18:37:57Z",
+      "rendered_at": "2026-12-06T19:30:04Z",
       "linked_hash": "26ee5c457c27ce94e9dc2a694a164ab21e060e58a3897be90240c8129ea9d31c"
     },
     {
@@ -67,7 +67,7 @@
         "db:contradictions:standing": "f3013f933b9fb80ab6d995e7ad9da36f683837ba1d81e950c943d40111eac2f0"
       },
       "content_hash": "0ea9f5a6b3bc41ed731f9329d517ff3decdb0ab54a42a4f2e4fa7e44e42873ad",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:03Z",
       "linked_hash": "a5215494e3e6c30095530da2dc3892fd6a802a0347087f370608e5a8f2322c44"
     },
     {
@@ -76,7 +76,7 @@
         "db:diagnosticity:index": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
       "content_hash": "86a090fb60ca82a6071930e65999adb02a2f2e67fb2550c7de80f69cef687177",
-      "rendered_at": "2026-12-05T18:37:57Z",
+      "rendered_at": "2026-12-06T19:30:04Z",
       "linked_hash": "61b9ce6f643fcfd702d430a2f2af840eacbac62f3f974ccafdc0c1a9930d4c06"
     },
     {
@@ -87,7 +87,7 @@
         "db:disagreements:matrices": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
       "content_hash": "c66a5be4e86cf9aa3e74959054f1e72a12d4bf1612f5f8870337edc3e9b32a7d",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:02Z",
       "linked_hash": "99f4837ae656a0729c2975175ec4236c438297b8c4751def7e7346338bd5ecb7"
     },
     {
@@ -98,7 +98,7 @@
         "db:narratives:entry-point": "d52defcf11ff741f528a955f7b51b21e0613c01daaa05f9877d9e0c9814d91ee"
       },
       "content_hash": "d7c97a24c7580deef974fab266c09552ea08039d15eb8871aea35ef6148b1994",
-      "rendered_at": "2026-12-05T18:37:57Z",
+      "rendered_at": "2026-12-06T19:30:04Z",
       "linked_hash": "8d373b63844c2198986e7e6158dfc0fbd64411d53b39bf653aa68fd35addec6a"
     },
     {
@@ -108,7 +108,7 @@
         "db:notes:open": "8dfc0865437b9f8951423e50b36e40985745a7fb5a9e71c287f36d1dfa45bc2d"
       },
       "content_hash": "aaf4a4c7fe7d9545038c6c9071ff9c73581d2dc4b4ca89f1bf632354e0314df5",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:02Z",
       "linked_hash": "271131d915618a9b5ef15b32d1052cd8d1af5ec046c12b2c23448d512e399a7f"
     },
     {
@@ -119,9 +119,9 @@
         "db:files:standing": "e0eb55a482c736692770695ca3f7728f4d83cf3f5bbbcdc3dc7c545c313205f2",
         "db:files:survey": "afe3ff27c68452f6b1ee95aef047fce746f016dc3151b2c28601a83cc1a273a4"
       },
-      "content_hash": "b37a81fdcbc652d4528bf99411ddf2e9e1df7a7d478a14a97c511a2c20aaee64",
-      "rendered_at": "2026-12-05T18:37:55Z",
-      "linked_hash": "ab27eedbc18a365b5df4b3afd7258b9784d1f7e5200823a706c4d667386cd6e7"
+      "content_hash": "f35e575848367d370ab9b01834b316d9bd8c3bb67ce94c71e52120ea911307d9",
+      "rendered_at": "2026-12-06T19:30:02Z",
+      "linked_hash": "61cf664893cadb20483e1af605005c3e8627634759b7a65245cffd8c91707dc9"
     },
     {
       "path": "findings.html",
@@ -131,9 +131,9 @@
         "db:findings:open": "bf229b5ab854d7638b1d70d6cefd6fe82f4f6201275e677ce0a79907648aea52",
         "db:findings:survey": "afe3ff27c68452f6b1ee95aef047fce746f016dc3151b2c28601a83cc1a273a4"
       },
-      "content_hash": "d3a883b63249c87d6846c3f40faf10875a9801c76b9004a99ed66f2e093fb6b6",
-      "rendered_at": "2026-12-05T18:37:56Z",
-      "linked_hash": "4f38fe98c2fb5892455e9d1e20589f30c98d395410ae31269813b387c4b5dd2d"
+      "content_hash": "d97174ae9a5b2c953fa2a2acef55f4a4bd52113d6934afd4887d005caf5d60c6",
+      "rendered_at": "2026-12-06T19:30:02Z",
+      "linked_hash": "50bfa2e2ee0ff55f714aa3f7da090ae5eb9d126c646cc0bb8bf15e8b4de2f126"
     },
     {
       "path": "hot-spots.html",
@@ -143,18 +143,18 @@
         "db:hotspots:measures": "0c1199e0c3eb8fb747977d318c07417c4d93d89a4434d60873e3de59c2d9e127"
       },
       "content_hash": "8c16bea31bc6171f288a2b679a757d72855fdaa93f995b1e4e1c22b0952b7635",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:02Z",
       "linked_hash": "f6634ac6c7a8421340b7a468d4a754004a4c876eedb6029c7ef5710f81dd8581"
     },
     {
       "path": "how-to-read.html",
       "sources": {
-        "synthetic:how-to-read": "1c016a92004666a3",
+        "synthetic:how-to-read": "b70c66331f2f4c97",
         "synthetic:how-to-read-contract": "9f77034b1eb57d24"
       },
-      "content_hash": "0f425e39c425f9ff005f67e1ef1885de9e4d52c11153f6ee7331072be72b72ea",
-      "rendered_at": "2026-12-05T18:37:56Z",
-      "linked_hash": "32d03865965070943e038c5b60e2afe7056e1e7d5c66a48f5d9ab2724f9a38e0"
+      "content_hash": "20b0b7f5054fe09635637014b6ea5af7c8bd6540ad0fb40beff23bc10a4b368d",
+      "rendered_at": "2026-12-06T19:30:03Z",
+      "linked_hash": "b7afc46795bc21f4b6c6d3e7cb4b62c2114394372486d0fb7b702d4a56d0f2ae"
     },
     {
       "path": "index.html",
@@ -168,9 +168,9 @@
         "db:index:survey": "afe3ff27c68452f6b1ee95aef047fce746f016dc3151b2c28601a83cc1a273a4",
         "db:index:wholes": "c70846060aae72133d677a0db5f884069cb5cc412f231d0ce005f5b1dd543d65"
       },
-      "content_hash": "f5ccf22672e3d0205af4863516f0e531f5f11575634d6c1dc678c2583664aa6f",
-      "rendered_at": "2026-12-05T18:37:55Z",
-      "linked_hash": "ce991e9f0c4993f8781c0db9b3308d0423f60fab4ad588015c1f507bca7b8089"
+      "content_hash": "6f31b380182f91c8247c565f30dc7657f3ef0fdeb575a80bc9cf31674fe48484",
+      "rendered_at": "2026-12-06T19:30:02Z",
+      "linked_hash": "5f3e8ee9c92fab85bd3041a27dd13947455192d20304ab57dd72dea72f8d5d62"
     },
     {
       "path": "master-plan.html",
@@ -180,7 +180,7 @@
         "db:master-plan:subs": "5f5e0ea5d9ac468d5a46ecd675b108ebd36baecabe02e739802f3c218a9aabc9"
       },
       "content_hash": "e9be5f103df585ecc2408ce3eeb38b9036e819aa2b9c2e38ed0e5f08d9aa40b8",
-      "rendered_at": "2026-12-05T18:37:55Z",
+      "rendered_at": "2026-12-06T19:30:02Z",
       "linked_hash": "771133dfe8494a769516abddcf423c77ba68dc33f473f7d1fee5bfa233a73e98"
     },
     {
@@ -197,7 +197,7 @@
         "db:gaps:unledgered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
       "content_hash": "c3541dce611285094805ba019a4e22f312c8611528cc6d14a270c4d7ba4c10a3",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:02Z",
       "linked_hash": "6fdcabd9ac4e67fa5923ec2b163f7794f70a9a4f74fe476100c179834ba1db46"
     },
     {
@@ -208,7 +208,7 @@
         "db:narratives:onboarding-report": "b649e70b976e23145f438835e0e944edcfea49fb51aa74bfe95aaf06b07116fb"
       },
       "content_hash": "8c21c936eb22feb69b63876a969d392caa3f00bb7655ac0805d60c4747cd1743",
-      "rendered_at": "2026-12-05T18:37:57Z",
+      "rendered_at": "2026-12-06T19:30:04Z",
       "linked_hash": "d36450b56c7a3dd5ceb2d3b95b17061f9b3b860f2b2a1ae681a3afc92a6b7fe9"
     },
     {
@@ -218,7 +218,7 @@
         "db:open_questions:open": "90b00ce06cf5c8870697211f86fd75db27c9f6caf8897a797e5095ef5959c292"
       },
       "content_hash": "2cc20e2bc81a05e35fadad15e658e75e481b862656a2e5951273018164ca15b9",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:02Z",
       "linked_hash": "fe050435fd8043de9d923a0d70db2769a3e2df4c1726735bdf55b5eb06f53950"
     },
     {
@@ -228,7 +228,7 @@
         "db:history:finding-events": "379e7aeb6fa637b94d54d28fadb720b096e51f5993686d3a4791d1a632f7cd4e"
       },
       "content_hash": "73beeff14f75dbbc1f5badc0d3d7c95a33683a818a0a5a5445c397bdac39e663",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:03Z",
       "linked_hash": "3c9d833ca7194fc432953fb4d35f8674887cc286ca959cad5c86a927f69d44ad"
     },
     {
@@ -239,7 +239,7 @@
         "db:findings:resolved-basis": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "content_hash": "b6d7edb37af6502bffede84d7591bf88d9ce146ef4b8199461928d10a1d1b5e5",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:03Z",
       "linked_hash": "fe2057e4b980cbc46332c0234349492f250c62a7655284594b606021ab81d648"
     },
     {
@@ -249,7 +249,7 @@
         "db:resolved-leads:questions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
       "content_hash": "9ff3d5da7c13f8d28365d0bb4071a6745077cc7a66f6174d0bf4f3a7bef771b6",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:03Z",
       "linked_hash": "bbb4fac9c8aee4a9da5f390e9f9341a3df59ceae7ad51bbf6cde4bcc046ad159"
     },
     {
@@ -259,9 +259,9 @@
         "db:seams:assess": "43be0588395444cf952433b4e9ef709bc3c2e0b45785ea27a9664287c89e1eb6",
         "db:seams:survey": "afe3ff27c68452f6b1ee95aef047fce746f016dc3151b2c28601a83cc1a273a4"
       },
-      "content_hash": "925edb06ffdeaa715706299a4d09fdebaba55ccc5c6b3b25e329797b2546094a",
-      "rendered_at": "2026-12-05T18:37:56Z",
-      "linked_hash": "3859ecd32127e84c30f39fab33fb4e7fd18c5b19600684ffae9d3538f8c840ce"
+      "content_hash": "d21318ea683942dd6d9900d9dee8cb90efd385d1ccb677f7ad9a12f978086020",
+      "rendered_at": "2026-12-06T19:30:02Z",
+      "linked_hash": "defb949f8a25bc664e2454813c2b3822f28d8ed2152c9e56d1c34ca2aaaf8501"
     },
     {
       "path": "sessions.html",
@@ -271,7 +271,7 @@
         "db:sessions:verifications": "0a71c37a81498e91ed2477b47a474a4bcb6f425accd90ec19454c35a6e9a2da5"
       },
       "content_hash": "45dd9ba2a529c5a46bb39a72366cf72e2b6454dc2fcd6b91ba1a32abe20ef244",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:03Z",
       "linked_hash": "c7ba9c486a2267bc95cb2d81b127ccccb9284c842e0ef9c86a6eabecd3f04bca"
     },
     {
@@ -283,7 +283,7 @@
         "db:stale:names": "f9465f85fefe9b2ed6879665be85bf6b3d3984a4b9db0217709fedb5a90e01cf"
       },
       "content_hash": "1f5e69fd75815eb21b71ef82959628ca278d527120f510d5bdf82fb724c103a4",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:02Z",
       "linked_hash": "d05ca579a26fd8b35c9251778ac746b554c4a31d47e3e4b7a8593fffd3719db6"
     },
     {
@@ -299,7 +299,7 @@
         "db:subsystem:C-01:files": "047546009207687a2237b26394e81a848ec7bc15ec72ac18dc7f045f7176648b",
         "db:subsystem:C-01:findings": "e561bfdd64fdf6ad2540f09fad45e8cd2961ba5565707ae51a23382ee65316fc",
         "db:subsystem:C-01:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:C-01:ladder": "b6e66db83dd3247b5853aa1c96570ce2a31a8f38eb2553841d9e5bdc0672a8ac",
+        "db:subsystem:C-01:ladder": "fbc105a03fa7e71b6659a34311759739c3f00afe33e5f37aa8fbd391b41c654b",
         "db:subsystem:C-01:narratives": "c48e25b51633021acc90f961e0cc0217169d2f6361c90bf289086d58b8ba168f",
         "db:subsystem:C-01:row": "533191b8a8a1a7db04c8c1c34900ffc019a234b87feb8cebd9b620069da0086e",
         "db:subsystem:C-01:seams": "12ae2e1e1a413d67e2d9671d5d9027a06b7a31ffe23edfe24db8da9d61bbf852",
@@ -307,9 +307,9 @@
         "db:subsystem:C-01:vocab": "1a66b528fdfd70fe6749dc98eb7cbf2c5d874fbf3e674728f63838ddef953b07",
         "db:subsystem:C-01:xrefs": "414b0f01fa07ce1918396536eba56379cc4b26632582766013a3667ead7266e4"
       },
-      "content_hash": "131fa4f424df36ff86a4b4629d5a3b0639fc82d796873a69ec077bf3723a5520",
-      "rendered_at": "2026-12-05T18:37:58Z",
-      "linked_hash": "cc4b666e9b8b42d0a310d580517b3a48bbb98c2b42808eb589e7a3b1add39e6c"
+      "content_hash": "d26361f5bbfdabdf77fe8400461321cc9aac35f9197d5c18cfe126f575fdbcd7",
+      "rendered_at": "2026-12-06T19:30:04Z",
+      "linked_hash": "58a324e08dd671808a208b2ec45c27df97c645633d47063e0243bb3d16669026"
     },
     {
       "path": "subsystems/d01-activation-evidence-and-release-readiness-harness.html",
@@ -324,7 +324,7 @@
         "db:subsystem:D-01:files": "7b21c7aea075dc49f8df5a32a32588bdede13279daf17edb261c7f16330ad5fb",
         "db:subsystem:D-01:findings": "6b1aba17bdaf4f2ed9e2fe4d11f708d6a7099f861e967494802266ba0c2c56a9",
         "db:subsystem:D-01:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:D-01:ladder": "72cbeef90e9acc4e05547128af5eb1da5f37e22f3a2e1ac5c9cff1b46160e727",
+        "db:subsystem:D-01:ladder": "52a07956eddedc1efc2180f6f2eeb42eecc6967ed241e719637d86dd64e71e42",
         "db:subsystem:D-01:narratives": "332ed97fe752f0e7e9e9c38f1ad3290252f05c06058affa200f9cc2351c88b6d",
         "db:subsystem:D-01:row": "9b41ac239570eebe54dc00d3e4b7801e7b1bf15d1daf676fff51606c28c6f4fe",
         "db:subsystem:D-01:seams": "e23448b77feaeda2170601f352df3e85b83a978ece3530d71ad6c01ed04a1127",
@@ -332,9 +332,9 @@
         "db:subsystem:D-01:vocab": "c2794a82bd5738c26e51fc214ea82bba35a4d63a3e903481ddd78de91490fc75",
         "db:subsystem:D-01:xrefs": "daa55e191af3f5a27ced6cdb9798d8dcdb50e454f6288eb111dd1018ba232c4d"
       },
-      "content_hash": "d03322aa4bb62ce8bc64e047248ed77c2bd4d199db335298b006f7d5aeb7acd5",
-      "rendered_at": "2026-12-05T18:37:58Z",
-      "linked_hash": "7cef18a9c8c5788aa0e2fdc78f4850a3b8c59a75861a82ce395658ca21daf780"
+      "content_hash": "b2ec74d516b3206a73e223c2c932e0f6f21d01180e2f9f4d6dea60b24d304390",
+      "rendered_at": "2026-12-06T19:30:04Z",
+      "linked_hash": "383fc58bbd6b0fd1d526f5a8870508a5863344e3c12c96761289229febe62a07"
     },
     {
       "path": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html",
@@ -349,7 +349,7 @@
         "db:subsystem:D-02:files": "1718e5803524ded3c24d6935b7e18dc4481c58b7efbf06db74dd37a16dfbe91d",
         "db:subsystem:D-02:findings": "af7ee9f2bbf3f9a63241704388cd48de3864df18325187014ab4f2c7bfbd2801",
         "db:subsystem:D-02:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:D-02:ladder": "3ce5268795ba67f37de18c963baf9071a22fc2d1feb658a51a5a40103bdccb05",
+        "db:subsystem:D-02:ladder": "a8e22af63cdcda86a5d199c0c38421d716c27e6c5c951290bb05e30bfb923938",
         "db:subsystem:D-02:narratives": "98d10d45f767e849d60e15f8398bad13b15ea2c0cc4cc616833a4e95dc4aa113",
         "db:subsystem:D-02:row": "18b8fcd56fbe4d81720746b3b8d033948050ebaad49b4bd700b5ef6911964373",
         "db:subsystem:D-02:seams": "cd5b18bc2cd053f1be4bb71092cad18b073e80427e15d818c0e484178b05a5bb",
@@ -357,9 +357,9 @@
         "db:subsystem:D-02:vocab": "2baa7fb41222450ab6808bfb7478b7a867b7809b2677f083e7901b46ad14a011",
         "db:subsystem:D-02:xrefs": "b0fb5043c0d7a7efc820e3c94098dd49aacb211d85c298b783bbc5d69732527a"
       },
-      "content_hash": "af5e75e05315101225c2e6ed3fd172910d05c6588761fee9e1b646055a3e73b0",
-      "rendered_at": "2026-12-05T18:37:58Z",
-      "linked_hash": "ef027285ee023afe19f98c1f46378ddc5f1219d6600ea309bd29a5fccf9e700c"
+      "content_hash": "6e088f31b6f10666107c7931258cc45bd90f3ebd661a1bf887525fa2896f9982",
+      "rendered_at": "2026-12-06T19:30:05Z",
+      "linked_hash": "cde3120683e9fff3cf3186108389c8cb648d9e99a51c9dec676b8ded73f20bd6"
     },
     {
       "path": "subsystems/d03-repository-docs-ci-and-documentation-gates.html",
@@ -374,7 +374,7 @@
         "db:subsystem:D-03:files": "1eb3fd66a1f73b7de4812fba34b489be0788df90556524050a9e90c1d0f98c3a",
         "db:subsystem:D-03:findings": "e6f8bd560c83f7e18c68c2954cb8cdd5697b0bce0cb7efe6f9e16e65bd82edd0",
         "db:subsystem:D-03:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:D-03:ladder": "f5020d0a232af0d11907c9942b222622cc5860f8bd9fcd8342ad112bc9eae0c6",
+        "db:subsystem:D-03:ladder": "8e8ec9a2cffa64a081e6649b699a42d54aa3d430bc15f117850dc8ea74fef47a",
         "db:subsystem:D-03:narratives": "bf6d7ca0b00e61c9d1be61502c0001450f481c9316b6cc186e6455cccfb36eb9",
         "db:subsystem:D-03:row": "276f15dba6279530b082b159285e6b88f6a20d0201de88a8627d3b77c8d3c8b8",
         "db:subsystem:D-03:seams": "3ed6ddd37746e8cd4f67520697ab93fd510d820266414393e01e7555f556dc77",
@@ -382,9 +382,9 @@
         "db:subsystem:D-03:vocab": "1be0d679ec7d006b05ecde11d5e7718baa5c43d5f9908c4cf35b0f9074c66b1b",
         "db:subsystem:D-03:xrefs": "1b536dddefade8d52cfb32cf5d9a76b3dfd900099bf5fed203f3163206c5ed70"
       },
-      "content_hash": "1ea41ee006f11086695b29de6528c7c84432c39774e4af95c210a06812a6b9bf",
-      "rendered_at": "2026-12-05T18:37:59Z",
-      "linked_hash": "e2317017c2fc08f28c6486a7e0fc1f14b463d73392a4f124e13e3108a5580df5"
+      "content_hash": "62cd39a72c6f2f5a28c8a34b920367267f1b73ea7500d9439e570a11349cbee6",
+      "rendered_at": "2026-12-06T19:30:05Z",
+      "linked_hash": "b867797ca84a5e5cab22842088a58abaad5baaecfc176bac7328fab35155fa31"
     },
     {
       "path": "subsystems/k01-agent-skill.html",
@@ -399,7 +399,7 @@
         "db:subsystem:K-01:files": "0345777cf31cf5b723b7b27f7c740037aa8798bcf9a903dfc4468b7aad21a9cd",
         "db:subsystem:K-01:findings": "91a960036ccb2685fabe135d0382b38afd9ecf5232a0903ccaff2b10dcf05dda",
         "db:subsystem:K-01:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:K-01:ladder": "131df3b6ed8378f9f415fdbda854f57d9194adb02f65602db548c29f2e440859",
+        "db:subsystem:K-01:ladder": "560c61fba2e8cc82d254e48d32a7d1721156111e5ab3fbf6b6231eecd0050ea3",
         "db:subsystem:K-01:narratives": "4ee71c429740e5b13ce5e4282dbf7760531112b6f6fae7d75762cdc7a9e37198",
         "db:subsystem:K-01:row": "21607caf0ce320e9be63aae9bbdcb3ea1d99649a24ec171a15d34c290700a455",
         "db:subsystem:K-01:seams": "d2205eedbeb7a74874dcdcbeebf82c5ec135fe60740baf6430a9a2692a6d7a8d",
@@ -407,9 +407,9 @@
         "db:subsystem:K-01:vocab": "362c6d53984db84c4f6c7cb63c3df642fe58a12574a11b3d950d4d919e3ea56a",
         "db:subsystem:K-01:xrefs": "3553996f7786cde4cf1e03422762b32007a708a8a117a753b4322a2d17b178ef"
       },
-      "content_hash": "ecc6b248c1f33fb03b8f697bad9d91b0db022506f721238f4401ffcb009ceec6",
-      "rendered_at": "2026-12-05T18:37:59Z",
-      "linked_hash": "18ab1a211de5131aefe3f445817c824794c28821c6dafa3e5cd7ce7c23843590"
+      "content_hash": "cc73f525ed9f30a1089b22ac9ad06c87450ebcba76a67cf78f19ccc2f0615523",
+      "rendered_at": "2026-12-06T19:30:05Z",
+      "linked_hash": "bf75d660e96a32e35b6162b371dcc2afe04b316e6be2d2fdb990faf4fdb9fdbb"
     },
     {
       "path": "subsystems/m01-materializer-entry-read-model-and-publication.html",
@@ -424,7 +424,7 @@
         "db:subsystem:M-01:files": "264e6295e2ef2298e1d94f145d057e2fb51b569c27e99588e265ff78b7c21f10",
         "db:subsystem:M-01:findings": "c58fda524a0e69866be750b05eaabafd92436ece0e9cebb1a2b69cfe997429fc",
         "db:subsystem:M-01:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:M-01:ladder": "8db448571f4355270ade3cfd950abcfebd22d016f85b8bc798d3193fa60e94cc",
+        "db:subsystem:M-01:ladder": "354c03cb03c7d436cd68053c09314dbc4be856ef1e09137c08ee8cc8cb432cb5",
         "db:subsystem:M-01:narratives": "4d9c1f4dca9875d6ffe8fb9edcddc46c7a2d6343bf2d8433a48c0d3f6edc2641",
         "db:subsystem:M-01:row": "243f553c33ffaa7c2906327e39e88c51759943d8c27d80f27bcca6d26d00ac04",
         "db:subsystem:M-01:seams": "81e3eec96cf881de517b99584121293841203a01a78c9342a021aa86dcca0e45",
@@ -432,9 +432,9 @@
         "db:subsystem:M-01:vocab": "01ef5957b22691fac13080a8c8177a21e67ae46d36325965dd8f1364e199d7a5",
         "db:subsystem:M-01:xrefs": "5204d26f209ad7c30bb404d6a5f720d78ebfbc5a9715da08f75a962dafd4848b"
       },
-      "content_hash": "c06509098a78041120a556a5c252ee0e771813af859ae91823ce0f78025ca659",
-      "rendered_at": "2026-12-05T18:37:59Z",
-      "linked_hash": "a0c7359ddefe5f9264a0b86c4720f4370eb522af92de36b5f519ebc0b1f54061"
+      "content_hash": "a446c72d098ac0fde3432af4969ccfe0a9bbd2903f7984fe874deab9dee509bf",
+      "rendered_at": "2026-12-06T19:30:06Z",
+      "linked_hash": "45f47ae70d8f4846ed32f239273b304fd0306078b4eb7b47d0e355b5ceb5def6"
     },
     {
       "path": "subsystems/m02-page-renderers.html",
@@ -449,7 +449,7 @@
         "db:subsystem:M-02:files": "77d8f691d055682ea2482da524bcb10ec37862052f94b31f5c6b9a56c6336f7c",
         "db:subsystem:M-02:findings": "2f4cae33d9f77d8852b93a6732e20ba99acf561d0e2693f4daf4bd3d2374e100",
         "db:subsystem:M-02:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:M-02:ladder": "d587165c7ea2b7c6b54899d9e9c8a618222b1c94404579d987c31d98de6bb582",
+        "db:subsystem:M-02:ladder": "6541aede3161411420fd58cea337171c917553619f70f0cba43f50ca91ffae8f",
         "db:subsystem:M-02:narratives": "d0716cbe4351fd2d8aec647d1548777864c549df81bd51d95d9d07a9df740705",
         "db:subsystem:M-02:row": "1fce070656ce25143a5da19b22ed7ba82f581ff83bf08cf61fb40a331e56845a",
         "db:subsystem:M-02:seams": "8c20135ec23c1ac7cd54b57302f958535a064d0bd1d849db3b0bae2e03b34114",
@@ -457,9 +457,9 @@
         "db:subsystem:M-02:vocab": "b9612169fe9d1d3cd1d02bd80390d0ea40e9b139b744e7fc0137f192717db084",
         "db:subsystem:M-02:xrefs": "804c6a2988cca8be2ad0076e46c080ec9bfcf1f7b40433ed31068273b0d3f1d5"
       },
-      "content_hash": "8c7a2500b3493e80f986b9b1924643978f01f53d4cc96ef2df3a2ddbb1439768",
-      "rendered_at": "2026-12-05T18:38:00Z",
-      "linked_hash": "31cd58a7dd9ab092734c8757bb3e0345e4b14f5d5ad387ab7fcfa5d99dd5fef4"
+      "content_hash": "4300059ee89d2369f61e4e74264fd964cb344acc65e058940339970a5ac460c8",
+      "rendered_at": "2026-12-06T19:30:06Z",
+      "linked_hash": "83225f440a440099a8925d30d527f7b82c7cb28d99989093c38c1962da2372d5"
     },
     {
       "path": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html",
@@ -474,7 +474,7 @@
         "db:subsystem:M-03:files": "8518a731b407d75177e56428d5c2fe79fae563dbec44e74716c7bcaa6530a7e8",
         "db:subsystem:M-03:findings": "4ccdace5de5673fcef81b0cbeb27029909e3d53811102d88554f95b789bc83fc",
         "db:subsystem:M-03:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:M-03:ladder": "cfce3c366c48e46b2bc06f2c779c8dbf0fef9f9aacdfff7f7490ca97f7ba4e2d",
+        "db:subsystem:M-03:ladder": "754fd28d5aa9523d9333cace3ad2a4c3221c5a6d38a1d81ab00810e2ce893f3d",
         "db:subsystem:M-03:narratives": "9ef6cb5cb096279856ff9cccb5a827a6c968ae9e64c962546d2c3cddc918614c",
         "db:subsystem:M-03:row": "daf0061996c53af761b69041695192e418929a4f130cb9b44278607bbaa005e8",
         "db:subsystem:M-03:seams": "86e1b5c2cec9fea871aa5f94ce1a9af8003fba3998c7aae25ecb0fa94bc40250",
@@ -482,9 +482,9 @@
         "db:subsystem:M-03:vocab": "1a33bec34ef63db84684534803fdc090312cf5fea5d77be032a15fb64c7b0a8c",
         "db:subsystem:M-03:xrefs": "57e7920bba12a8cb38808a8e094a775a5ad2a806a5f72965947c592c64f7a893"
       },
-      "content_hash": "8bdf776bc8740c2c71091177104eb11e1cef7e5d7b034239e73ffe69427fd500",
-      "rendered_at": "2026-12-05T18:38:00Z",
-      "linked_hash": "cc0750c7f4fcad8a7d5a0e839c1449c59a2d5fef91ff220d6c0b7d37f641821e"
+      "content_hash": "facf7f7a3440b3a3ce3f70f576c2aeec8aa4656ea889ad8bbdb40f422f61c1f9",
+      "rendered_at": "2026-12-06T19:30:06Z",
+      "linked_hash": "e51384af74c87722c9c39a2f455acf15f5d4adcb76a0834a0a6eefcc7d15e5d9"
     },
     {
       "path": "subsystems/m04-html-projection-search-index-and-diagrams.html",
@@ -499,7 +499,7 @@
         "db:subsystem:M-04:files": "6bbf1d8ed4c2059188b79e6d77205d57ef15a0002f5aee57f935135c436cc759",
         "db:subsystem:M-04:findings": "10118af48cb62a5098118d2f0d5392e26748b44653cf3a4d91d40d77f33e9f8d",
         "db:subsystem:M-04:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:M-04:ladder": "c72e8adbb54ed0eb423e7e196621e9067a9cbb70ae42948fe092deb1f1770bf1",
+        "db:subsystem:M-04:ladder": "edc270438b1aa8dd97843a649c24ee58f9dfa53f368b5a2a6992c1ab3697f2a6",
         "db:subsystem:M-04:narratives": "71b5d23a9a3cda91741c201670cc771d655a1c7dc8f6fc9d31113b8379fbf8e2",
         "db:subsystem:M-04:row": "8cb7730b216411557d7a074e85d4cfd50b50d3f7c0e40a6966b8e57aa265a95f",
         "db:subsystem:M-04:seams": "3e9f453ca96f47a9ef5f350bfb9d50cc610a6503b961d50793df40ba3ff2b438",
@@ -507,9 +507,9 @@
         "db:subsystem:M-04:vocab": "4c7fcc2a1b8ea5ae6a95e287b7c79165f7a72906b0c9282501044a911536eb34",
         "db:subsystem:M-04:xrefs": "a56977a79d407b80eb7b27d117388a1d823b0c4c4c422316ad8a5d9027f46cf9"
       },
-      "content_hash": "a2fab62c919ca052a33bc921da0f2c2583c1287fe604af5ac4c97ca0bbb8b56a",
-      "rendered_at": "2026-12-05T18:38:00Z",
-      "linked_hash": "b27f9258d68ffa1b2bab2a3e2b69f048d016c5c80e9801cb286be87eb1c3d5da"
+      "content_hash": "b38de4037ebb88c0a05da4c9a3b1b6ce2dade9dc6ad69fb988e36ead869b86a1",
+      "rendered_at": "2026-12-06T19:30:07Z",
+      "linked_hash": "d1118e2425bfbfe179a28b106095892287c2e9f29f0ffc5176bcaf8ebcdaf727"
     },
     {
       "path": "subsystems/m05-publication-read-back.html",
@@ -524,7 +524,7 @@
         "db:subsystem:M-05:files": "04f85ff9a03305175bff913466650c37532e6ec19a590390537acb77f17c003f",
         "db:subsystem:M-05:findings": "6aa001f9ed5a784fe292e1668166478e4b6d80356cb5f708b57599cd87882bd8",
         "db:subsystem:M-05:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:M-05:ladder": "2472e2248dd293bd77d18115ad8f114d340ee559627b671ca32c443521a0a76b",
+        "db:subsystem:M-05:ladder": "15d5ee78fc9f0715e67bb57d64af310759439f6dc76580f5d3d62d0373e269e7",
         "db:subsystem:M-05:narratives": "9fcf8ce828ef979f20b20da2a9654a5081b193b717523262b1212099106d9f90",
         "db:subsystem:M-05:row": "e05ae0f5ae6ab2b66b5acb977734894953bd24106d8450d4cc3fc65c9f24c21d",
         "db:subsystem:M-05:seams": "27df2342c0b1f3293cee71a2fd012df73dfca9ed25c8d73f36056374302ffba6",
@@ -532,9 +532,9 @@
         "db:subsystem:M-05:vocab": "4eba83100920e5adb8af55cc2484a9cf8967b73105795fb3fb0894a54d45861d",
         "db:subsystem:M-05:xrefs": "16cdedf0b50d256338b66ca1846c48e23f8596a047928a888aff83c937921907"
       },
-      "content_hash": "3c47c3aa8a6164d456df3320bc467b53ec50427f932f58568a542a3b35a759a8",
-      "rendered_at": "2026-12-05T18:38:01Z",
-      "linked_hash": "98e114e067c3211679ffb7644dfc4549e892130b31d262ffab57a4a36b5b1664"
+      "content_hash": "d175816e9c14d7ccb88422520a021ef52201b058d9a4bffe91e4806084b859a8",
+      "rendered_at": "2026-12-06T19:30:07Z",
+      "linked_hash": "f0e4b010197365a1e613ce53787a505d4c0f2662b5cabc0d5dce90952d465b93"
     },
     {
       "path": "subsystems/m06-orientation-exposure.html",
@@ -549,7 +549,7 @@
         "db:subsystem:M-06:files": "0e8a5d1632c667500d53a962d6435326029a0481c5fe146d9d1d2ee5b25c4c88",
         "db:subsystem:M-06:findings": "a95892d3274bb4cacbd1f4897a6244d1c96f1195b4efb65c770f12cf1c354276",
         "db:subsystem:M-06:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:M-06:ladder": "0a79dc025810eb086ec26301cd11092248cd0dad4bc0205586dfd5c6b793c650",
+        "db:subsystem:M-06:ladder": "d71dba9d242fb1f39426bb71e78233115e81aa0c358ae7c8f40857796f1b0e03",
         "db:subsystem:M-06:narratives": "49cbc44dff5427a9e4ed04432692d8ad09620e37b17cfac480e1a3a6584211ac",
         "db:subsystem:M-06:row": "f20c95ae9dc354b59990ad8cc4972a4e8513ca7ecfa776f8401255a89ad9df16",
         "db:subsystem:M-06:seams": "9241b222d7848beb1653b4f65178690b44f0b0c0861c70f6efb8b40158617acd",
@@ -557,9 +557,9 @@
         "db:subsystem:M-06:vocab": "b554201c763b6b9ea95956be19dc2368acd1677c7e3d45453fe302701fbef318",
         "db:subsystem:M-06:xrefs": "c8b291b0a4193d9db718e456f1f53d768088b1a2e03af317845e97a7eac6f47f"
       },
-      "content_hash": "4ff0d9ebb52655b84cd9921d4c04d1dbc9b32a07f7979fad6449e6f3b218d777",
-      "rendered_at": "2026-12-05T18:38:01Z",
-      "linked_hash": "d03500ea23f6dbbfc7fe7caa63e16a281c0127f9bc8a885ef4a2c61e76ec3787"
+      "content_hash": "5f30f82e1d5c1a15d7818f1acd8cc9cceb380dae30a67b9ca9b721b5fa42b9c1",
+      "rendered_at": "2026-12-06T19:30:07Z",
+      "linked_hash": "ee838c1186e3540e2c658373359da8685680e609bb1f5591e03d576bd32d263e"
     },
     {
       "path": "subsystems/m07-golden-corpus-generator-and-rebuildable-goldens.html",
@@ -574,7 +574,7 @@
         "db:subsystem:M-07:files": "0960cb135b5c01717b64df20ae46a8492cb893853362f77cf2b339b8bc79592e",
         "db:subsystem:M-07:findings": "1a24f39b0e9cb0ac0df5ec81b5148a704ae4d3b49ccc51797b59487897c03640",
         "db:subsystem:M-07:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:M-07:ladder": "1b34408c940bc2a624cad42dfafc7f26afa618dea6ae99d97ce38e6cb9d763f9",
+        "db:subsystem:M-07:ladder": "acfc63f449417e9cbcf77b93d0acf676b0eb3ab6d089e995a86f316e6528a36f",
         "db:subsystem:M-07:narratives": "83abf72811b42d2f9fe5f1951e080419d7571752d8a60e9eea35ef838d0693ce",
         "db:subsystem:M-07:row": "86106bf37d48387edcd8b66d86921b4906a38b67590cb7ae950f6c5e91c06e21",
         "db:subsystem:M-07:seams": "86ad5012bfcbbd362b126ccdd4c38f7ad5a2d3ac557ace58dc7df345126ae28b",
@@ -582,9 +582,9 @@
         "db:subsystem:M-07:vocab": "182a7463b2c2ce2b4d6fcf09e3da2d598435010fa1cdf2db50c759305f1d9c47",
         "db:subsystem:M-07:xrefs": "f0acc2d92700172ec3e8d9be6593cc8dd3189b3bdacdbbd5b4dba4d2326a724e"
       },
-      "content_hash": "3d1b3465569c7005bb8defd45e5f317821955f5a68a685b86af49582e434b083",
-      "rendered_at": "2026-12-05T18:38:01Z",
-      "linked_hash": "65305dcc97a70dbbc5ff81cacd48bb02f01e04e673bd9a4cb58077bfa557db7c"
+      "content_hash": "cd92780e4dde9757908d2c0f176fc68e9c227eb4cf0e0b109c4c34c123b51615",
+      "rendered_at": "2026-12-06T19:30:07Z",
+      "linked_hash": "c44e17e96997ceb4c8322c821f78f541ab770c937fa3ddd4a2aa5543482196f3"
     },
     {
       "path": "subsystems/m08-lens-golden-pages.html",
@@ -599,7 +599,7 @@
         "db:subsystem:M-08:files": "54a5961603fd53d30ef12b2bf0d5f3bfba28c4f79353eee30957faf656637c43",
         "db:subsystem:M-08:findings": "15bfe86fbc051e6b884dd7165ea52b130a0f7beb86ad55915a0b6347bbade5d1",
         "db:subsystem:M-08:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:M-08:ladder": "d483853c477a4f2ffe67e92e85f06bc0fe8deaf04055378e972242df9e44a303",
+        "db:subsystem:M-08:ladder": "3b553a480ac569a53f4ed7cf2732dba8f988077e43d52ac847dcd803350f3e35",
         "db:subsystem:M-08:narratives": "7cd1ccad408b40f1477fb4bde344a613f8d5c193d50d2b13c70e8a1f07fc9ee4",
         "db:subsystem:M-08:row": "638dcb1e997ab8912861cf7dc7e540005663c86c5d1d7f5c0659ba6a3b554f86",
         "db:subsystem:M-08:seams": "da467b8e8b0b313edd29996a096bfda3229b180afa1dd7002e8892dce4e346bf",
@@ -607,9 +607,9 @@
         "db:subsystem:M-08:vocab": "94669c2f65282fa3a02610e33e40b6390a3ac5db0c3da2d32e767bada2968b37",
         "db:subsystem:M-08:xrefs": "563c304a5b7ebed1965d190074fc7852ccf9a32f9530d894763cee3326ca720b"
       },
-      "content_hash": "56dd6b8798f30da331eed365a38692e3a223f33c49b7802b027b56d8591d25df",
-      "rendered_at": "2026-12-05T18:38:01Z",
-      "linked_hash": "9010f361f73a1a910dcfee7251280d3d3b734074c11a021bbe5c0dcb949079c0"
+      "content_hash": "b7b31b2c125265b75e082db4244a48734d5adcc79a154b58626004b8b15fb531",
+      "rendered_at": "2026-12-06T19:30:08Z",
+      "linked_hash": "19703a0b55a69be9ec7b01d6f29dbab4c5d0c24b06393758523b53b399be47c0"
     },
     {
       "path": "subsystems/p01-server-runtime-and-dispatch.html",
@@ -624,7 +624,7 @@
         "db:subsystem:P-01:files": "8867e8c36e373f54c58d9073e7792bea2801293f134186ba916eb20dac2be2ca",
         "db:subsystem:P-01:findings": "27dee47c1b196738ddf2f994747d1077d0b54ddf09a2493c09aea88a79116963",
         "db:subsystem:P-01:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:P-01:ladder": "aad1a6eeff184283e6dc01ddeb094d58c3ed0b506ffadfcb26ce35e2a11c655a",
+        "db:subsystem:P-01:ladder": "acbbb86bd861ccf552b6b2ef77496fcefb28e6ab8793fdbc154e7efa702cc77b",
         "db:subsystem:P-01:narratives": "002907c917afc3ffe3dd4e3143d790bead546390f8f656751ab5a97737cb8778",
         "db:subsystem:P-01:row": "55eb54bc56d07ea7096d6454fd09d1a23ba4946ace9bdd9a4439da028913ec55",
         "db:subsystem:P-01:seams": "0e609eb4bf28472059ebeee31697678e29287ac798ea394571e2a945282fca1e",
@@ -632,9 +632,9 @@
         "db:subsystem:P-01:vocab": "bb24e58d015adc18723e2ff579698820f6c9cd70b54ff2a129ce8760d0269136",
         "db:subsystem:P-01:xrefs": "7182ab843dc4cf31aed9a6a6ce3949db0185ad8a53d888a3de52201c75744341"
       },
-      "content_hash": "5982dabf0073d57f37ce188608f67d605cb001b898c90fbe89580399ab2e6db5",
-      "rendered_at": "2026-12-05T18:38:02Z",
-      "linked_hash": "7fa4b1e1a633b0b397aafd5eb13fe7dee2abb1835c0d8abc56bb8aab739c84e9"
+      "content_hash": "572792ba32ba240d9a18362eee32386becec670cc6283631ac000c356adc871f",
+      "rendered_at": "2026-12-06T19:30:08Z",
+      "linked_hash": "204a25392432743619266f55d536df55608f64d6c45badb4d1adcdcaa87e4901"
     },
     {
       "path": "subsystems/p02-store-schema-migrations-and-storage-history.html",
@@ -649,7 +649,7 @@
         "db:subsystem:P-02:files": "1d55c6530e759ebae18d5965d463c3b5197004db83521a489e9e951acba2b9ab",
         "db:subsystem:P-02:findings": "21b11a3f381dd598e938873449f817ca79547516c79ca7848b0c4a5b739d4b31",
         "db:subsystem:P-02:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:P-02:ladder": "d06cbcc5235773f5a4568caeec30660f34057e1e7195384fd3c1c581367df35c",
+        "db:subsystem:P-02:ladder": "3fed45286a9c8c50e5d517dc0220c124eef10d932a1b39d6e6ac07f3b007ef26",
         "db:subsystem:P-02:narratives": "251b2b1fd552daf689b6d59eb564b7f0904543e33a977be4a3887045ad5c0168",
         "db:subsystem:P-02:row": "275c6964ecdedbd79eb606035b5c135d7d7a27c0d83cd6b365227e04ed86ef1b",
         "db:subsystem:P-02:seams": "36f10ea452ae4bf8b086211f1f85b442aad52bf321006550d440fb9092a75c1a",
@@ -657,9 +657,9 @@
         "db:subsystem:P-02:vocab": "12646ac91444b388ccf4dde122b74f0c52de9e21ed703950e679190a7d0a4804",
         "db:subsystem:P-02:xrefs": "c76240897da4f9ea5a028dd2f7a1e256bfb3b134c8df0d6fc5b2eef61a995d45"
       },
-      "content_hash": "a8ea03fa1ffea15f7f0afd0a30fc074b8a0efdd4ec38fa6ceaba9aac5a8d6e7e",
-      "rendered_at": "2026-12-05T18:38:02Z",
-      "linked_hash": "aab2219bacf08320fdbc36350148b0d65e798474d222aac2892f55d2fafb1b46"
+      "content_hash": "6a82101fa7b4466c2e14af2e03e1e375b15ebdbf6e7a7bb7830e70597ecedd42",
+      "rendered_at": "2026-12-06T19:30:08Z",
+      "linked_hash": "25a80ff05aafd6ea57163c27f846929a45b7b13fc075868c38a96152a325ad40"
     },
     {
       "path": "subsystems/p03-workspace-binding-activation-and-installer.html",
@@ -674,7 +674,7 @@
         "db:subsystem:P-03:files": "58a27eafeca816e2b45736537384e4cc55f3a2cedb43be85cbeacf46fcede112",
         "db:subsystem:P-03:findings": "db2b63e31857653e3b635b8a459859645518216de8e838cb7aeb94080650287c",
         "db:subsystem:P-03:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:P-03:ladder": "0e343ad95fccde7c190881eac7d1d16bb63b6fa64ceab8389a9a6b21bda9dc5d",
+        "db:subsystem:P-03:ladder": "aa1e82703f4227d444caaa8f82e7450d21ac05cf9dc04e791a3f9ea3bc535f28",
         "db:subsystem:P-03:narratives": "5b89b50f2d8be5037322ac641b656760e1d8483a677296ecae46c57c1e7bdbc9",
         "db:subsystem:P-03:row": "d292ad0207dc30ffa41166615327217126aea3c04537644be64fd84aa4424cb7",
         "db:subsystem:P-03:seams": "c6cc0ecfc457192c0853b8ce01d829fd6152d5e0584c346e8d5e8736fbfa499e",
@@ -682,9 +682,9 @@
         "db:subsystem:P-03:vocab": "c7f11c8969e0aa2c2cb246d74b94f765bf4c23d2a1260b75581863a629ca47b4",
         "db:subsystem:P-03:xrefs": "96b0d105d82bce8e440a83965efa919f0994d7057a532243ca1be47fdf7cbf43"
       },
-      "content_hash": "4ef664b4902ae1c63aabc198b5a25000b53272f922d448977d0c2f6ad97b2bcc",
-      "rendered_at": "2026-12-05T18:38:02Z",
-      "linked_hash": "b1b8a03e75dbe82578130135571ebbd332c11c91d59077e34a74ce4117fc37b8"
+      "content_hash": "7b9628bd12eb4f9c4462bbd1048d9761866aab452515d3fc46f9fc5714553fb9",
+      "rendered_at": "2026-12-06T19:30:08Z",
+      "linked_hash": "e8d95a9ee91abce9d926fe4d1b113af93bc64727bf1d82252458e6db1e0ec3b4"
     },
     {
       "path": "subsystems/p04-code-index.html",
@@ -699,7 +699,7 @@
         "db:subsystem:P-04:files": "d126029b5ddf0386918049a7667d0208fae9c69ddddd245530dd849b487e6db7",
         "db:subsystem:P-04:findings": "8b096df9bc1117c45486eb19c76859fa909807eded0980c52f821f65a5c9006f",
         "db:subsystem:P-04:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:P-04:ladder": "74b30a5008ad62b20cc694cb4516ef4da5320904053179a5be651a69ac555ba8",
+        "db:subsystem:P-04:ladder": "37efca7640e842df2058ce3c8e465a7b90ac9166fbcbbe4745ad89911d99a4c7",
         "db:subsystem:P-04:narratives": "ac2b8ba1edffd4ea3d99671f3b358bcad699d79d66436d3db95ddbd450f54060",
         "db:subsystem:P-04:row": "d4be295f577d0bc7df26b267f23b6fda8ada72d24ee034145ace5ef3874c7dbc",
         "db:subsystem:P-04:seams": "6f7b27c6e80eee46fa7124fdebf701ff206b46bc4b0dadba4f98a67483c26a3e",
@@ -707,9 +707,9 @@
         "db:subsystem:P-04:vocab": "10493ca9bf6d97fcefc681dac3e32c7e9a384fd24036456344ad45e355b2e9f3",
         "db:subsystem:P-04:xrefs": "12e8c3e139e077d54092b6370ed6e633c8a7740dec814b944196d6d35d624fcf"
       },
-      "content_hash": "d3b89953ab564c7ba7f1f4e9f037daf75e896cde2af906e643b7ed7d7b9807b5",
-      "rendered_at": "2026-12-05T18:38:03Z",
-      "linked_hash": "e6b107f5f1ea090d825a9cea8cd8f2b437dffc30a60276f3b374f6e8200c8f75"
+      "content_hash": "dfa2f0dd1c4cec0e20c7be05109fd71487217f515e6a603733597bb9271c0805",
+      "rendered_at": "2026-12-06T19:30:09Z",
+      "linked_hash": "f84138847218ab4f7d972d2c42c7f20431fc771e2352c7b1071913a56adb8e23"
     },
     {
       "path": "subsystems/r01-survey-scope-ledger-and-reconciliation.html",
@@ -724,7 +724,7 @@
         "db:subsystem:R-01:files": "9ab07ad1d24653887681d7cb30080fbd93b7b7e087f3f1ed3864bff1db38962b",
         "db:subsystem:R-01:findings": "3fa462d065edf69501742e6f1e56d3bad1f49503373129b743fedf0f10d3901f",
         "db:subsystem:R-01:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:R-01:ladder": "efcb859e683f5df8b61af9426481ae2d4ece6f17c69b614d213b7e54ad34e7d1",
+        "db:subsystem:R-01:ladder": "a3c0b7973f85247011f2910468cb1f9f7fc62f460cd8e9b9fd36f5ae13fe9c83",
         "db:subsystem:R-01:narratives": "102e8e6dcd6aed93d16056964b0eea1e138a0b96ca53ae42ec7c6ef5595f3f49",
         "db:subsystem:R-01:row": "ab5cc2070c73d44aa9cdf85d4bc0e9c179e5344045564f28ced4832d4957500b",
         "db:subsystem:R-01:seams": "df1cb15f2205853adefeba8f2e3d508e63139a0dc6a36189d3713fafb4f15e9d",
@@ -732,9 +732,9 @@
         "db:subsystem:R-01:vocab": "54e66faa9ea1e7bc41e3789dea632349bc95101d742222c63aad35193fa977a7",
         "db:subsystem:R-01:xrefs": "d6db9cc385814a20f4f7713e4f8e24b155bc6e176ac5b3e3389479e4baf9b1db"
       },
-      "content_hash": "8d1852b82799dea60ec1b9955e3cae4074500ff80c06317aed609df8b2d8902a",
-      "rendered_at": "2026-12-05T18:38:03Z",
-      "linked_hash": "3c57da8ddab0bf123a0d78f184d3203f56a2501e86b12ee9b3a538b0912ab53f"
+      "content_hash": "500acb1c21581e431de9cee358ab8204e03a5d4a05d409b8111db63b7b682559",
+      "rendered_at": "2026-12-06T19:30:09Z",
+      "linked_hash": "da3a922b3ce84e42ece875f57251b0c75fc71fc3cea2306a8696972d8c9e46ca"
     },
     {
       "path": "subsystems/r02-survey-ladder-and-judgment-records.html",
@@ -749,7 +749,7 @@
         "db:subsystem:R-02:files": "ac641b247caef37c0db5747088a31aaedc8fa883698329581df803e909f70032",
         "db:subsystem:R-02:findings": "5dc6edbe10e6e3daf4053d6447e8bdeecb5f937354ff272c08e7ee6dba907e10",
         "db:subsystem:R-02:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:R-02:ladder": "832c423a40f29847e5a4a9cbf765469133a525e91e61aaa06fcd5730de235ea2",
+        "db:subsystem:R-02:ladder": "b42a0b70341f08175badb87f14633243be69a45bdeaa1d701183ef88373ee95f",
         "db:subsystem:R-02:narratives": "3b8a92da14cbff2ee9fdb4853c50257a0ca85bdb0b86b353ae03d9569065c998",
         "db:subsystem:R-02:row": "8bf5fdadf7af92a9611524eefe8e4ac9818a9e215d6a3987b9e96dcb1d985d25",
         "db:subsystem:R-02:seams": "c8d2446f3b674bc3320496fe8b814d2774904b5ccbb3daaef918268dd37ac3e8",
@@ -757,9 +757,9 @@
         "db:subsystem:R-02:vocab": "40c263ca75b399cb8a099555effdfbf11413b5df1ecbd867afcc284b5004100a",
         "db:subsystem:R-02:xrefs": "38015b7fa0139a07d64b23ff217cb88d06692ce19e4d37e40be7a36b831b9780"
       },
-      "content_hash": "96a4df305b4831130a3b5f2c4bbee5655a05d0ec0f367c97fa734527335bf715",
-      "rendered_at": "2026-12-05T18:38:03Z",
-      "linked_hash": "44b910098d0d45fc6fd42511e009362b1ae57fb81ba0bdf598a683ddabee321c"
+      "content_hash": "039cc2d0a616a5846d3a466631508d08ecab25aad6b2c04a6bc5b64b13a98804",
+      "rendered_at": "2026-12-06T19:30:09Z",
+      "linked_hash": "c915c97514d051b768b0f2b061444efea1e80e7f0445983c8847a06d96f02555"
     },
     {
       "path": "subsystems/r03-evidence-claims-and-findings.html",
@@ -774,7 +774,7 @@
         "db:subsystem:R-03:files": "d67610de25974c763c6824dc3e6503e1576ab7427e3c69b610e0f11014ca3573",
         "db:subsystem:R-03:findings": "2873cf7a3cc4e236c25111c3f7c8642fb53faf04c17339270415bf687d7ea1dc",
         "db:subsystem:R-03:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:R-03:ladder": "d5fa9d80a8a8fd31dd108935177dbe19a5e22d45810dfd5d7ac018e7e2682a8b",
+        "db:subsystem:R-03:ladder": "a1181f16d731ab817ecf1f325c9d5d6e646a7fd94ff42738903219dab7fb5162",
         "db:subsystem:R-03:narratives": "df3918dcf628ee17817001ece3b956db023d3b8b5687d8244cacd9bf4c6a5e1b",
         "db:subsystem:R-03:row": "d1159fbe566fad4013fb6f2e9dcc7bac9cab5ec31fe04ee66fadac8ae8ee5607",
         "db:subsystem:R-03:seams": "1059f8214e32e317862dcb8ba2f2cea7d9d5835b8124196e0bb2ca9342a7267f",
@@ -782,9 +782,9 @@
         "db:subsystem:R-03:vocab": "c2a089e3e519ca2537077141a12d460870e44b77ec8bdd5eaf9e682ad23bb30f",
         "db:subsystem:R-03:xrefs": "3d1485d3332e4a4bfbd850f30313b3c3973af34fa8e2e67828b6a2e3e690194f"
       },
-      "content_hash": "e49dd30e34fa911343e2b2bdcb6aadf299fc0d7bdb2145fbde0ed99b2e8e7d99",
-      "rendered_at": "2026-12-05T18:38:03Z",
-      "linked_hash": "c5e8dfb2eb236f0d6596a053a5795a2658a4708153dbd01c3157fad096729c1b"
+      "content_hash": "f8569bd465e99ebde5fcaa571b9a8f99f827ae49f5adc0f7d7715e699031963b",
+      "rendered_at": "2026-12-06T19:30:10Z",
+      "linked_hash": "047dc4848acc69a326c49655609fcaed437c3ba544ac815533f60ba9b5e7e67f"
     },
     {
       "path": "subsystems/r04-explanations-narratives-and-project-records.html",
@@ -799,7 +799,7 @@
         "db:subsystem:R-04:files": "3370d43f033f01f0482d1e76dac9f3d00515143a573d62787650741254e734b7",
         "db:subsystem:R-04:findings": "c303fca6039ea30f58ba1b1e8b24493c65f4b6fb79c7943a5568633cf945908f",
         "db:subsystem:R-04:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:R-04:ladder": "df05f389bc6967a50e91af1e5f168c11130f2f1a80d0238cabae6aee00b8a51b",
+        "db:subsystem:R-04:ladder": "3ef9f937d6121ad668cba951ac0818d118c7c15050a379a3c26dd3706db3912d",
         "db:subsystem:R-04:narratives": "05a6fe247ae540320499ca8d5b25baf96d2c9918caa06b813e7bfd3fafbc1154",
         "db:subsystem:R-04:row": "b723ef15361d14d4cc129acbb0b9a2c38ca2681e59a999a8db31ccc442a19e96",
         "db:subsystem:R-04:seams": "ddc261500316a7eb66056eb49009cd6bbf640698568a2b37af0e90e95839a2e0",
@@ -807,9 +807,9 @@
         "db:subsystem:R-04:vocab": "3d1d665fa6271845fe871f51ec061654c9978be20890600971bfa662840c4125",
         "db:subsystem:R-04:xrefs": "456326f416c5fa5a854ea1a9622e56b4f886364ab325a05b39a7636aef030372"
       },
-      "content_hash": "d913eb7dab8a8f654f6e83a024966b8ac50fe1edc344488b11bd861f53335962",
-      "rendered_at": "2026-12-05T18:38:04Z",
-      "linked_hash": "4004e26f1f34ccdd6571f6783cf78ceaff4b7c930ac5ea1fe0f4d3600b38287b"
+      "content_hash": "cc3f5e30bc4bacd255fb24d858b84118d4e11dcad9411ad2ed643a8ee66fe738",
+      "rendered_at": "2026-12-06T19:30:10Z",
+      "linked_hash": "6f725c70d1f3f4b5c010ac4e2fdd7bc8590c29d5caa4b2e2467b768a6fa9380b"
     },
     {
       "path": "subsystems/r05-vocabulary-contract-and-parity-checks.html",
@@ -824,7 +824,7 @@
         "db:subsystem:R-05:files": "bf3ae66c16314824ac58944a844392cb9c3bae44c4c6b7e6165ce07616422c2b",
         "db:subsystem:R-05:findings": "e77abff222284459a57189f38d847611ddfb36cd85113bfebf62fb6b9192bdfa",
         "db:subsystem:R-05:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:R-05:ladder": "00922a6abcb3d767c14fd04b7768cb4f6031be83f04297f56a116f02061e64c8",
+        "db:subsystem:R-05:ladder": "56430cd50b135e37a288103e477deb0be0bcea3be68a5a909f69ec3917e16e8c",
         "db:subsystem:R-05:narratives": "8dc316c0482da67bab28a24c1f9500f7943751998335ee04cf5c43602c84f946",
         "db:subsystem:R-05:row": "878298a23086f9bfccd3f8060f2733b31fa34b0a617cd956bb72fa7c116b1451",
         "db:subsystem:R-05:seams": "bb3d35c01bee07d4c9a59f4ad723ac61c0c2de49848c339ff2277888a7573670",
@@ -832,9 +832,9 @@
         "db:subsystem:R-05:vocab": "cf9b3997094f6f516bc274c483687c717549ce7548ec9ac42d4b503bade508c6",
         "db:subsystem:R-05:xrefs": "29e012476666885a8f02fba41784632df0ed2d5ce264e5ec69692a3e0cf7c24a"
       },
-      "content_hash": "dd34428814b554bb49424d1d0647cc1fadebbee36b23eff840f3634e3aa745f3",
-      "rendered_at": "2026-12-05T18:38:04Z",
-      "linked_hash": "3ffd0b8bff33025d6dd0a535cc85323944d7c666c7d12af3913184ef0f13e8d7"
+      "content_hash": "cf9294bc8857f037009614f1262926f9bc8ea3921ed48170a4de577b32f54637",
+      "rendered_at": "2026-12-06T19:30:10Z",
+      "linked_hash": "c26c94c9b96bf15c6ccc0de4dd740eb16ef35ce81fac73d4169365c2615cf731"
     },
     {
       "path": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html",
@@ -849,7 +849,7 @@
         "db:subsystem:W-01:files": "1c8c376008d96e20dc3176633485b4562d56f624513d9fd3ea61abe0e6612104",
         "db:subsystem:W-01:findings": "61407856718bf1713d555186b59c5a6a15b3b6514d8ce63e082a7235fbf3cfbe",
         "db:subsystem:W-01:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:W-01:ladder": "6bcafe3163300442d967a14f2d0bd2ea77a990fa4e76da2aeb179a673c39e468",
+        "db:subsystem:W-01:ladder": "fbaf438867d8db253a0fdf14e026c05a34795dd99ddeebece212f174eefe671f",
         "db:subsystem:W-01:narratives": "8f82ca0af61b1b32b4bb52daf529316840bfa1b8d50f94c3ec932aed7659b3a4",
         "db:subsystem:W-01:row": "61bf7df594c8623a4015481c0caf484148f80bc15b4e14d6deb7009c0f1797aa",
         "db:subsystem:W-01:seams": "9d9782ee36ecc830d9e6f3bf471bd23c2a5f6a58c264c8f562ddbade89ec654d",
@@ -857,9 +857,9 @@
         "db:subsystem:W-01:vocab": "e9e4c70a3022b98c15fc0b5d363df97a5795a84875cfa305da1d145045fc94ac",
         "db:subsystem:W-01:xrefs": "f802a09d6ef8b56fc2b7e303ecec33edb11479a416e1d875cea01bc79f8ab8e1"
       },
-      "content_hash": "8bd0e1ab8513ee032025631e87f534971332907649514aeb602fab525397c02d",
-      "rendered_at": "2026-12-05T18:38:04Z",
-      "linked_hash": "95cbcf511484da547724d2aa7f852af0810ecb37e0b85fb264559db0986362ef"
+      "content_hash": "4e7b82402d7c87f50e913b1269257a7ddf39e468ec7cf00d31e29c4027c53f34",
+      "rendered_at": "2026-12-06T19:30:10Z",
+      "linked_hash": "a767246510986f09f680bb441d39150101f8b8d1e8e2ee16dfe7ab7a328a7670"
     },
     {
       "path": "subsystems/w02-review-sessions-review-analysis-and-composition.html",
@@ -874,7 +874,7 @@
         "db:subsystem:W-02:files": "e5f084366fdd124df2697a125b7a8fddb98a3cda489093887904c7df45ae6027",
         "db:subsystem:W-02:findings": "d964e042552f149a3d73ac89124d5036b63576578f4a403c336fbe3b3930ba88",
         "db:subsystem:W-02:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:W-02:ladder": "453f820f21f1f11a74025a99d81a1a5feb32551a2618bb3ac324d5b7b2c8cd59",
+        "db:subsystem:W-02:ladder": "34975012f8eafbe3e035152900cd52077a757b23de6e72960b6b3ba65fc4063d",
         "db:subsystem:W-02:narratives": "b19ed0138a1a43a3f96a8e00b001e5fd0caa702b092d076c6426bc5902ef7991",
         "db:subsystem:W-02:row": "a8a762a1c47e2d49ac284ae6140869640690208d594e303916515286412890dd",
         "db:subsystem:W-02:seams": "52827a2af942ce3fded5b1472f5903c4774a10906146d66a1b888bed3c6f978a",
@@ -882,9 +882,9 @@
         "db:subsystem:W-02:vocab": "2899fedf4e430be0e7e74313fb2c21ceeb538d940e168205fd2f7b10c71d52b1",
         "db:subsystem:W-02:xrefs": "a3788608382a4052ffebf14e98c109f7ee0e2d74c10c6eb41d4b4a58490f89d9"
       },
-      "content_hash": "3f3c7b728a2c00b7a586a17a4a084e8bd22b9651ee5ac356dd41b6992ea1c2fa",
-      "rendered_at": "2026-12-05T18:38:04Z",
-      "linked_hash": "bb246152aba02cc61218944c044a6057b82936526f588057ae82e918992db64c"
+      "content_hash": "c7e399afb4acb1977cd31b23cfce576a75dc8cc4dc5a652fc26aa4d0ea8e7073",
+      "rendered_at": "2026-12-06T19:30:11Z",
+      "linked_hash": "c80b6084cd69a468cca8952592155a2d603da88c337c0beecb8022cf80679f95"
     },
     {
       "path": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html",
@@ -899,7 +899,7 @@
         "db:subsystem:W-03:files": "3cae6428800ea7b2efd73851917e95f417e60edacb703b26105b92d8c1eb19ee",
         "db:subsystem:W-03:findings": "38cfe37cf261d7812e126b716dba22c6fbf88b902f320642e21d0b60042dc55d",
         "db:subsystem:W-03:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:W-03:ladder": "cb95b14a892f2d57ddf59dee31436533e69d5b0d62df02717ac532018a6ecdeb",
+        "db:subsystem:W-03:ladder": "fb685608388c7447a1c198ca31bcb412b8bd481f2c7df8f7f817a5550e18ea9d",
         "db:subsystem:W-03:narratives": "6b0197a09d88c1bbd40680b129827ea2017c47305b3ea793f9e1714896c9606b",
         "db:subsystem:W-03:row": "8bf1ed19fda269be49bbc8023e93839cec4a116bfd3bfdabe049bb8a2b76dbfb",
         "db:subsystem:W-03:seams": "e64b5500d2b45bb0cd6525b2536afdcadf164ac8999b31d0fd2038acc5c3fe34",
@@ -907,9 +907,9 @@
         "db:subsystem:W-03:vocab": "c89d2d68b173596860ad4de1302711bce944da3f7841a49aa87a19f370fd31c8",
         "db:subsystem:W-03:xrefs": "211c9fa2f0e311de6a7997cdfca762766bb230d1eaaae7513a4d3ebdfb9ebf06"
       },
-      "content_hash": "1e159e12e122fb0f8816cd81957a5d0dd30271aa315b880a05b4b18c254c2c51",
-      "rendered_at": "2026-12-05T18:38:05Z",
-      "linked_hash": "097b3e5bcf16308bad80080c9d20a8e9c7228289ac32c2a55c072f8f842af459"
+      "content_hash": "1c3fd8ce2c3f226db89071c00569d14a18fd300796bf5e6806de22647376c10a",
+      "rendered_at": "2026-12-06T19:30:11Z",
+      "linked_hash": "4fe8ea3e8a5e6bac9fcf90eec82ac9ddcc436d0d6c92ec3e31a4e571c3571637"
     },
     {
       "path": "subsystems/w04-research-crosswalk-and-learning-ledger.html",
@@ -924,7 +924,7 @@
         "db:subsystem:W-04:files": "6508b51d83461a1b9aec51aaa50514bdb095823353be327a5fc49a808180864f",
         "db:subsystem:W-04:findings": "f75da68fc82f038e8bd895252508b427f845076101e97e6c6c4d8ff1771bd906",
         "db:subsystem:W-04:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:W-04:ladder": "6669e246d99201be05e45e392dda8a145261261e0d191a61a686ef18a7377361",
+        "db:subsystem:W-04:ladder": "d6f9225f8fca3fc5150cd52b7e34c8f1f0331600439369d798dce18513b5cc32",
         "db:subsystem:W-04:narratives": "289ce82d75abb6b2d8a76d11701fb525df3199f8793edaad06e02e3e2f31d94c",
         "db:subsystem:W-04:row": "f4865648e16720771f3f6656c801e2e0604c6e8a2eb06df2ee4cef92939a5fd8",
         "db:subsystem:W-04:seams": "577b07d56e1a72aaa83d3471b746415ed453d96f9151f1141b14b4dbfce68b67",
@@ -932,9 +932,9 @@
         "db:subsystem:W-04:vocab": "af5458b9188d3b1cce8e5eec2196ca5aadce3487b51439a85e87daffec2e3c85",
         "db:subsystem:W-04:xrefs": "5250676d8ebd4a34e39defc87af30282fe35e80fcd44ff7f4a767c71c7bda4b7"
       },
-      "content_hash": "38e46dd163f5f68f961907ac51e9ed482660dc0b5ef6f356533a2d31f34c304e",
-      "rendered_at": "2026-12-05T18:38:05Z",
-      "linked_hash": "99ab1e6303871ca918a9912301f867365f3135590fcb804c684bee1d26d8a66b"
+      "content_hash": "2fe8487620580d568204351767acac707741d878f861a62321c3baac5d309950",
+      "rendered_at": "2026-12-06T19:30:11Z",
+      "linked_hash": "229231cc8bd241f8bca2b8f9fc894d6fae352fd70fed5a9f91e1319ec1b85ea3"
     },
     {
       "path": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html",
@@ -949,7 +949,7 @@
         "db:subsystem:W-05:files": "98f1037abea3aa39bc9e4aecfe82d53e0861413ca00aee1c4b23f87c49ae551f",
         "db:subsystem:W-05:findings": "7e7702b8525f941db89e2f9d2a9bd30e965a87853f871f27ff854a0b8edd8a8f",
         "db:subsystem:W-05:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:W-05:ladder": "4bacc28b11bd3f4034394afef48ef25489b0a42e0ba460a455eff79ed7dcdbd9",
+        "db:subsystem:W-05:ladder": "e0a9a018905acaae3698e2744307a2d65adc7425ee4b542f60bb2d4b9aa91c66",
         "db:subsystem:W-05:narratives": "45a6ed1ad7c65ec6db13426b52ddd602e1996d084894ad0f8c6a8cdfac22fd2c",
         "db:subsystem:W-05:row": "f59df0c2f84383577cfb94b6afea17bd92fba4098c29c332a9e55d49a6b66963",
         "db:subsystem:W-05:seams": "883a4154a35f11d38837e17b1ff4e4b234e705fd76d4c838c2d52eecc2d5cf06",
@@ -957,9 +957,9 @@
         "db:subsystem:W-05:vocab": "709dc84576d911b308a5474db5c80af217be772a5b13e4871f81ba422e9401da",
         "db:subsystem:W-05:xrefs": "5ede0cd290b1518477807a6c790ec2bb856d94165aac209f0e37c398afc14698"
       },
-      "content_hash": "7e93593997819c02b1d74964f4da25f1c388caff025cfddd964c3a886db5c804",
-      "rendered_at": "2026-12-05T18:38:05Z",
-      "linked_hash": "714b6b6724ecc1c1caa8e94bd63ab9e7b01f71960f4735fbc4ae8d3bef150b4b"
+      "content_hash": "474ec22627e4a7d96546eaf6f981486be4fc70841f67b1536ab83b3117ab1a81",
+      "rendered_at": "2026-12-06T19:30:11Z",
+      "linked_hash": "864d02090e9b9cc91a908f5c5334e0c32f75effd4247561dfbe59548a2ae1c26"
     },
     {
       "path": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html",
@@ -974,7 +974,7 @@
         "db:subsystem:W-06:files": "5863b96a08de2d213891b8fe89367fad08d78377e91652fd06e2753fbd074981",
         "db:subsystem:W-06:findings": "92c0e65d499f0788bdfe0c508f8693bda51848cc7bedb673419045930d31bff6",
         "db:subsystem:W-06:imports": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "db:subsystem:W-06:ladder": "8f3470c6ce931ba4e1a9ff0c3bdc40eb46a435f015e07abe7556f3f23624d5c4",
+        "db:subsystem:W-06:ladder": "cffcd290dfb8b8e2229d711a8bfff9113fa4660e519d5ec761695485da65aaac",
         "db:subsystem:W-06:narratives": "14deb80566dcc63626c2b7590ac0da7ed19689388d9b9e9acddb91c078db04f7",
         "db:subsystem:W-06:row": "9879537f5e87c2015828cd401d8b8ef35c51bc5760a46de1347019df8b6e4c3d",
         "db:subsystem:W-06:seams": "254eb62ad581679cb098a78e4d5d8988a078b4762335deb05bb4044b9a6b2d57",
@@ -982,9 +982,9 @@
         "db:subsystem:W-06:vocab": "bc9af05025281b66702915b88def6e65fdc55de1906b50999f8d9a92086f1b21",
         "db:subsystem:W-06:xrefs": "1a8fa23caf9172d730eb42465f0928c72c4da8b7bb513a5a9d3a7e3a91d2e4fc"
       },
-      "content_hash": "4ecc55dbbff01ed8f34d3a6a8120f221cad1f25c96e6f066fa1054e073ab8091",
-      "rendered_at": "2026-12-05T18:38:06Z",
-      "linked_hash": "e4822ae3a23069983369de2301c17f07c529dba540ca9c7a3f8d81990ffbae62"
+      "content_hash": "3a0db070bff680eddb0c9a36efc50ea5a588638bebcefea61b19b1cfa54adafc",
+      "rendered_at": "2026-12-06T19:30:12Z",
+      "linked_hash": "efeb95e9406ccfe757b26a5060e9bf7bd75f874f65934e3efc9376ecd446ade5"
     },
     {
       "path": "vocabulary.html",
@@ -993,7 +993,7 @@
         "db:vocab:declined": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "content_hash": "1601160f67c88398b361c59423b1a69a07dce819083982a3ccd6e6e84850ca48",
-      "rendered_at": "2026-12-05T18:37:56Z",
+      "rendered_at": "2026-12-06T19:30:02Z",
       "linked_hash": "59b3f9e4740b80776593ce603aa47ed5bd292bfd82cec78e3e1eb3482b7e1a01"
     }
   ],
@@ -1004,99 +1004,99 @@
     },
     {
       "path": "about.html",
-      "content_hash": "ca3c38e6e56485a3f082ae0af1b925775bd7892170b3f43203335c8d540086e7"
+      "content_hash": "9eb78dc05d36f52c57f3d7c343be8d7efe4b3c9950081325372aa7c1c850a707"
     },
     {
       "path": "architecture.html",
-      "content_hash": "0ea957e0e9259cc0bde6a4c4ff4c48dae1c0ec56b884d75d74689baaa46a1a0e"
+      "content_hash": "eeb1bd07adc7ea6d28b6ed1c185e624142257666f8a37b578d1dc2a5c1c4ce40"
+    },
+    {
+      "path": "assets/site.0b527dca7654.css",
+      "content_hash": "0b527dca7654c074198d1e97b1a8603cc1fdbc9a8e4aa9873fb1afc17ad6a0cc"
     },
     {
       "path": "assets/site.129355b39a70.js",
       "content_hash": "129355b39a7099cc40981cfbb1772593e3375529935231fa5ef24859f6af3bba"
     },
     {
-      "path": "assets/site.beb5708c8d55.css",
-      "content_hash": "beb5708c8d554027f56c69014b95beaa2b8a297f1cd8e550910bfc2df8831db9"
-    },
-    {
       "path": "concern-checklist.html",
-      "content_hash": "1a3d6bd7d21b5aeb50ce2317410e6046013181cdf53d56b5f21587770321e36f"
+      "content_hash": "7183f0051f2fe5f1ea2d7ce6c4f95a31e42568010ed703cb20e31f5de182deb6"
     },
     {
       "path": "concerns.html",
-      "content_hash": "87d5016d02e276ac616bc6f166ae4d7bc140d50c04c7c02a81f596f4a3488a65"
+      "content_hash": "1f0bb3e325707317d6c6230326a5f3e7a523458d28a94f48f79319542458319a"
     },
     {
       "path": "contradictions.html",
-      "content_hash": "b3b8c9c743437d682aee180581c277d0ba46c472f6ac2024d55ebf5ea7b3ca1c"
+      "content_hash": "40e0b3878b471c7a7357059f2b43dc3f63d25451a615c308f673e53a9e076aad"
     },
     {
       "path": "diagnosticity.html",
-      "content_hash": "72295841b6c0b3ffe3aa5a4e15c34571680edebf4a8d14d1fe039c07bcb847dc"
+      "content_hash": "0af07aed0bd48e6a560001a54a4aacef86afe0db3d3bcf274297503456eb3e17"
     },
     {
       "path": "disagreements.html",
-      "content_hash": "2370422eaba2aa7f9024c625dba26d01b32b79b93f43cbce0be10799d9be35d6"
+      "content_hash": "7dfe904b10160f8e9368bd8bd68bb1ef544ddfc83e319a678bd7a1d8eb0fd089"
     },
     {
       "path": "entry-point.html",
-      "content_hash": "920f04b567ac5f9d0dc6289409dc7f7a06bfeac8793ba863df5d5def58cb6251"
+      "content_hash": "55cda22acaeb927d7087a27da93ce2f994b4fc331c10ae1a0b509a28192e84aa"
     },
     {
       "path": "field-notes.html",
-      "content_hash": "208e5fe14842908634a3bbffd358d4fb8c043a7178fda1c2fe602a04f03a4a16"
+      "content_hash": "269fc43498c2836dd8329692ef067feae9e1b27c6b441a644e8c9bf59b5de077"
     },
     {
       "path": "files.html",
-      "content_hash": "e2cc1bcfcacc8bb6311dc7c12aa9f6aab185f3130b657e21b3be745270d68312"
+      "content_hash": "2572a92025811883c34cf9a074190669727643c420c96a04c75fad722bcd4ae3"
     },
     {
       "path": "findings.html",
-      "content_hash": "393b1b8debee88f88455d3b30d960b301ba6721bef3cc5d04bed4b0bee5d2197"
+      "content_hash": "41cece8f649190cdf8437283fb54acc6d01d73854f8d5444d919b0073109b439"
     },
     {
       "path": "hot-spots.html",
-      "content_hash": "7f5cf327d288870991bd22058ae73f8b78d1f2792c0ab0d0f31c22aa447fbda7"
+      "content_hash": "01c1a8e8712e43e8c9ef2cf6e50e71a9111acc3a8fb8011e1d40817b7f31af75"
     },
     {
       "path": "how-to-read.html",
-      "content_hash": "b13f7641e77e3c459b2038f1a6b6ddcd0be3aa61520ea73c08641f5c5ff126e7"
+      "content_hash": "aba0f3ad06254067a0df9d689dcf13cc7a73026a37f5e6fcd3dc24c78735b07a"
     },
     {
       "path": "index.html",
-      "content_hash": "e43f1ca9bdd243397505b847fab978f7f9218ce29ec2f7c13cf51a80a26c3ebb"
+      "content_hash": "e875119d5c77f76c1a6d70e250b487688373f0ba900e933f850f6349c8ac41e2"
     },
     {
       "path": "master-plan.html",
-      "content_hash": "8f567e6cbdb80a3eeb9d8616af981dcff054da2832810155bf277e02854a2530"
+      "content_hash": "cd8ccee687c4dae7359649a3bd9b704029c6a0685efb9a8d2c3a1f816f387b7f"
     },
     {
       "path": "not-yet-surveyed.html",
-      "content_hash": "988776ef27b97e6eef9a67dd71cbc59b93208f0e179cab4ae2f269933ea877e4"
+      "content_hash": "146672b877907ba311ad2592029185d9c575f3e52412477f8bac965570e16110"
     },
     {
       "path": "onboarding-report.html",
-      "content_hash": "88a6a959e4ea3995a7f77154b7284c38d2748901e0cef53391e62f4e250c4b99"
+      "content_hash": "efaa0180538020ce63c0d31a236860441cd9cbfbe0340b4e1d1aa3c9c3ed8c6b"
     },
     {
       "path": "open-questions.html",
-      "content_hash": "8578bd545052a1146df581353a8b12ed65ebed073916e86a8cfe492a3c192c1d"
+      "content_hash": "265dbc202bff29d0732ae5e8845d809871c79883e5dbbcd47bb49eee23cd07b5"
     },
     {
       "path": "resolution-history.html",
-      "content_hash": "3d77cb06f3adfeb074d3e430624b843f40837df432e0092e0e54bb0813a28098"
+      "content_hash": "3c8e1537f4b13686625c32bbf6759d45fdbe3446bebee8d2c50fd00a279505b9"
     },
     {
       "path": "resolved-findings.html",
-      "content_hash": "55d4c450248397312d499e930eaba9a864cceda0afedc23ca58d4490139f7c0e"
+      "content_hash": "9d385df36634bf731e47a97815b36cb3d566534b132c7e21d86f64cd7d5c1af2"
     },
     {
       "path": "resolved-leads.html",
-      "content_hash": "592590ecc05157d3944124af770fd2d655d71e835d6460ea8de1d30c6d7b0b7e"
+      "content_hash": "9f4778ae8785172a27db4a74a1f2c982d98b4591f764ab833e9a85b340d20aa0"
     },
     {
       "path": "seams.html",
-      "content_hash": "a3d79a7c01fcaade657592472748365602ee34791e89efce161c45ea92a7f4a1"
+      "content_hash": "24a0a98fd75fcbccafd01cbee6e7122d04f681c885ef0b2a5b92ce4e96d99928"
     },
     {
       "path": "search-index.js",
@@ -1104,127 +1104,127 @@
     },
     {
       "path": "sessions.html",
-      "content_hash": "ade70697a3a9ba3228b5b23ea8e85bdd53dacc8967286189227c3b8410128558"
+      "content_hash": "6cf5469ac433e944c8069b43135e050a8283c41b9b0c0a5440ca25596c3c0c09"
     },
     {
       "path": "stale.html",
-      "content_hash": "f3c2e60ae70381fbfecab43564181ab55f9320bc220c15ef49097fc8577f912d"
+      "content_hash": "a9e2dffc48e8dcd71b62e39a93f2a8a1494c8826024ac257dc5ceeb730e5e15d"
     },
     {
       "path": "subsystems/c01-locus-route-standing-and-attention.html",
-      "content_hash": "3ed1fd43da8547c018f42802ac5aa1d70236011bf6d43ed76e7e20e68e7840c7"
+      "content_hash": "42fa5c1496704b9e509d995984d1649ca2e7ff29fc0006e50b5810fac8a33dee"
     },
     {
       "path": "subsystems/d01-activation-evidence-and-release-readiness-harness.html",
-      "content_hash": "8103baf9efa35fec67e93a437826562d6aa75b52a565d1ad0e8aed0d057a59be"
+      "content_hash": "a0ab4c61d79a70422f1a6744e4406151dd9ec35cd8e814f6579373ed9ce3b8b4"
     },
     {
       "path": "subsystems/d02-store-gates-rebuild-docs-promotion-and-reader-measures.html",
-      "content_hash": "f96450f2d27c6e65568607a871f30ca8ac8dc9ecfe31069bb50c5b1335c557dc"
+      "content_hash": "0e20a8108576074a9e566d77117095be9bd39b900f019f0b59722c4bd55bd5ec"
     },
     {
       "path": "subsystems/d03-repository-docs-ci-and-documentation-gates.html",
-      "content_hash": "c1f7dc7c79260078c232ac58f3b9b2fdc9515d864b93741993e715ad09e446de"
+      "content_hash": "6a0a1eb50f325fa8793e0f076d0359989aadaeeca9224faa9ba48e8b96952a7d"
     },
     {
       "path": "subsystems/k01-agent-skill.html",
-      "content_hash": "71128edbcfd56ff48af5d7d54a12673eaa906ceed898cc7540b3d4a96a6e950e"
+      "content_hash": "67b6a2038e0ab0e46b0f280447b6f6134510e63c6575adf57f0d1c6dd55ab99d"
     },
     {
       "path": "subsystems/m01-materializer-entry-read-model-and-publication.html",
-      "content_hash": "8cef7d832670f1ef4c68e6e5127e985ecc61243f0830471fc12f83c6e4dd1be3"
+      "content_hash": "4d3fe9c70313bff6d2e68f1844b301ab8fb1926392e2e80441863afd3aa6b933"
     },
     {
       "path": "subsystems/m02-page-renderers.html",
-      "content_hash": "48ab8d166cb8d0440451cf9de2d15970891b872ef824b911661043895f180060"
+      "content_hash": "bc3c7eac093cf1ca6b4de884a36f8eb63d9224a7f52692e3be7428aa05e28ab9"
     },
     {
       "path": "subsystems/m03-page-truthfulness-vocabulary-lint-and-coverage-statements.html",
-      "content_hash": "2281a44312d7b1d5e40c45f4a0fbee56b8ce816123c71d90123da515632cc54e"
+      "content_hash": "1f6f2bfb659e9f89b44af5027ef44a011f3f57dd0e0f9781563d52ec8b452201"
     },
     {
       "path": "subsystems/m04-html-projection-search-index-and-diagrams.html",
-      "content_hash": "7e37ebd049048d534955518f253c21ff44a1715b805d2b5cd19dd82ebb1766b9"
+      "content_hash": "cd4d6b6d6cbf5dcaf025b78ac014bee1471c3e158eae84b413fcb51075561777"
     },
     {
       "path": "subsystems/m05-publication-read-back.html",
-      "content_hash": "665da2fc271bfa3e78c7c55a1fa074fc7a69c4e194db1b5f357aba47e4abe587"
+      "content_hash": "0368ce287ad2388d59d72aa2a68ce9bebb92dd89176967c5c83f6e6e1be553ed"
     },
     {
       "path": "subsystems/m06-orientation-exposure.html",
-      "content_hash": "e8b0c1c20685e2697dd4958570834dd85e117813c9882554a430ff0ec603a2d0"
+      "content_hash": "b3f8c500291982c4ed77ed38243fe4f5401af840f78b489172dfce20548ea55a"
     },
     {
       "path": "subsystems/m07-golden-corpus-generator-and-rebuildable-goldens.html",
-      "content_hash": "d364e16e4c5c7606a176bb1a1ea197f73f1dc17101436143286586d008067381"
+      "content_hash": "882b0b65d50c1ed8f11ee72374a7186ef6f1bcd7ba2a8ef8b28980b2809ebbb3"
     },
     {
       "path": "subsystems/m08-lens-golden-pages.html",
-      "content_hash": "735bfdc009aeaa048374cf7c18e35f4ecb1150900c9afd31f023dcc5999559dd"
+      "content_hash": "8387b545f252f66f5dda2158862de89b4e2d1ce76836df643d19bc465361a1a7"
     },
     {
       "path": "subsystems/p01-server-runtime-and-dispatch.html",
-      "content_hash": "fecd27b62e76a4968a8102286394911f16c20aab9024a8fb9e955e501d341bf2"
+      "content_hash": "d88d730a1a41124b0988801fadce82342d1e7fe65a4b5aeae86e5e16a15087ec"
     },
     {
       "path": "subsystems/p02-store-schema-migrations-and-storage-history.html",
-      "content_hash": "c39f5a07d1a3114af2fa8e71f6cf9ad0fa62d618ae08f41cc299134474eaff0e"
+      "content_hash": "62578929c7c0d387440f9e0585e6aed89ca4465779b3cad5d98671647d38ed07"
     },
     {
       "path": "subsystems/p03-workspace-binding-activation-and-installer.html",
-      "content_hash": "55993cec59eff4c0835a35aba8c826fec626fa4b0170ab16431539f8faf6143f"
+      "content_hash": "767dbbf193c8cb1183dea94d2bfa97d31978f341b418271ebf67c69faee543c2"
     },
     {
       "path": "subsystems/p04-code-index.html",
-      "content_hash": "a2131738ac2abbf438ad4e5f2e89bdfc3b335067268f30c40bf079f8259ed3c2"
+      "content_hash": "39528967c9ee5e41a0252fc4997a1ee3670e9481f6084dd096d2f3cb1691c329"
     },
     {
       "path": "subsystems/r01-survey-scope-ledger-and-reconciliation.html",
-      "content_hash": "cb9660bad3148d02309780d1a3b189c279229a55a478b56a9b0808f809290fbc"
+      "content_hash": "31fda2f57e1fbc76c118722c19241b9430d94da5434f26cf72a01e41cf4b4f53"
     },
     {
       "path": "subsystems/r02-survey-ladder-and-judgment-records.html",
-      "content_hash": "2e0488fc8f971fe05ee7172de0b7b5724f261bcf267b81c3cc3ff03015c71611"
+      "content_hash": "1355af26ab41eb6bafae1b8ee8fbc61dab9047cd03a2ca4617b9ef1e473eaae0"
     },
     {
       "path": "subsystems/r03-evidence-claims-and-findings.html",
-      "content_hash": "707d28413911375f89ed8c6f34388608d7010b7a65d3e12e41d2c75638226e11"
+      "content_hash": "07e516eb10778a48c2f5d226685185138df2b2cbb6fdd187a10914767a9b9f62"
     },
     {
       "path": "subsystems/r04-explanations-narratives-and-project-records.html",
-      "content_hash": "76dab0a9f0e3c542ecc6ac47e9b1b472782a204f715079fda80d854fadb4e81e"
+      "content_hash": "2c268af788e1f459df8036a782da84dc85a12265516f5c596be12f292a1b7a98"
     },
     {
       "path": "subsystems/r05-vocabulary-contract-and-parity-checks.html",
-      "content_hash": "4581c9a96e0e2f0c81168c1313283e1ad73f87aeb62fd20c13ff5a419c752296"
+      "content_hash": "bfb9f13741fa37a52ea8dde986053453772189813d68664f11115fac789ae085"
     },
     {
       "path": "subsystems/w01-change-impact-refresh-revalidation-and-review-brief.html",
-      "content_hash": "a69f7a8e93288a497e77ec91b095baa4b63fe77e0d597f9cfbf01d272ecf4235"
+      "content_hash": "1dcdfd4cb8baa8cf19b7b6bf051e234a5a51e497b7853622e8c1d054e9ccb7ee"
     },
     {
       "path": "subsystems/w02-review-sessions-review-analysis-and-composition.html",
-      "content_hash": "15bc6dbb1cedb8f4c147ec413f53e2dc0b333b10b6bf81b78ffde63ae6c99b51"
+      "content_hash": "56943e7b7b1838fe3b05bac393f27c423c50fda1fafcb4e593ec2e33442bdda7"
     },
     {
       "path": "subsystems/w03-decisions-design-sessions-and-codebase-brief.html",
-      "content_hash": "af22b486a4c0b0983a6d9a75d044e41e440ef0703550bb78a02224a483c4b4bc"
+      "content_hash": "46efeb0a672a430aeceecb09cf8a32967e69bf595fe1f2aa7cbe17b467d21a69"
     },
     {
       "path": "subsystems/w04-research-crosswalk-and-learning-ledger.html",
-      "content_hash": "3f9d8269fcab070f6730e2ba4042685fee4ede0972a88e52e4b2633ee9f94cec"
+      "content_hash": "a6b8cddb945db769b9fd2716e6c5d3a83b5a0e44a5dcb83a006d23a5c2ae2140"
     },
     {
       "path": "subsystems/w05-evaluation-operating-envelope-and-chorusmith-adapter.html",
-      "content_hash": "abcaf18055584194528d192e9c7cedff3e476e760d9697fc702611771b2de053"
+      "content_hash": "3d7445f35ea23b2fafe4d5721df5db7f28b33fb6652e22ea5efe29cae950c26d"
     },
     {
       "path": "subsystems/w06-legacy-import-carried-findings-and-store-comparison.html",
-      "content_hash": "6374593308cbb539655e222a3a3db74fe1796705640f07166e90b9b7c80e966c"
+      "content_hash": "4c103b983e738c88ad9e9be7aea21a6bb4f543e9def10a13ac29c18772734008"
     },
     {
       "path": "vocabulary.html",
-      "content_hash": "f41c6ecb1941431d96310253724cb51a016c4c1118f6234a738ca7f85ce61e42"
+      "content_hash": "e764c98ff7069732ad00374f881bc868dabe24a641893446f3c8fc2f72dbb0e1"
     }
   ]
 }
